@@ -1482,24 +1482,6 @@
   "13ba3af78782": {
     "description": "LTX-2.5'i kullanarak bir metin isteminden sinematik video üretin; bu üretime hazır difüzyon modeli, gelişmiş çözünürlük için isteğe bağlı uzamsal yükseltme ile tek bir video dosyası çıktısı sunar. Film ön görselleştirme, ticari storyboard'lar ve yüksek hacimli içerik üretim hatları için idealdir.\n\n",
     "extendedDescription": "Bu ComfyUI iş akışı, düz bir metin istemini Lightricks'in LTX-2.5'i ile sinematik bir videoya dönüştürür. Grafiğin çekirdeğinde, isteminizi, çözünürlüğü ve üretim ayarlarını alıp tutarlı bir klip sentezleyen LTX-2.5 metinden videoya düğümü (UUID: 8b4f085c-1bb3-4ecd-aeed-603a8d6d3970) bulunur. ResolutionSelector düğümü, modelin tercih ettiği 32'nin katları olan genişlik ve yükseklik değerlerini sağlar ve SaveVideo düğümü sonucu tek bir video dosyası olarak kodlar. Grafikte, ComfyUI içinde hızlı ipuçları ve çözünürlük rehberliği sunan bir MarkdownNote da bulunur.\n\nTeknik olarak, LTX-2.5 bir Piksel Difüzyon, anahtar kareler-önce yaklaşımı kullanır: güçlü görsel sabitler oluşturur ve ardından aralarındaki hareketi difüze eder, bu da zamansal tutarlılığı ve sinematik tempoyu korumaya yardımcı olur. ResolutionSelector'u model parametreleriyle eşleştirerek ayrıntı ve GPU belleği kullanımını yönlendirebilirsiniz. Örneğin, 16:9'da 0,5 megapiksel 960x544'e, 0,3 MP ise 736x416'ya karşılık gelir; her ikisi de mütevazı GPU'lar için güvenli başlangıç noktalarıdır. Ekstra ayrıntı gerektiğinde, düğümün isteğe bağlı uzamsal yükseltmesini etkinleştirerek hareketi baştan üretmeden çözünürlüğü artırabilir, ardından SaveVideo ile hedef FPS ve dosya yolunda sonlandırabilirsiniz.",
-    "faqItems": [
-      {
-        "answer": "LTX-2.5, 32'nin katı olan boyutlarda en iyi performansı gösterir. ResolutionSelector, pratik megapiksel hedeflerini geçerli boyutlara eşler (örneğin, 16:9'da 0,5 MP → 960x544) ve ayrıntı, hız ve VRAM dengesini tahmin gerektirmeden sağlar.",
-        "question": "İş akışı neden ResolutionSelector kullanıyor, genişlik ve yükseklik elle girilmiyor?"
-      },
-      {
-        "answer": "Model, güçlü görsel sabitler oluşturup ardından aralarındaki hareketi difüze eden Piksel Difüzyon, anahtar kareler-önce stratejisini kullanır. Bu, zamansal kaymayı azaltır ve karmaşık sahnelerde tutarlılığı artırır.",
-        "question": "LTX-2.5 kareler arasında hareketi nasıl tutarlı tutuyor?"
-      },
-      {
-        "answer": "Çözünürlük ve kare sayısı en büyük etkenlerdir. Düşük megapiksel (0,3–0,6 MP) ve kısa kliplerle başlayıp yineleme yapın, ardından ölçeği artırın. Uzamsal yükseltmeyi etkinleştirmek bellek kullanımını artırır; yalnızca hareket ve kompozisyondan memnun kaldıktan sonra yükseltin.",
-        "question": "Performansı ve bellek kullanımını en çok hangi kontroller etkiler?"
-      },
-      {
-        "answer": "SaveVideo, oluşturulan klipten tek bir video dosyasını diske yazar. Düğümde FPS ayarlayarak hedef temponuza uygun kaydedilmiş dosya elde edebilirsiniz.",
-        "question": "SaveVideo neyi dışa aktarır, FPS değiştirilebilir mi?"
-      }
-    ],
     "metaDescription": "ComfyUI ile LTX-2.5 kullanarak sinematik metinden videoya üretin. Çözünürlük seçin, ayarları iyileştirin, isteğe bağlı olarak yükseltin ve tek bir video dosyası olarak dışa aktarın.",
     "suggestedUseCases": [
       "Çekim planlama ve kamera hareketleri için film ön görselleştirme ve animatikler.",
@@ -2051,8 +2033,6 @@
     "title": "Moonvalley: Poz Kontrolü"
   },
   "1af3df552a07": {
-    "description": "Qwen-Image'ün birleşik ControlNet LoRA'i ile hassas yapısal kontrol sağlayarak görseller oluşturun. Canny, depth, lineart, softedge, normal ve openpose dahil çoklu kontrol türlerini destekler.",
-    "extendedDescription": "Qwen-Image Union Control iş akışı, Qwen-Image modelinin birleşik ControlNet LoRA'ini kullanarak görsel üretiminde hassas yapısal kontrol sağlamak için tasarlanmıştır. Bu iş akışı, canny, depth, lineart, softedge, normal ve openpose gibi çoklu kontrol türlerini entegre ederek geniş bir yaratıcı uygulama yelpazesi sunar. Bu kontroller sayesinde kullanıcılar, görsel üretim sürecini sanatsal vizyonlarına veya proje gereksinimlerine uygun şekilde yönlendirebilir.\n\nTeknik olarak, bu iş akışı görselleri işlemek ve iyileştirmek için bir dizi düğüm kullanır. 'LoadImage' düğümü süreci başlatır ve referans görseli içe aktarır. 'Canny' düğümü kenarları algılayarak görsel üretimini yönlendiren yapısal bir iskelet oluşturur. 'ImageScaleToTotalPixels' düğümü, giriş görselinin uygun şekilde yeniden boyutlandırılmasını sağlayarak kötü çıktıların önüne geçer. 'PreviewImage' düğümü, ara sonuçları görselleştirmenizi sağlar ve 'SaveImage' düğümü ise oluşturulan görseli kaydederek süreci tamamlar. Bu iş akışı, görsellerin yapısal yönleri üzerinde yüksek derecede kontrol gerektiren sanatçılar ve tasarımcılar için özellikle faydalıdır.",
     "faqItems": [
       {
         "answer": "'Canny' düğümü, referans görseldeki kenarları algılayarak görsel üretim sürecini yönlendiren yapısal bir iskelet oluşturur.",
@@ -2167,24 +2147,6 @@
   },
   "1c8383fd62e5": {
     "description": "Bir kişi fotoğrafı ve bir giysi görseli yükleyin. Yüz ve pozu koruyarak giysinin kişiye uygulanmış sanal deneme sonucunu oluşturun.",
-    "faqItems": [
-      {
-        "answer": "Kişi için: gövdesi net görünen, iyi aydınlatılmış ve engel olmayan (kollar çapraz, çanta veya saç yakayı kapatmayan) önden çekilmiş bir fotoğraf. Giysi için: sade arka planlı, ürünün tamamı görünen önden çekilmiş bir ürün görseli. Temiz ve iyi kadrajlanmış girdiler, FluxVTONode'un hizalama ve detay aktarımını daha doğru yapmasını sağlar.",
-        "question": "Kişi ve Giysi için hangi görseller en iyi sonucu verir?"
-      },
-      {
-        "answer": "Hayır. FluxVTONode, kişi görselindeki yüzü ve genel pozu koruyacak şekilde tasarlanmıştır. Yaka veya yüzde artefaktlar görürseniz, daha az engelli bir kişi fotoğrafı ve yakası/omuz kısmı net görünen bir giysi görseli deneyin.",
-        "question": "Model yüzü veya pozu değiştirir mi?"
-      },
-      {
-        "answer": "İş akışı, üstler, tişörtler, gömlekler, ceketler, elbiseler ve benzeri önden görünümlü giysilerle en iyi sonucu verir. Çok karmaşık ürünler (örn. atkı, çok bol kollar, katmanlar) veya aşırı pozlar zorluk çıkarabilir ve bozulmalara yol açabilir. Net, önden görünümler daha iyi sonuç verir.",
-        "question": "Hangi kıyafet türleri destekleniyor?"
-      },
-      {
-        "answer": "Hızlı kontrol için ImageCompare ile orijinal kişi görselini deneme çıktısı ile yan yana görebilirsiniz. ImageStitch, giysi, kişi ve sonucu tek panelde birleştirir. Son görseli dışa aktarmak için SaveImage düğümünün klasör/adını ayarlayın.",
-        "question": "Sonuçları nasıl karşılaştırır ve dışa aktarırım?"
-      }
-    ],
     "metaDescription": "ComfyUI FLUX Sanal Deneme: bir giysi görselini kişi fotoğrafına uygula, yüz ve pozu koru, önce/sonra karşılaştır ve kolayca kaydet.",
     "suggestedUseCases": [
       "E-ticaret mockup'ları: bir ürünün model üzerinde nasıl görüneceğini fiziksel çekim olmadan önizlemek.",
@@ -2468,14 +2430,6 @@
         "question": "Hangi video formatları destekleniyor?"
       }
     ],
-    "howToUse": [
-      "İş akışı JSON'unu ComfyUI'de yükleyin. VideoHelperSuite eklentisinin kurulu olduğundan ve VHS_LoadVideo ile VHS_VideoCombine'ın mevcut olduğundan emin olun.",
-      "VHS_LoadVideo'yu açın ve giriş videonuzu seçin. İsteğe bağlı olarak kırpma aralığı belirleyin, hedef çözünürlüğe yeniden boyutlandırın ve gerekirse kare hızını normalleştirin.",
-      "IC-LoRA düzenleme düğümünü (UUID 2e37ecc9-770a-4ac2-972c-e953901f49d3) bulun. Net bir düzenleme istemi girin (örn. “sol kaldırımda küçük kahverengi bir köpek ekle” veya “sulu boya tarzına dönüştür”). Varsa, değişmesini istemediğiniz öğeleri korumak için negatif istemi ayarlayın (örn. “arka planı koru, fazladan insan olmasın”).",
-      "Düzenleme yoğunluğu ve tutarlılık kontrollerini düzenleme düğümünde ayarlayın (örn. güç/denoise ve rehberlik). Hafif yeniden biçimlendirmeler için düşük güç kullanın; nesne ekleme veya kaldırma için gücü artırın. Varyasyonları karşılaştırırken tohumları sabit tutun.",
-      "VHS_VideoCombine'da çıktı FPS, format/kodek (örn. MP4/H.264), kalite ve çıktı yolunu ayarlayın. Daha hızlı önizleme için FPS veya çözünürlüğü düşürün.",
-      "Queue Prompt'a tıklayın. Çıktı videoyu inceleyin ve yineleyin: istemi iyileştirin, güç/rehberlik ayarlarını değiştirin veya zamansal stabiliteyi artırmak için klibi kısaltın."
-    ],
     "metaDescription": "ComfyUI'de metin istemleriyle video içeriğini düzenleyin. Deneysel bir IC LoRA ile VHS_LoadVideo ve VHS_VideoCombine kullanarak nesne ekleyin, kaldırın veya yeniden biçimlendirin.",
     "suggestedUseCases": [
       "Sosyal içerikler için küçük nesne/hayvan ekleme veya kaldırma; elle maskeleme olmadan.",
@@ -2655,24 +2609,6 @@
   "231992fee1a6": {
     "description": "AI on the Lot 2026 için yayınlanan üçüncü iş akışı; ComfyUI 101 atölye katılımcılarının açıp takip edebilmesi için sunulmuştur. Qwen VL kullanan basit bir görselden-metine istem oluşturucu; referans görsellerden istem üretmek için kullanışlıdır.",
     "extendedDescription": "Bu iş akışı, herhangi bir görseli Qwen-VL ile ComfyUI içinde açıklayıcı, talimatlara uygun metne dönüştürür. Zincir basittir: LoadImage ile kaynak kare veya fotoğraf grafiğe alınır, AILab_QwenVL ile Qwen-VL görsel-dil modeli çalıştırılır ve talimatınıza göre başlık veya yanıt üretilir, PreviewAny ile sonuç doğrudan arayüzde gösterilir. AILab_QwenVL hem görsel hem de istem kabul ettiğinden, çıktıyı kısa alt metin, detaylı sahne analizi, etiketler veya OCR tarzı transkripsiyonlara yönlendirebilirsiniz.\n\nTeknik olarak, AILab_QwenVL görsel içeriği kodlar ve talimatınıza (ör. \"Bu sahneyi bir cümlede açıkla\" veya \"Nesneleri sayılarıyla listele\") bağlı olarak metni çözümler. Genellikle üretim davranışını (ör. sıcaklık veya maksimum çıktı uzunluğu, eğer düğümünüzde varsa) ayarlayarak yaratıcılık ve kesinlik arasında denge kurabilirsiniz. Minimal düğüm grafiği hızlı ve öğretici kalır—ek işleme düğümlerine gerek kalmadan tutarlı başlıklar, prodüksiyon notları veya meta veri üretmek için idealdir. PreviewAny ise çıktıyı doğrudan ComfyUI'den kopyalamanıza olanak tanır.",
-    "faqItems": [
-      {
-        "answer": "AILab_QwenVL, LoadImage'dan gelen girdide Qwen-VL görsel-dil modelini çalıştırır. İsteminiz (prompt) ve görseli alır, ardından başlık, nesne listesi veya görselle ilgili bir sorunun yanıtı gibi metin üretir ve PreviewAny'de gösterir.",
-        "question": "Bu iş akışında AILab_QwenVL tam olarak ne yapar?"
-      },
-      {
-        "answer": "AILab_QwenVL'nin ortamınızda nasıl yapılandırıldığına bağlıdır. Birçok kurulumda yerel model ağırlıkları yüklenir ve tamamen çevrimdışı çalışır. Düğümünüz uzaktaki bir sunucuya çağrı yapacak şekilde ayarlandıysa, ağ erişimi veya kimlik bilgileri gerekebilir. Düğümünüzün model seçimini ve belgelerini kontrol edin.",
-        "question": "Bunu çalıştırmak için internet bağlantısı veya API anahtarı gerekir mi?"
-      },
-      {
-        "answer": "Modeli açık talimatlarla yönlendirin (ör. \"Tek cümlelik başlık\", \"Anahtar kelimeleri virgülle ayırarak döndür\" veya \"Çıktıyı şu alanlarla JSON olarak ver: ortam, nesneler, eylemler\"). Düğümünüz maksimum token veya sıcaklık gibi ayarları sunuyorsa, uzunluğu sınırlamak ve sonucu daha deterministik yapmak için kullanın.",
-        "question": "Çıktının stilini ve uzunluğunu nasıl kontrol edebilirim?"
-      },
-      {
-        "answer": "Açık, spesifik istemler kullanın (ör. \"Tüm okunabilir metni satır satır birebir aktar\"), yeterince büyük ve net görseller sağlayın ve gerçekçi görevler için sıcaklığı düşürün. Sahne kalabalıksa, modelin odaklanmasını istediğiniz alanı kırpıp LoadImage'da çalıştırmadan önce yükleyin.",
-        "question": "Daha doğru sonuçları (özellikle görsellerdeki metin için) nasıl alabilirim?"
-      }
-    ],
     "metaDescription": "ComfyUI eğitimi: Qwen-VL ile görselleri hızlıca başlık veya yanıta dönüştürün. AILab_QwenVL, LoadImage ve PreviewAny ile hızlı görselden-metine.",
     "title": "AI on the Lot 2026 - QwenVL - i2t"
   },
@@ -2814,13 +2750,6 @@
       }
     ],
     "metaDescription": "ComfyUI'de Gemini Omni Flash ile doğal dilde video düzenleyin. Klip yükleyin, süre/en-boy oranı ayarlayın, önizleyin ve AI ile düzenlenmiş videoyu dışa aktarın.",
-    "suggestedUseCases": [
-      "Sosyal medya remixleri: 9:16'ya yeniden kadrajla, 5–8 saniyeye kısalt ve Shorts/Reels/TikTok için hızlı bir mood/renk tonu ekle.",
-      "Sinematik ayarlamalar: günün saatini değiştir, atmosfer ekle (sis, pus), sahneye tutarlı bir renk tonu uygula.",
-      "Arka plan düzenlemeleri: B‑roll ve ürün çekimleri için hafif arka plan değişiklikleri veya temizlemeler isteyin.",
-      "Yeniden kadraj ve odak: Konuyu ortala, hafif kırp/zoom uygula ve kısa bir öne çıkan klipte kompozisyonu koru.",
-      "Tanıtım kesitleri: Daha uzun bir klibi, net en-boy oranı ve süreyle platforma hazır kısa tanıtımlara bölün."
-    ],
     "title": "Gemini Omni Flash: Video Düzenleme"
   },
   "2639a76cf00e": {
@@ -2918,14 +2847,6 @@
         "answer": "Bu iş akışı, FPS'yi artırarak süreyi koruyacak şekilde ayarlanmıştır. Ağır çekim için, çıktı FPS'sini orijinalle aynı (veya daha düşük) tutun ve >1x interpolasyon faktörü kullanarak eklenen karelerle oynatma süresini uzatın.",
         "question": "Aynı süreyi korumak yerine ağır çekim yapmak istiyorum, nasıl yapabilirim?"
       }
-    ],
-    "howToUse": [
-      "Gerekli özel düğümleri kurun: comfyui-gimm-vfi ve comfyui-videohelpersuite. ComfyUI'yi yeniden başlatın, ardından \"GIMM Kare Arası Çerçeve Üretimi\" iş akışı JSON'unu yükleyin.",
-      "VHS_LoadVideo düğümünü açın ve giriş videonuzu seçin. Doğru yüklendiğinden ve giriş FPS'sinin gösterildiğinden emin olun.",
-      "GIMM VFI interpolatör düğümünü (UUID: 8d69124f-cc0e-4891-b9ca-9c1b04432c40) seçin ve bir interpolasyon faktörü belirleyin (genellikle 2x veya 3x). Daha yüksek faktörler daha fazla akıcılık sağlar, ancak hesaplama süresi ve olası artefaktlar da artar.",
-      "VHS_VideoCombine'da çıktı FPS'sini input_fps × interpolasyon_faktörü olarak ayarlayın (ör. 30 × 3 = 90). İstediğiniz kapsayıcı/kodek ve kalite ayarlarını (CRF/bitrate) seçin.",
-      "VHS_VideoCombine'da çıktı dosya yolunu belirleyin. Video Helper Suite sürümünüz destekliyorsa ses aktarımını yapılandırın veya sonradan sesi remux etmeyi planlayın.",
-      "İş akışını sıraya alın ve çalıştırın. Çıktı videonuzu akıcılık ve artefaktlar açısından inceleyin. Gerekirse interpolasyon faktörünü veya kodlama ayarlarını değiştirip tekrar çalıştırın."
     ],
     "metaDescription": "ComfyUI eğitimi: GIMM VFI kare arası çerçeve üretimiyle video süresini değiştirmeden FPS artırın. VHS_LoadVideo ve VHS_VideoCombine kullanılır.",
     "suggestedUseCases": [
@@ -3325,24 +3246,6 @@
   },
   "2b3403ae14e9": {
     "description": "Switch Düğümlerinin nasıl çalıştığına dair rehber, basit Metin Switch ve LoRA Switch",
-    "faqItems": [
-      {
-        "answer": "Boolean switch pini yönlendirmeyi kontrol eder: KAPALI (false) on_false'u iletir; AÇIK (true) on_true'yu iletir. Her iki giriş de uyumlu tipte olmalıdır (ör. ikisi de dize veya ikisi de UNet modeli).",
-        "question": "ComfySwitchNode hangi girişi kullanacağına nasıl karar verir?"
-      },
-      {
-        "answer": "Hayır. UNETLoader temel Z-Image-Turbo modelini tutar. LoraLoaderModelOnly, o yol aktif olduğunda LoRA'i uygular. Switch'i değiştirip tekrar kuyruğa alınca LoRA ile veya olmadan yeniden hesaplanır.",
-        "question": "LoRA'i değiştirince temel model her seferinde yeniden mi yüklenir?"
-      },
-      {
-        "answer": "Evet. Birden fazla ComfySwitchNode zincirleyebilirsiniz (ör. önce A ve B, sonra o sonucu C ile karşılaştırmak için). Tüm switch dallarında veri tiplerinin tutarlı olmasına dikkat edin.",
-        "question": "İkiden fazla seçenek arasında geçiş yapabilir miyim?"
-      },
-      {
-        "answer": "Aynı istemi ve sabit bir seed'i üretim düğümünde kullanın, her seferinde yalnızca bir değişkeni (istem veya LoRA) değiştirin ve SaveImage ile çıktıları yan yana inceleyin.",
-        "question": "Switch ile adil karşılaştırmalar nasıl yapılır?"
-      }
-    ],
     "title": "Switch Düğümü"
   },
   "2c4b652466d9": {
@@ -5197,14 +5100,6 @@
   },
   "45c0ce6bcf2e": {
     "description": "Başlangıç ve bitiş karelerini tanımlayarak akıcı video geçişleri oluşturun. Özel anahtar kare dizilerini destekler.",
-    "howToUse": [
-      "Adım 1 – Modelleri yükleyin: UNETLoader, VAELoader ve CLIPLoader ile Wan2.1 VACE'i yükleyin. 480p için 1.3B modeli, 480p/720p için 14B modeli seçin (wan2.1_vace_14B_fp16.safetensors). ModelSamplingSD3'ü UNet'a bağlı tutun.",
-      "Adım 2 – Uç noktaları sağlayın: LoadImage ile ilk ve son kareyi yükleyin (en-boy oranı ve çözünürlük eşleşmeli). Video boyutu grubunda genişlik/yükseklik 16'nın katı olmalı. Uzunluk grubunda, Uzunluk − 1 değeri 4'e tam bölünmeli (örn. 5, 9, 13…).",
-      "Adım 3 – İstemler ve LoRA: Pozitif/negatif metninizi CLIPTextEncode ile girin (negatif istem kalite filtreleri içerebilir). İsteğe bağlı olarak LoraLoader'ı etkinleştirin; başlangıçta 0.3–0.7 arası güç kullanın. CausVid tarzı bir LoRA kullanıyorsanız, KSampler adımlarını 2–4'e ve cfg'yi ~1.0'a düşürün.",
-      "Adım 4 – Örnekleme ayarı: Varsayılan olarak KSampler adımlarını ~20 ve cfg'yi ~6.0 olarak ayarlayın. Toplu Boyut = Uzunluk − 2 olarak iş akışı grubunda belirtildiği gibi ayarlayın. Tekrar edilebilirlik için bir tohum sabitleyin veya varyasyonlar için rastgeleleştirin.",
-      "Adım 5 – Latentleri üretin: WanVaceToVideo, ilk ve son kare (ve tanımlı anahtar kareler) arasında geçişi sentezler. TrimVideoLatent ile latent dizisini tam olarak Uzunluk'a uygun hale getirin.",
-      "Adım 6 – Çöz ve dışa aktar: VAEDecode ile çözün, CreateVideo ile birleştirin ve SaveVideo (MP4) ile sonlandırın. Klipi inceleyin; hareket ve stili iyileştirmek için istem, Uzunluk veya LoRA gücünde yineleme yapın."
-    ],
     "metaDescription": "Yenilik: Wan2.1 VACE ilk–son kare senteziyle akıcı, istemle yönlendirilen geçişler. 480p/720p, anahtar kareler ve LoRA hızlandırmalı düşük adımlı video.",
     "suggestedUseCases": [
       "Editoryal geçişler: Açılış ve kapanış karelerinin tasarımla sabit olduğu sorunsuz sahne köprüleri.",
@@ -5325,12 +5220,7 @@
     "title": "AI on the Lot 2026 - QwenVL - İstem Zenginleştirici"
   },
   "46a303cbccf9": {
-    "description": "MiniMax H3'e bir referans görsel, dokuz adede kadar görsel, üç video ve üç ses klibi ile birlikte bir metin istemi vererek yeni bir video oluşturun. Model, bu kaynaklardan karakter kimliği, hareket, kamera, ses veya stili eşleştirirken tek geçişte yerel stereo ses üretir. Çıktı, yaklaşık 15 saniyelik, 2K çözünürlüğe ve 24fps'ye kadar tek bir MP4 videodur. Karakter tutarlılığı olan animasyonlar, stil transferli video üretimi ve sesle senkronize içerik oluşturma için idealdir.",
-    "extendedDescription": "",
-    "faqItems": [],
-    "howToUse": [],
-    "metaDescription": "",
-    "suggestedUseCases": []
+    "description": "MiniMax H3'e bir referans görsel, dokuz adede kadar görsel, üç video ve üç ses klibi ile birlikte bir metin istemi vererek yeni bir video oluşturun. Model, bu kaynaklardan karakter kimliği, hareket, kamera, ses veya stili eşleştirirken tek geçişte yerel stereo ses üretir. Çıktı, yaklaşık 15 saniyelik, 2K çözünürlüğe ve 24fps'ye kadar tek bir MP4 videodur. Karakter tutarlılığı olan animasyonlar, stil transferli video üretimi ve sesle senkronize içerik oluşturma için idealdir."
   },
   "46a80518c9c6": {
     "description": "Gelişmiş karakter anlayışı ve detaylı dokularla yüksek kaliteli anime tarzı görsel üretimi. Neta Lumina'nın Danbooru veri seti üzerinde ince ayar yapılmış versiyonu.",
@@ -5917,13 +5807,6 @@
       "Son dışa aktarma için frame_load_cap'i 0'a ayarlayın ve tam diziyi çalıştırın. SaveVideo düğüm(ler)inde üst üste bindirme, ham maske ve kesit akışları için dosya adlarını/klasörlerini yapılandırın."
     ],
     "metaDescription": "ComfyUI'de SAM3 ile metin istemleriyle videoda nesne maskeleme ve takip. Üst üste bindirme, ham maskeler ve kesilmiş nesne çıktısı—manuel rotoskopi gerekmez.",
-    "suggestedUseCases": [
-      "Gizlilik için: Yüz veya plaka maskeleri oluşturup postta seçici bulanıklaştırma uygulama.",
-      "Ürün izolasyonu: El kamerası görüntüsünden bir ürünü temiz arka plan veya hareketli grafikler için kesme.",
-      "Spor analizi: Belirli bir oyuncu veya topu tüm oyun boyunca takip etme ve vurgulama.",
-      "Gökyüzü veya arka plan değiştirme: Ortamları değiştirmek için sabit matlar oluşturma.",
-      "Seçici renk düzenleme: Bir nesneyi izole edip sahneden bağımsız olarak renklendirme."
-    ],
     "title": "SAM3 - Metinle Video Maskeleme"
   },
   "4d989a34d147": {
@@ -6017,14 +5900,6 @@
         "answer": "Evet. GeminiImage2Node'daki stil metnini düzenleyerek ışık, arka plan rengi, yansımalar ve gölgeleri hedefleyebilirsiniz. Prompt grubunda ise GeminiNode'un hareketli prompt'unu kabul edebilir, düzenleyebilir veya tamamen değiştirebilirsiniz.",
         "question": "Hero görünümü ve hareketli prompt'u özelleştirebilir miyim?"
       }
-    ],
-    "howToUse": [
-      "ComfyUI içinde iş akışını yükleyin ve ürün görselinizi LoadImage düğümüne bırakın. En iyi sonuç için yüksek çözünürlüklü, iyi pozlanmış PNG veya JPG kullanın (şeffaf PNG'ler daha temiz kenarlar sağlar).",
-      "Relight Product grubunu açın. GeminiImage2Node'da istenen hero görünümünü tanımlayın (ör. stüdyo softbox ışığı, dikişsiz arka plan, hafif zemin gölgesi, yumuşak kenar ışığı). Çıktı boyutunu ve varsa güç/yoğunluk ayarlarını belirleyin, ardından grubu çalıştırın. Sonucu PreviewAny ile inceleyin; gerekirse prompt'u değiştirip tekrar çalıştırın. SaveImage hero görselini kaydeder.",
-      "Prompt grubunu açın. Ürün adını, ana özellikleri ve tonu girin (ör. şık, çevre dostu, premium). GeminiNode'u çalıştırarak kamera/aksiyon ipuçları içeren kısa bir hareketli prompt oluşturun. Metni (MarkdownNote veya düğüm önizlemesinde) gözden geçirin ve marka diline göre düzenleyin.",
-      "Generate Product Hero'ya gidin. Kaydedilen hero görselinin ByteDance2ReferenceNode'a referans olarak bağlı olduğundan emin olun. Hareketli prompt'u metin alanına yapıştırın. Klip uzunluğu, kare hızı, çözünürlük ve referans gücünü ürün bütünlüğü ile hareket arasında denge kuracak şekilde ayarlayın. Tekrarlanabilir sonuçlar için isteğe bağlı olarak bir seed belirleyin.",
-      "Video üretimini başlatın. PreviewAny ile hareketi ve kenarları inceleyin (bükülme veya arka plan titremesi olup olmadığına bakın). Ürün kayıyor veya deforme oluyorsa referans gücünü artırın veya süreyi kısaltın. Hareket sert geliyorsa referans gücünü azaltın veya süreyi biraz uzatın.",
-      "Memnun kaldığınızda SaveVideo'nun yolunu ve konteyner ayarlarını kontrol edin, ardından nihai klibi kaydedin. Alternatif seed'lerle veya küçük prompt değişiklikleriyle tekrar çalıştırarak hero görünümü ve hareket ipuçlarını A/B test edebilirsiniz."
     ],
     "metaDescription": "Bir ürün görselini premium hero görseline dönüştürün ve ComfyUI içinde Gemini ve ByteDance SEED-2 Reference kullanarak kısa bir reklam tarzı video oluşturun.",
     "suggestedUseCases": [
@@ -7613,13 +7488,6 @@
       "İş akışını çalıştırın. Düğüm, görselinizi ve ayarları yükler, LTX-2.5 modeliyle çoklu çekimli bir sekans üretir ve bir video klip döndürür.",
       "SaveVideo'da çıktı yolu, dosya adı ve kare hızını seçin. Son video dosyasını diske yazmak için çalıştırın, ardından gerekirse giriş görseli veya düğüm ayarlarında yineleme yapın."
     ],
-    "suggestedUseCases": [
-      "Hızlı storyboard: tek bir konsept karesinden çekim kapsamı ve tempoyu görselleştirin.",
-      "Kısa kesitlerde karakter ve stil tutarlılığı gerektiren sosyal medya teaser'ları veya reels.",
-      "Bir kahraman görseliyle reklam veya ürün spotları için ön görselleştirme.",
-      "Görünüm geliştirme: tam prodüksiyondan önce ışık, renk ve hareket dilini test edin.",
-      "Ana görselden hızlıca üretilen mood film veya sunum videoları."
-    ],
     "title": "LTX-2.5 (Pro): Görüntüden Videoya"
   },
   "62cb2b168265": {
@@ -7807,7 +7675,6 @@
   },
   "655893ad7990": {
     "description": "SD 3.5 kullanarak bulanık referans görsellerle yönlendirilen görseller oluşturun.",
-    "extendedDescription": "SD3.5 Büyük Bulanıklık iş akışı, bulanık referans görselleri rehber olarak kullanarak yüksek kaliteli görseller üretmek için tasarlanmıştır. Bu teknik, ayrıntılı ve görsel olarak etkileyici görseller oluşturma yeteneğiyle bilinen Stable Diffusion 3.5 (SD3.5) modelini kullanır. İş akışı, görsel üretim sürecini verimli bir şekilde yönetmek için KSampler, CheckpointLoaderSimple ve ControlNetLoader gibi birkaç önemli düğüm içerir. Bulanık bir görsel referans olarak kullanıldığında, iş akışı görselin özünü yakalamaya odaklanır ve ince detaylarda yaratıcı yorumlara olanak tanır. Bu yaklaşım, mevcut görsellerden benzersiz ve yaratıcı görseller oluşturmak isteyen sanatçılar ve tasarımcılar için özellikle faydalıdır.\n\nİş akışı, gerekli model ve kontrol noktalarını yükleyerek başlar; örneğin 'sd3.5_large_fp8_scaled.safetensors' ve 'sd3.5_large_controlnet_blur.safetensors'. Bu modeller, görsel üretim sürecine gelişmiş kontrol teknikleri uygulayan ControlNetApplyAdvanced düğümü için gereklidir. Kullanıcıların, en iyi sonuçlar için görsellerini 'comfyui_controlnet_aux' aracıyla ön işlemden geçirmeleri önerilir. CLIPTextEncode düğümü, görsel üretimini yönlendiren metin istemlerinin entegrasyonuna olanak tanır ve kullanıcıların renk ve stil gibi istenen özellikleri belirtmesini sağlar. Son çıktı, VAEDecode düğümüyle çözümlenir ve SaveImage düğümüyle kaydedilir; böylece kullanıcıların yaratıcı ihtiyaçlarını karşılayan kullanıma hazır bir görsel elde edilir.",
     "faqItems": [
       {
         "answer": "Evet, en iyi sonuçlar için görsellerinizi 'comfyui_controlnet_aux' ile ön işlemden geçirmeniz önerilir.",
@@ -7826,7 +7693,6 @@
         "question": "Oluşturulan görsellerin kalitesini nasıl artırabilirim?"
       }
     ],
-    "metaDescription": "ComfyUI'de SD3.5 Büyük Bulanıklık iş akışıyla bulanık referanslarla görseller oluşturun. Sanatçılar ve tasarımcılar için ideal.",
     "suggestedUseCases": [
       "Mevcut fotoğrafların sanatsal yorumlarını oluşturmak.",
       "Film veya video oyunları için konsept sanat üretmek.",
@@ -7875,7 +7741,6 @@
     "title": "Seedream 5.0 Lite: Metinden Görsele"
   },
   "6645006a0cb7": {
-    "description": "Tek bir giriş görselinden Seedance 2.0 kullanarak referansa dayalı bir video oluşturun; yerel 4K çıktı, 10-bit renk derinliği ve temiz ince detay koruması sağlar. İş akışı 1 görsel alır ve 1 video üretir. Yüksek çözünürlüklü hareketli grafikler, sinematik VFX çekimleri ve 4K bitişin gerekli olduğu profesyonel video prodüksiyonları için idealdir.\n",
     "extendedDescription": "Bu ComfyUI eğitimi, tek bir durağan görseli Seedance 2.0'ın referanstan videoya yöntemiyle yerel 4K videoya nasıl dönüştüreceğinizi gösterir. İş akışı kasıtlı olarak minimaldir: LoadImage referans karesini getirir, ByteDance2ReferenceNode (Seedance 2.0 referans modeli) kaynağın görünümünü koruyarak zamansal olarak tutarlı hareketler sentezler ve SaveVideo üretilen kareleri 4K dosyaya kodlar. Sonuç, düzenleme ve renk çalışmaları için uygun, referansa sadık bir kliptir.\n\nTeknik olarak, ByteDance2ReferenceNode, üretilecek videoyu giriş görselinin görünümüne koşullandırır ve hareketi öğrenilmiş öncüllerden yönlendirir; kullanıcı tarafından ayarlanabilir parametreler arasında çıktı çözünürlüğü, kare sayısı, kare hızı, tohum ve hareket/güç kontrolleri (adlar sürüme göre değişebilir) bulunur. Düğümü 3840x2160 olarak ayarlayarak gerçek UHD kareler üretin, süre için kare sayısı ve FPS seçin ve tekrarlanabilirlik için sabit bir tohum kullanın. SaveVideo, kareleri birleştirir; 10-bit destekli bir kodlayıcı ve piksel formatı ile yapılandırıldığında, 10-bit renkte dışa aktarır; bu, ince geçişlerin ve renk düzenleme esnekliğinin korunmasına yardımcı olur. 10-bit kodlayıcı veya piksel formatı yoksa, düğüm standart 8-bit olarak dışa aktarır.",
     "faqItems": [
       {
@@ -7903,7 +7768,6 @@
       "Grafiği çalıştırın. Hareket kalitesi ve ince detayları gözden geçirin. Aşırı bulanıklık veya doku kaybı görürseniz, hareket gücünü azaltın veya farklı bir tohum deneyin; hareket çok hafifse, gücü veya kare sayısını artırın.",
       "Yineleyin: farklı süreler için FPS/kare sayısını ayarlayın, hareket parametrelerini kamera veya konu hareketini vurgulamak için değiştirin ve tekrar dışa aktarın. Favori görünümleri yeniden üretmek için tohum ve ayarların kaydını tutun."
     ],
-    "metaDescription": "ComfyUI'de Seedance 2.0 ile tek bir görseli yerel 4K, 10-bit videoya dönüştürün. ByteDance2ReferenceNode ve SaveVideo ile referansı koruyan hareket.",
     "title": "Seedance2.0 4K: Referanstan Videoya"
   },
   "67981edb9ad4": {
@@ -8028,15 +7892,7 @@
   },
   "68dcfc02a679": {
     "description": "4 milyar parametreli SFT modeliyle metin girdilerinden yüksek kaliteli müzik üretin. Çıktıyı, isteme tam uyum için CFG ile kontrol edin.",
-    "extendedDescription": "Bu ComfyUI iş akışı, metin istemlerini ACE-Step 1.5XL SFT (4B) modeliyle tamamlanmış müziğe dönüştürür. Ses için uyarlanmış klasik bir difüzyon hattı izler: DualCLIPLoader ve TextEncodeAceStepAudio1.5, isteminizi (ve isteğe bağlı negatif istemi) koşullandırmaya çevirir; EmptyAceStep1.5LatentAudio, seçtiğiniz süre için gizli bir ses tuvali oluşturur; UNETLoader, ACE-Step 1.5XL SFT modelini yükler; ve KSampler, CFG rehberliğinde yinelemeli gürültü giderme işlemini gerçekleştirir. ModelSamplingAuraFlow, ACE-Step ses için ayarlanmış örnekleyici stratejisini yapılandırır; VAELoader + VAEDecodeAudio ise son latenti dalga formuna çevirir ve SaveAudioMP3 diske yazar.\n\nTeknik olarak, CFG (classifier-free guidance), yaratıcılık ile isteme uyum arasında denge kurmanızı sağlar: düşük CFG değerleri daha geniş keşif sunar, yüksek değerler metninize daha sıkı uyar. ConditioningZeroOut, negatif istem belirtmezseniz temiz bir koşulsuz dal sunar ve kararlı rehberlik sağlar. İş akışı grupları (Model, Süre, İstem), kontrol noktalarını değiştirmeyi, saniye ayarlamayı ve istemler üzerinde yineleme yapmayı kolaylaştırır. Sonuç, türler, ruh halleri, enstrümanlar ve yapı arasında hızlıca yineleme yapabilen, pratik ve tekrarlanabilir bir metinden müziğe hattıdır—fikir üretimi, geçici skorlar ve arka plan müzikleri için idealdir.",
     "metaDescription": "ACE-Step 1.5XL SFT ile ComfyUI'de metinden müzik üretin. Süre, CFG ve örnekleme ayarlarını kontrol ederek hassas ve kaliteli ses elde edin. MP3 olarak doğrudan dışa aktarır.",
-    "suggestedUseCases": [
-      "Sosyal videolar, reels veya kısa içerikler için hızlı arka plan müziği üretimi.",
-      "Geçici skorlar veya brifingler için tür, ruh hali ve enstrümantasyon fikirleri oluşturma.",
-      "Canlı yayınlar, odaklanma seansları veya prototipler için ortam ve lo-fi döngüler.",
-      "Tohum ve CFG taramalarıyla hızlıca çoklu stil varyasyonları keşfetme.",
-      "Oyun jam'leri ve tam beste gerektirmeyen seviye teması prototipleme."
-    ],
     "title": "ACE-Step 1.5XL SFT: Metinden Müziğe"
   },
   "68f726502f5a": {
@@ -8226,25 +8082,7 @@
     "title": "Profil Fotoğrafı Stilize Varyasyonları"
   },
   "6a2b37d44146": {
-    "description": "Karakterinizi, sahnenizi ve ürününüzü yükleyin. Tüm görselleri moda editoryal tarzında bir fotoğrafta birleştirir.",
-    "faqItems": [
-      {
-        "answer": "Temiz, yüksek çözünürlüklü kaynaklar kullanın (ör. uzun kenarı 1024–2048 px). Girdiler arasında benzer ölçekler kullanın ki model daha doğal hizalayabilsin. Ürünler için şeffaf PNG'ler temiz yerleşim sağlar.",
-        "question": "Karakter, sahne ve ürün için en iyi görsel boyutları nelerdir?"
-      },
-      {
-        "answer": "Net, önden çekilmiş bir ürün görseliyle başlayın ve brief'te kısıtlamaları belirtin (ör. “logo ve deseni koru”). GeminiImage2Node'da stil/güç kontrolleri varsa, sadakati artırmak için stil gücünü azaltın.",
-        "question": "Bileşimde marka detaylarını (logo, desen) nasıl doğru tutabilirim?"
-      },
-      {
-        "answer": "PrimitiveStringMultiline'da birkaç brief varyantı oluşturun veya varsa GeminiImage2Node'da varyasyon/batch ayarını artırın. BatchImagesNode, sonuç karelerini hızlı karşılaştırma için tek bir iletişim tablosunda birleştirir.",
-        "question": "Aynı kurulumda birden fazla görünüm nasıl üretebilirim?"
-      },
-      {
-        "answer": "SaveImage, dosya adı ön ekini ve formatını (PNG/JPG) kontrol eder. Dosyalar ComfyUI çıkış klasörünüze yazılır. Her çalıştırmada benzersiz bir ön ek belirleyin ki yinelemeler düzenli kalsın.",
-        "question": "Çıktılar nereye ve hangi formatta kaydediliyor?"
-      }
-    ]
+    "description": "Karakterinizi, sahnenizi ve ürününüzü yükleyin. Tüm görselleri moda editoryal tarzında bir fotoğrafta birleştirir."
   },
   "6a74b644797c": {
     "description": "OpenAI Dall-E 3 API ile metin istemlerinden görsel üretin.",
@@ -9113,24 +8951,6 @@
   },
   "7332830d0455": {
     "description": "Rodin'in çok açılı yeniden yapılandırmasıyla kapsamlı 3D modeller oluşturun.",
-    "faqItems": [
-      {
-        "answer": "Nesnenin etrafından farklı açılardan çekilmiş yüksek çözünürlüklü görseller en iyi 3D yeniden yapılandırma sonuçlarını sağlar.",
-        "question": "Bu iş akışı için hangi tür görseller en iyi sonucu verir?"
-      },
-      {
-        "answer": "Evet, Rodin3D_Detail ve Rodin3D_Smooth düğümlerini ihtiyacınıza göre yapılandırarak detay seviyesini ayarlayabilirsiniz.",
-        "question": "Son modelde detay seviyesini ayarlayabilir miyim?"
-      },
-      {
-        "answer": "Son 3D model otomatik olarak 'ComfyUI/output/Rodin3D' dizinine kaydedilir veya Preview3D düğümünden doğrudan dışa aktarabilirsiniz.",
-        "question": "Son 3D model nereye kaydediliyor?"
-      },
-      {
-        "answer": "Evet, Preview3D düğümüyle modeli gerçek zamanlı olarak görselleyebilir ve sonlandırmadan önce gerekli ayarlamaları yapabilirsiniz.",
-        "question": "Modeli sonlandırmadan önce önizlemek mümkün mü?"
-      }
-    ],
     "howToUse": [
       "Bir dizi 2D görselinizi LoadImage düğümüyle iş akışına yükleyin.",
       "Rodin3D_Regular düğümünü yapılandırarak 3D modelinizin temel yapısını oluşturun.",
@@ -9151,32 +8971,7 @@
   },
   "736ab92b893a": {
     "description": "Poz, derinlik ve kenar rehberliğiyle çoklu koşullu video kontrolü. Deneysel geliştirme için kompakt 5B boyut.",
-    "faqItems": [
-      {
-        "answer": "Wan 2.2 Fun Control, kompaktlık ve deneysellik için öncelikli 5B parametreli bir modeldir. Algılanan kaliteyi artırmak için sahneleri basit tutun, güçlü ve temiz Canny kenarları kullanın, klip uzunluğunu azaltın, örnekleme adımlarını makul ölçüde artırın (ör. 20–30) ve CFG'yi düşürerek aşırı doygunluk ve gürültüyü azaltın.",
-        "question": "Sonuçlarım neden yumuşak veya düşük detaylı görünüyor?"
-      },
-      {
-        "answer": "Evet, model çoklu koşulu destekler. Bu şablon varsayılan olarak Canny ile gelir; derinlik veya poz kullanmak için uygun düğümler ekleyip çıktıları Wan22FunControlToVideo'ya bağlayın.",
-        "question": "Kenar yerine derinlik veya poz kullanabilir miyim?"
-      },
-      {
-        "answer": "Model, 24 FPS ve yaklaşık 121 kareye kadar kliplerle eğitildi. 24 FPS'yi eşleştirmek ve klipleri kısa tutmak (2–5 saniye) bu 5B modelde daha stabil hareket ve daha az artefakt sağlar.",
-        "question": "Hangi kare hızı ve süreyi kullanmalıyım?"
-      },
-      {
-        "answer": "Kaynağınızı LoadVideo ile yükleyin, fps ve kare sırasını korumak için GetVideoComponents'ten geçirin ve Canny ile temiz bir kenar haritası oluşturun. Wan22FunControlToVideo'da kontrol gücünü artırın ve CFG'yi düşürün. Sabit bir seed kullanmak tekrarlanabilirliği artırır.",
-        "question": "Referans videodan daha tutarlı hareketi nasıl elde edebilirim?"
-      }
-    ],
     "metaDescription": "Eğitim: ComfyUI'de Wan 2.2 5B Fun Control ile kenar rehberli metinden videoya ve görsel/video'dan videoya üretim. KSampler, ModelSamplingSD3 ve Canny kontrolüyle.",
-    "suggestedUseCases": [
-      "Storyboard önizlemesi: Kenar rehberliğiyle kamera ve karakter hareketini hızlıca bloklamak.",
-      "Logo veya ürün hareket eskizleri: Temiz bir siluet (başlangıç görselinden Canny) ile kısa animasyonlu açılışlar üretmek.",
-      "Referans videodan poz/hareket çalışmaları: Bir klip yükleyin, kenarları çıkarın ve hareketi koruyarak sahneyi yeni bir stilde yeniden oluşturun.",
-      "Ortamlar için konsept teaser'lar: Kenar haritalarıyla yönlendirilen basit kaydırmalar veya paralaks tarzı çekimler.",
-      "Eğitim demoları: Canny'yi açıp kapatarak kontrol koşullandırmasını öğretmek ve aynı istemle sonuçları karşılaştırmak."
-    ],
     "title": "Wan 2.2 5B Fun Control"
   },
   "73a6511dc29e": {
@@ -9481,7 +9276,6 @@
     "title": "Chroma: Metinden Görsele"
   },
   "787cfd599758": {
-    "description": "Metin istemlerinden doğrudan yüksek kaliteli videolar üretin. MiniMax'in gelişmiş AI yetenekleriyle profesyonel CGI efektleri ve stilistik unsurlarla çeşitli görsel anlatımlar oluşturun.",
     "metaDescription": "ComfyUI MiniMax metinden videoya eğitimi: API düğümünü kurun, istem yazın ve güvenli ortamda SaveVideo ile yüksek kaliteli klipler kaydedin.",
     "suggestedUseCases": [
       "Storyboard veya ön görselleştirme için hızlı konsept animasyonlar oluşturma.",
@@ -9805,7 +9599,6 @@
   },
   "7cecbe192fc2": {
     "description": "LTX 2.3 LoRA ile giriş videosundaki herkese Googly Eyes efekti uygular. Bu iş akışı, TheBurgstall tarafından geliştirilen Googlyeyes LTX 2.3 LoRA'i kullanır.",
-    "extendedDescription": "Bu ComfyUI iş akışı, TheBurgstall’ın Googlyeyes LoRA'ini LTX-Video 2.3 üzerinde herhangi bir giriş klibine uygular ve sıradan görüntüleri eğlenceli googly eyes düzenine dönüştürür. Videonuzu VHS_LoadVideo ile içe aktarır, skip_first_frames ve frame_count ile zaman çizelgesini kırpar, ardından kareleri LTX 2.3 çıkarım grubundan (düğüm id: 2e37ecc9-770a-4ac2-972c-e953901f49d3) geçirir; burada Googlyeyes LoRA, LTX‑Video 2.3 temel modeli üzerine yüklenir. Son olarak, VHS_VideoCombine işlenmiş kareleri orijinal kare hızında tekrar videoya birleştirir.\n\nTeknik olarak, boru hattı video‑dan‑videoya çalışır: VHS_LoadVideo ile ayrıştırılan kareler, göz bölgelerini vurgulayıp dönüştüren LTX 2.3 düğümüyle sırayla işlenir ve genel sahne yapısı korunur. Video‑farkındalığı olan bir model boru hattı kullanıldığı için efekt, ardışık karelerde tutarlı kalır. skip_first_frames ve frame_count gibi basit kontroller, zaman çizelgesinin yalnızca istediğiniz bölümünü hedeflemenizi sağlar; uzun kliplerde VRAM ve zaman tasarrufu sağlar.",
     "faqItems": [
       {
         "answer": "LTX‑Video 2.3 temel modeli ve TheBurgstall’ın Googlyeyes LoRA'ine ihtiyacınız var. Her ikisinin de kurulu ve LTX 2.3 düğümünde/grubunda (id: 2e37ecc9-770a-4ac2-972c-e953901f49d3) seçilebilir olduğundan emin olun.",
@@ -9893,7 +9686,6 @@
       "2) VİDEO(lar) ÜRET bölümünde bir video altyapısını etkinleştirin (ör. GrokVideoNode, KlingVideoNode veya GeminiNode). Bu API partner düğümleri kredi harcar—çalıştırmadan önce krediniz olduğundan emin olun.",
       "İlk çekimi üretmek için Play'e basın. Çıktıları PreviewAny'de karşılaştırın, gerekirse düğümleri değiştirin veya ayarlayın ve her model için tekrarlayın. Memnun kaldığınızda, seçilen çekimi SaveVideo ile dışa aktarın."
     ],
-    "metaDescription": "Yönetmen tarzı ComfyUI iş akışı: çekimi blokla, kamera açısını ayarla ve Grok, Kling ve Gemini ile birden fazla video çekimi üret—en iyisini seç.",
     "suggestedUseCases": [
       "Yönetmenler için ön görselleştirme: canlı çekimden önce kamera açılarını ve hareketi hızlıca test edin.",
       "Storyboard hazırlama: yazılı bir sahneyi birden fazla açı seçeneğine dönüştürerek ekiple hizalayın.",
@@ -10193,24 +9985,6 @@
   },
   "83ff3768d42b": {
     "description": "Bir referans görselin stiline ve içeriğine uygun videolar oluşturun. Stil tutarlılığı gerektiren video üretimi için idealdir.",
-    "faqItems": [
-      {
-        "answer": "Hızlı 480p taslaklar ve düşük VRAM için 1.3B kullanın. Daha iyi ayrıntı, güçlü zamansal tutarlılık ve 720p desteği için 14B seçin; ancak daha uzun render süresi ve daha fazla bellek gerektirir.",
-        "question": "Hangi modeli seçmeliyim: VACE-1.3B mi VACE-14B mi?"
-      },
-      {
-        "answer": "WanVaceToVideo'da kare sayısını ayarlayın. “Value = Length(WanVaceToVideo) - 1” yardımcı düğümü CreateVideo ile uyumlu tutar. FPS ve çıktı ayarlarını CreateVideo/SaveVideo'da belirleyin. TrimVideoLatent ile tam süreyi yeniden çalıştırmadan kısaltabilirsiniz.",
-        "question": "Video uzunluğunu ve kare hızını nasıl kontrol edebilirim?"
-      },
-      {
-        "answer": "“First Frame control” grubunu etkinleştirin. SolidMask veya ImageToMask ile korunan alanları tanımlayın, ardından MaskToImage ile uygulayın. Orta seviye cfg (yaklaşık 6) ve KSampler'da sabit bir tohum ile kimlik ve düzen stabilitesini artırın.",
-        "question": "Konu tutarlılığını kareler arasında nasıl sağlayabilirim?"
-      },
-      {
-        "answer": "Evet. Kullandığınız Wan difüzyon model ailesiyle tam olarak eşleşen bir LoRA'i LoraLoader ile yükleyin. CausVid LoRA için yazarın önerisini izleyin (adım 2–4, cfg ≈1.0). Uyuşmayan LoRA'ler kaliteyi düşürebilir veya yüklenmeyebilir.",
-        "question": "Bu iş akışında LoRA kullanabilir miyim?"
-      }
-    ],
     "howToUse": [
       "İş akışını ComfyUI'de yükleyin, ardından “Load models here” grubunu açın. UNETLoader ve VAELoader'ı seçtiğiniz Wan2.1 VACE kontrol noktasına yönlendirin (hızlı 480p taslaklar için 1.3B, daha yüksek kalite ve 720p için 14B). CLIPLoader'ın model ailesiyle uyumlu olduğundan emin olun. İsteğe bağlı olarak, aynı taban modelle eşleşen bir LoRA'i LoraLoader'a ekleyin.",
       "“Load reference image” bölümünde LoadImage ile kaynak görselinizi yükleyin. “Video Size” grubunda hedef çözünürlüğü, görselinizin en-boy oranına uygun ayarlayın.",
@@ -11009,14 +10783,6 @@
         "question": "Kaydedilen videoda ses var mı?"
       }
     ],
-    "howToUse": [
-      "İş akışını yükleyin, ardından kaynak klibinizi VHS_LoadVideo ile içe aktarın. VHS_VideoInfo/GetVideoComponents ile çözünürlük ve FPS'yi doğrulayın.",
-      "SAM3 MASK grubunda: SAM3 ağırlıklarınızı LoadSAM3Model ile yükleyin. SAM3VideoSegmentation ile nesneyi referans karede işaretleyin (pozitif/negatif noktalar veya kutu ile), ardından maskeyi takip etmek için SAM3Propagate çalıştırın. Maskeleri SAM3VideoOutput/MaskToImage ile önizleyin.",
-      "Maske kenarlarını iyileştirin: Hareket bulanıklığı/paralaksı kapsamak için LTXVDilateVideoMask boyutunu artırın (10 civarında başlayın) ve sert geçişleri önlemek için GrowMaskWithBlur ile tüy ekleyin (örn. 12–16 px).",
-      "LOAD FOOTAGE / SET PROMPT TO REMOVE bölümünde: Prompt'u boş bırakın veya yalnızca deliğin içindeki arka planı tanımlayın (tüm sahneyi değil). Örnek: “tuğla duvar ve pencere çerçevesi, yumuşak gölgeler, insan yok.”",
-      "GENERATE çalıştırın. LTXVInpaintPreprocess maskeli alanı yeşil dolduracak; CreateVideo bu rehber plakayı yeniden kodlayacak; LTX 2.3 In‑Outpainting IC‑LoRA alt grafiği, plakayı ve OBJECT_MASK'ı yalnızca deliğin içinde yeni içerik üretmek için kullanacak.",
-      "Çıktıyı gözden geçirin ve SaveVideo ile kaydedin. Eğer artefaktlar varsa, genişletme veya tüy miktarını artırın, prompt'u arka plan ipuçlarına odaklayın veya VHS_GetImageCount + GetImageRangeFromBatch ile kısa bir aralık test edin."
-    ],
     "metaDescription": "VFX için temiz plakalar oluşturun: SAM3 maskeleri + LTX 2.3 maske koşullu inpainting ile nesneleri kaldırın ve ComfyUI'de arka planı yeniden oluşturun.",
     "title": "LTX Cleanplate for VFX"
   },
@@ -11206,12 +10972,6 @@
       "Tasarımı beğendiyseniz, SaveImage ile dışa aktarın. Fikir metnini değiştirerek, stiller arasında geçiş yaparak veya farklı çözünürlükler deneyerek yineleyin."
     ],
     "metaDescription": "ComfyUI Dövme Üretici: dövme promptları oluşturun, stiller arasında geçiş yapın, çözünürlük ayarlayın, önizleyin ve temiz konsept görsellerini kaydedin.",
-    "suggestedUseCases": [
-      "Hızlı stil keşfi: Aynı konuyu blackwork, fine-line, geometric veya sulu boya esintili görünümlerle üreterek yönleri karşılaştırma.",
-      "Müşteri önizlemesi: Kısa bir brief'i danışma sırasında birkaç temiz konsept seçeneğine dönüştürme.",
-      "Flash sheet geliştirme: Bir stili ve çözünürlüğü sabitleyip konu promptunu değiştirerek uyumlu dövme kutucukları toplu üretme.",
-      "Motif iyileştirme: Açıklayıcı terimleri değiştirerek çizgi yoğunluğu ve ayrıntı üzerinde yineleme (örn. \"minimal çizgi çalışması, yüksek kontrast\" vs. \"süslü, nokta gölgelendirme\")."
-    ],
     "title": "Dövme Üretici"
   },
   "911c19a4391b": {
@@ -11683,24 +11443,6 @@
   },
   "94ed41b87579": {
     "description": "AI on the Lot 2026 için yayınlanan ikinci iş akışı; ComfyUI 101 atölye katılımcılarının açıp takip edebilmesi için sunulmuştur. Aynı metinden görsele kurulum, şimdi daha yüksek çözünürlüklü çıktı için büyütme adımı eklenmiş olarak Z-Image Turbo ile.",
-    "faqItems": [
-      {
-        "answer": "İş akışı belirli bir modelle gelmez. Z-Image Turbo düğümü, ComfyUI ortamınıza yüklediğiniz herhangi bir kontrol noktasını kullanır (düğümün sunduğu şekilde). Tercih ettiğiniz temel modeli ve VAE'ü gösterin; grafiğin geri kalanı değişmeden çalışacaktır.",
-        "question": "Bu iş akışı metinden görsele için hangi modelleri kullanıyor?"
-      },
-      {
-        "answer": "Z-Image Turbo/büyütme aşamasına bağlı büyütme faktörü veya güç kontrollerini kullanın. 2x ile başlayın ve yalnızca gerekirse artırın. Kenarlar fazla keskin görünüyorsa, büyütme faktörünü azaltın, keskinleştirme/gücü düşürün (varsa) veya büyütmeden önce daha temiz bir temel için üretim adımlarını biraz artırın.",
-        "question": "Büyütme miktarını nasıl kontrol eder ve aşırı keskinleştirmeden nasıl kaçınırım?"
-      },
-      {
-        "answer": "ImageCompare, temel (büyütme öncesi) görsel ile büyütülmüş görselin yan yana bir kompozitini oluşturur. Detay kazanımlarını kontrol etmek ve artefaktları tespit etmek için kullanın. Karşılaştırmayı göremiyorsanız, her iki görsel çıktısının da ImageCompare girişlerine bağlı olduğundan emin olun ve ardından çalıştırın.",
-        "question": "ImageCompare bana ne gösteriyor?"
-      },
-      {
-        "answer": "Z-Image Turbo düğümünde sabit bir tohum ayarlayın ve kaydedin; istem, adım, rehberlik ve büyütme ayarlarını değiştirmeyin. SaveImage, dosyaları tutarlı adlandırmayla kaydeder; aynı tohum ve parametrelerle, aynı model ve düğüm ayarlarıyla tekrar edilebilir çıktılar elde edersiniz.",
-        "question": "Bir sonucu daha sonra nasıl yeniden üretebilirim?"
-      }
-    ],
     "metaDescription": "İstemden sonuca: ComfyUI'de yerleşik büyütme ve yan yana karşılaştırma ile metinden görsele. Hızlıca üretin, karşılaştırın ve yüksek kaliteli sonuçları kaydedin.",
     "suggestedUseCases": [
       "Hızlı istemlerden sunuma hazır görsellere konsept sanat veya ruh hali panolarını büyütmek.",
@@ -12313,7 +12055,6 @@
   },
   "9bd4bdaa49c0": {
     "description": "Bir metin girdisiyle Qwen3-4B-Thinking modeliyle detaylı, gerekçeli yanıtlar üretin.",
-    "extendedDescription": "Bu ComfyUI iş akışı, Qwen 3.0 (4B, Thinking varyantı) modelini, düğüm grafiği içinde çalıştırabileceğiniz bir metin üreticiye dönüştürür. Qwen3-4B-Thinking ağırlıkları CLIPLoader ile yüklenir, girdiniz ve çözümleme ayarları TextGenerate'a iletilir ve son metin hızlıca kopyalanabilmesi için PreviewAny'de görüntülenir. Grafikte, anahtar parametreleri hızlıca hatırlamanız için bir MarkdownNote düğümü de bulunur.\n\nArka planda, TextGenerate sıcaklık, top_p ve max new tokens gibi ayarlanabilir parametrelerle standart otoregresif çözümleme yapar. CLIPLoader burada, ComfyUI'nin Qwen 3.0 metin kodlayıcı ağırlıklarını (qwen_3_4b.safetensors) models/text_encoders klasöründen bulmasını sağlar. Sonuç, açıklama taslakları, fikir özetleri ve doğrudan ComfyUI'de prompt mühendisliği için detaylı, gerekçeli yanıtlar üretmek üzere kompakt ve tekrarlanabilir bir kurulumdur. 2026/03 itibarıyla ComfyUI, bu iş akışı için 4B Qwen 3.0 modelini destekler.",
     "faqItems": [
       {
         "answer": "qwen_3_4b.safetensors dosyasını ComfyUI/models/text_encoders klasörüne yerleştirin, ardından CLIPLoader düğümünde seçin. TextGenerate düğümü, yüklenen model tanıtıcısını otomatik olarak kullanacaktır.",
@@ -12331,14 +12072,6 @@
         "answer": "Evet, ancak üretim daha yavaş olur ve max new tokens'ı azaltmanız gerekebilir. Düğümde hassasiyet veya bellek tasarrufu seçenekleri varsa etkinleştirin. VRAM boşaltmak için diğer GPU yoğun uygulamaları kapatın.",
         "question": "Bunu CPU veya daha küçük bir GPU'da çalıştırabilir miyim?"
       }
-    ],
-    "howToUse": [
-      "İş akışı JSON'unu ComfyUI'de yükleyin, ardından hızlı parametre özeti için MarkdownNote'u bulun.",
-      "qwen_3_4b.safetensors dosyasını indirip ComfyUI/models/text_encoders klasörüne yerleştirin. CLIPLoader düğümünde bu dosyayı seçin, böylece model hatasız yüklenir.",
-      "TextGenerate düğümünü açıp girdinizi girin. İsteğe bağlı olarak, ton ve yapı için prompt'un başına sistem veya stil talimatı ekleyin.",
-      "Çözümleme parametrelerini ayarlayın: sıcaklık için 0.2–0.7 arası, top_p için yaklaşık 0.9 ve beklenen yanıt uzunluğuna göre yeterli max new tokens değeri seçin.",
-      "Queue/Execute'a tıklayın. Üretim tamamlandığında çıktı metni PreviewAny düğümünde görünecek. Sonucu önizleme panelinden kopyalayın.",
-      "Kalite için yineleyin: hassasiyet için sıcaklığı düşürün, yaratıcılık için artırın; daha uzun yanıtlar için max new tokens'ı yükseltin; yapı için açık biçimlendirme talimatları (ör. madde işaretleri) ekleyin."
     ],
     "suggestedUseCases": [
       "Dokümantasyon, ders notları veya dahili wiki için karmaşık konuları adım adım açıklama.",
@@ -12371,24 +12104,6 @@
   },
   "9c0e04762e99": {
     "description": "SDXL Turbo ile tek adımda görsel üretin.",
-    "faqItems": [
-      {
-        "answer": "En büyük avantajı, yüksek kaliteli görselleri tek adımda üretebilmesi; bu da hem zamandan tasarruf sağlar hem de kullanımı kolaylaştırır.",
-        "question": "SDXL Turbo iş akışının temel avantajı nedir?"
-      },
-      {
-        "answer": "Evet, görsellerin stil ve kompozisyonunu ince ayar yapmak için SamplerCustom düğümündeki parametreleri değiştirebilirsiniz.",
-        "question": "Üretilen görsellerin stilini özelleştirebilir miyim?"
-      },
-      {
-        "answer": "İstenen görsel öğeleri net şekilde tanımlayan açıklayıcı prompt'lar en iyi sonucu verir.",
-        "question": "Bu iş akışıyla en iyi hangi tür prompt'lar çalışır?"
-      },
-      {
-        "answer": "Kesinlikle. SDXL Turbo iş akışı, MarkdownNote düğümüyle sağlanan net dokümantasyon sayesinde kullanıcı dostu olarak tasarlanmıştır.",
-        "question": "Bu iş akışı yeni başlayanlar için uygun mu?"
-      }
-    ],
     "howToUse": [
       "SDXL Turbo iş akışını ComfyUI'de yükleyin.",
       "İstediğiniz metin girdisini CLIPTextEncode düğümüne girin.",
@@ -12974,7 +12689,6 @@
   },
   "a0e9a3b16f63": {
     "description": "Giriş videonuzu basit bir istemle hassas şekilde düzenleyin.",
-    "extendedDescription": "Bu iş akışı, Google'ın Gemini Omni Video'sunu kullanan GeminiVideoOmni düğümüyle tek, iyi yapılandırılmış bir istemle giriş videonuzu hassas şekilde düzenlemenizi sağlar. Kaynak klibinizi LoadVideo ile yükleyerek başlar, ardından kareler ve talimatlarınız GeminiVideoOmni'ye yönlendirilir ve video-dan-videoya dönüşüm gerçekleştirilir. Prompt Constructor adlı küçük, odaklı bir alt grafik (alt grafik id: 331103d2-d660-4a88-abf0-1117dc46b2df), Gemini Omni Video için gereken iki parametreyi (süre ve en-boy oranı) içeren temiz, modele uygun bir istem oluşturmanıza yardımcı olur. Çıktı anında PreviewAny ile incelenebilir ve SaveVideo ile sonlandırılır.\n\nTeknik olarak, iş akışı zamansal (süre: ör. 5s) ve mekansal (en-boy oranı: ör. 16:9) kısıtlamaları doğrudan isteme gömerek belirsizliği azaltır; bu, kararlı ve zamansal olarak tutarlı düzenlemeler için önemlidir. Grafikte gömülü MarkdownNote düğümü, hızlı yineleme için rehberlik ve örnekler sunar. Bu düğümler birlikte, manuel anahtar kareleme veya karmaşık kompozisyon olmadan istem odaklı görsel efektler, renk/stil değişiklikleri veya yerel düzenlemeler için sıkı bir döngü oluşturur.",
     "faqItems": [
       {
         "answer": "Gemini Omni Video modeli, zamansal ve mekansal kısıtlamaları çözmek için her iki alanı da bekler. Bunları sağlamak, zaman kayması, kırpma veya siyah çerçeve oluşumunu önler ve genel tutarlılığı artırır. Doğru eklemek için Prompt Constructor alt grafiğini kullanın.",
@@ -13194,32 +12908,6 @@
   },
   "a3e50e79cb89": {
     "extendedDescription": "Bu iş akışı, metin istemlerini Hunyuan Video 1.5 modeliyle tutarlı 720p videolara dönüştürür; isteğe bağlı 1080p yükseltme ve süper çözünürlük içerir. Akış, net gruplara ayrılmıştır: 1. Adım - Modelleri Yükle, 3. Adım - İstem, 4. Adım - Video Boyutu, Özel Örnekleyici ve isteğe bağlı Video Yükseltme 1080P (Ctrl-B ile etkinleştirin). Akış, Hunyuan’ın metin kodlayıcılarını DualCLIPLoader ile yükler ve isteminizi CLIPTextEncode ile kodlar. EmptyHunyuanVideo15Latent, zamansal tuvali (çözünürlük, kare sayısı, FPS) tanımlar; RandomNoise tohumu ayarlar. UNETLoader, Hunyuan Video 1.5 UNet’u yükler ve SamplerCustomAdvanced (KSamplerSelect, BasicScheduler ve CFGGuider ile yönlendirilir) 720p’de video latenti üretmek için difüzyon adımlarını gerçekleştirir. VAELoader ve VAEDecode (veya bellek verimliliği için VAEDecodeTiled) latentleri karelere dönüştürür, CreateVideo son klibi birleştirir ve SaveVideo ile kaydeder.\n\nDaha yüksek kalite için, iş akışı latent uzayında yükseltme yolu içerir. LatentUpscaleModelLoader ve HunyuanVideo15LatentUpscaleWithModel, çözünürlüğü artırabilir; HunyuanVideo15SuperResolution ise üretim sonrası detayları iyileştirir. EasyCache, kodlamaları önbelleğe alarak yinelemeleri hızlandırır, ancak görsel kaliteden biraz ödün verir. Varsayılan adım sayısı 20’dir; artırmak (ör. Hunyuan ekibinin orijinal ayarlarına yaklaşmak) detayları iyileştirir ama süreyi uzatır. VRAM sınırına takılırsanız, weight_dtype’u fp8_e4n3fn olarak ayarlayın ve VAEDecodeTiled’a geçin.",
-    "faqItems": [
-      {
-        "answer": "Taslaklar için 20 adımda başlayın. Final için 30–40 adım, 720p temel çözünürlük ve HunyuanVideo15SuperResolution’u etkinleştirin. 1080p gerekiyorsa, latent yükseltici yolunu kullanın ancak daha uzun süre bekleyin.",
-        "question": "Kaliteyi çok uzun render süreleri olmadan nasıl artırabilirim?"
-      },
-      {
-        "answer": "Genişlik/yükseklik ve/veya kare sayısını azaltın, weight_dtype’u fp8_e4n3fn olarak ayarlayın, VAEDecodeTiled’a geçin ve 1080p yükseltici grubunu devre dışı bırakın. Diğer GPU uygulamalarını kapatın, gerekirse CFG veya adım sayısını azaltın.",
-        "question": "OOM hatası veya siyah kareler alıyorum. Ne yapmalıyım?"
-      },
-      {
-        "answer": "Çekimleri istemde açıkça tanımlayın (ör. “elde yakın çekim, yavaş yaklaşma, rack focus, duygusal gülümseme”). Lens ve ışık ipuçlarını belirtin (“35mm, altın saat, hacimli ışık”). Cümleleri kısa tutun ve çelişkili direktiflerden kaçının.",
-        "question": "Videoda kamera hareketlerini ve duyguyu nasıl kontrol ederim?"
-      },
-      {
-        "answer": "EasyCache, ara kodlamaları önbelleğe alarak küçük istem değişikliklerinde yinelemeleri hızlandırır. Bir miktar görsel kaliteyi hız için feda eder; görünüm geliştirme aşamasında kullanın, final renderda devre dışı bırakın.",
-        "question": "EasyCache ne işe yarar, ne zaman kullanmalıyım?"
-      }
-    ],
-    "howToUse": [
-      "Şablonu ComfyUI’de yükleyin ve gerekli Hunyuan Video 1.5 ağırlıkları ile metin kodlayıcılarının indirildiğinden emin olun. 1. Adım - Modelleri Yükle’de VAELoader, DualCLIPLoader ve UNETLoader’ı doğru dosyalara yönlendirin. VRAM düşükse, weight_dtype’u fp8_e4n3fn olarak ayarlayın.",
-      "3. Adım - İstem’i açın ve konu, stil ve kamera hareketlerini ayrıntılı şekilde tanımlayan bir istem girin (ör. “alçak açı dolly çekimi, sığ alan derinliği, sinematik aydınlatma”). Şablonunuzda negatif istem yolu varsa, istenmeyen artefaktları bastırmak için doldurun.",
-      "4. Adım - Video Boyutu’na gidin. 720p için genişlik/yükseklik ayarlayın (ör. 1280x720), kare ve FPS seçin (ör. 48–96 kare, 16–24 fps ile 2–6 sn klipler için). Tekrar üretilebilirlik için RandomNoise’da bir tohum ayarlayın.",
-      "Özel Örnekleyici’de hızlı taslaklar için 20 adımda kalın veya kalite için 30–50’ye çıkarın. CFGGuider’ı (ör. 3–7) isteme bağlılık ve doğallık arasında denge için ayarlayın. KSamplerSelect ve BasicScheduler’ı varsayılanda bırakın, deney yapmıyorsanız.",
-      "Temel yolu çalıştırarak 720p video üretin. UNet örnekleme latentleri üretecek, VAEDecode (veya VAEDecodeTiled) karelere çevirecek, CreateVideo birleştirecek ve SaveVideo dosyayı kaydedecek.",
-      "İsteğe bağlı: Video Yükseltme 1080P’yi (Ctrl-B) etkinleştirin. LatentUpscaleModelLoader’da bir yükseltici yükleyin, HunyuanVideo15LatentUpscaleWithModel’i çalıştırın, ardından HunyuanVideo15SuperResolution ile ekstra keskinlik elde edin. Kodlama yavaş veya bellek yoğun olursa VAEDecodeTiled kullanın."
-    ],
     "metaDescription": "ComfyUI ile Hunyuan Video 1.5’te metinden videoya. İstemlerle 720p klipler üretin; isteğe bağlı 1080p yükseltme, kamera kontrolü ve süper çözünürlük.",
     "title": "Hunyuan Video 1.5 Metinden Videoya"
   },
@@ -13979,7 +13667,6 @@
   },
   "adca306765ce": {
     "description": "Bir görsel ve ses dosyası yükleyin, LTX-2.3 ile senkronize dudak hareketlerine sahip yüksek kaliteli bir video oluşturun.",
-    "extendedDescription": "Bu ComfyUI iş akışı, tek bir görsel ve ses kaydını kullanarak LTX-2.3 modeliyle dudak senkronizasyonlu konuşan bir video oluşturur. Portreyi LoadImage ile yükleyin ve sesi LoadAudio ile sağlayın veya RecordAudio ile canlı kaydedin. Her iki akış da LTX-2.3 üretici düğümüne (98ee9e5b-467b-40aa-a534-36033f27d0b4) aktarılır ve burada konu, sesle uyumlu şekilde konuşan bir dizi kare sentezlenir. Ortaya çıkan kareler SaveVideo ile MP4 olarak kodlanır.\n\nTeknik olarak, LTX-2.3 referans görselinizden görsel kimliği ve sağlanan sesin zamansal özelliklerini kullanarak ağız şekillerini ve ince yüz hareketlerini zaman içinde yönlendirir. Düğüm genellikle çıktı çözünürlüğü ve FPS gibi ayarlar sunar; birçok sürümde tekrarlanabilirlik için bir seed ve hareket veya stil yönlendirmek için isteğe bağlı bir metin istemi de bulunur. Grafikteki MarkdownNote, hızlı ipuçları ve gerekli ağırlıkları indirmeniz için resmi Lightricks model depolarına bağlantılar içerir.",
     "faqItems": [
       {
         "answer": "Ağzı açıkça görünen, iyi aydınlatılmış, önden bir portre kullanın (ağızda el, mikrofon veya ağır nesne olmamalı). Yüzü ortalayın ve makul bir çözünürlük kullanın (ör. kısa kenarda 512–1024 px). Aşırı açılardan ve karmaşık arka planlardan kaçının.",
@@ -14085,32 +13772,6 @@
   },
   "aeb81743ddf7": {
     "description": "7 Kling 3.0 FFLF videosu için anahtar kare olarak kullanılacak 8 görseli (sıralı olarak) yükleyin.",
-    "faqItems": [
-      {
-        "answer": "7 FFLF videosu oluşturmak için tasarlanmıştır. 8 sıralı anahtar kareyle çiftler 1–2, 2–3, …, 7–8 olur. Daha fazla veya daha az çekim için çift ayırma yolunu çoğaltıp/silebilirsiniz.",
-        "question": "İş akışı neden tam olarak 8 görsel gerektiriyor?"
-      },
-      {
-        "answer": "BatchImagesNode'u doğal sıralanan dosya adlarıyla kullanın (örn. 01, 02, …, 08). Tek tek yüklerken her LoadImage yolunu iki kez kontrol edin. SaveVideo'dan alınan iletişim tablosu önizlemesi en hızlı doğrulama yoludur.",
-        "question": "Karelerin doğru sırada olduğundan nasıl emin olabilirim?"
-      },
-      {
-        "answer": "PrimitiveNode çıktısını 1920×1080 olarak ayarlayın ve tutarlı görsel boyutları seçin. Kaynaklarınız farklıysa, önceden yeniden boyutlandırma/kırpma adımı ekleyin; aksi halde önizleme ve Kling çıktısında istenmeyen kenar boşlukları veya bozulma olabilir.",
-        "question": "Görsellerim 16:9 oranında değil—kırpılır veya gerilir mi?"
-      },
-      {
-        "answer": "Kling düğüm/API yapılandırmanızı, hız sınırlarını ve çekim başına süreyi kontrol edin. Çözünürlüğü veya uzunluğu azaltmayı, daha az segmenti sırayla kuyruğa almayı ve yeniden çalıştırmadan önce ağ bağlantısının stabil olduğundan emin olmayı deneyin.",
-        "question": "Kling 3.0 çağrıları başarısız oluyor veya zaman aşımına uğruyor—ne yapmalıyım?"
-      }
-    ],
-    "howToUse": [
-      "“Adım 3: İletişim Tablosu İş Akışı” JSON'unu ComfyUI'de yükleyin ve tüm düğümlerin yeşil olduğunu doğrulayın (LoadImage, BatchImagesNode, PrimitiveNode, SaveVideo, Kling 3.0 ve yardımcı düğümler).",
-      "8 görseli tam hikaye sırasına göre içe aktarın. BatchImagesNode ile çoklu dosya yükleyin (dosya adlarının doğru sıralandığından emin olun) veya tek tek LoadImage düğümlerini güncelleyin. Tüm görselleri 16:9 oranına yakın tutun, aksi halde 1080p'de kırpma olabilir.",
-      "PrimitiveNode parametrelerini açın ve 1920×1080 çözünürlük (yazar notu: 1080p), FPS ve çekim başına süreyi ayarlayın. Bunlar hem önizleme temposunu hem de Kling 3.0 istek zamanlamasını kontrol eder.",
-      "İsteğe bağlı olarak, anahtar kare çiftleri arasında kısa otomatik açıklamalar istiyorsanız Gemini-3.1-flsih-lite düğümünü etkinleştirin. Bu notlar, Kling 3.0 istemlerine hafif rehberlik olarak aktarılabilir.",
-      "SaveVideo ile 1080p iletişim tablosu önizlemesini üretmek için grafiği kuyruğa alın. Çıktıyı gözden geçirerek kare sırasını, en-boy oranını ve temposunu doğrulayın.",
-      "Kling 3.0 FFLF düğümlerini çalıştırarak 7 video oluşturun (çiftler: 1–2, 2–3, …, 7–8). Çıktı/video klasöründe kaydedilen klipleri kontrol edin. Bir şey yanlış görünüyorsa, PrimitiveNode'da sıralama/süreyi ayarlayın ve tekrar kuyruğa alın."
-    ],
     "suggestedUseCases": [
       "Storyboard'dan harekete: Görsel bir anlatıyı doğrulayın, ardından her geçişi rehberli bir klibe dönüştürün.",
       "Ürün özelliklerini ortaya çıkarma: Özellik çekimleri arasında sorunsuz, kontrollü geçişler oluşturun.",
@@ -14347,24 +14008,6 @@
     "title": "HY 3D 2.0"
   },
   "b34841f6789c": {
-    "faqItems": [
-      {
-        "answer": "Hayır. MinimaxHailuo03TextToVideoNode, MiniMax API'yi kullanır; üretim MiniMax sunucularında gerçekleşir. Makineniz yalnızca isteği gönderir ve dönen videoyu kaydeder.",
-        "question": "Bu iş akışını çalıştırmak için GPU'ya ihtiyacım var mı?"
-      },
-      {
-        "answer": "Bu iş akışı kısa klipler için tasarlanmıştır. MiniMax H3 modelinin desteklediği 5–15 saniye aralığında süre belirleyin; böylece güvenilir sonuçlar alırsınız.",
-        "question": "Ne kadar uzunlukta video üretebilirim?"
-      },
-      {
-        "answer": "Evet. MiniMax H3, yerel stereo sesli bir video üretir. SaveVideo, klibi ses parçası dahil olarak diske yazar—ayrı birleştirme gerekmez.",
-        "question": "Çıktıda ses var mı?"
-      },
-      {
-        "answer": "Spesifik ve yönlendirici olun: konu, eylem, ortam, stil ve kamera hareketini belirtin (ör. “yavaş dolly”, “havadan takip”). İstenmeyen öğeleri kaldırmak için negatif istem kullanın ve tutarlı yinelemeler için tohum ayarlayın.",
-        "question": "İstem sonuçlarını nasıl iyileştirebilirim?"
-      }
-    ],
     "howToUse": [
       "İş akışını ComfyUI'de yükleyin ve iki düğümün de mevcut olduğundan emin olun: MinimaxHailuo03TextToVideoNode ve SaveVideo.",
       "MinimaxHailuo03TextToVideoNode'u açın ve API kimlik bilgilerinizi girin (kurulumunuza göre gereklidir), ardından kısa bir istem yazın. İstenmeyen öğeleri önlemek için isteğe bağlı olarak negatif istem ekleyin.",
@@ -14372,14 +14015,6 @@
       "SaveVideo'yu istediğiniz çıktı yolu ve dosya adıyla yapılandırın (ör. outputs/minimax_h3_clip.mp4).",
       "Kuyruğa al/Çalıştır'a tıklayın. Düğüm, MiniMax API'yi çağıracak, stereo sesli klibi oluşturacak ve SaveVideo dönen videoyu diske yazacaktır.",
       "Sonucu önizleyin. Gerekirse yineleyin: istemi (net konu, eylem, stil ve kamera hareketi) iyileştirin, süre veya en-boy oranını ayarlayın ve tekrar çalıştırın."
-    ],
-    "metaDescription": "ComfyUI rehberi: MiniMax H3 (Hailuo-03) ile 5–15 sn metinden videoya üretin, yerel stereo ses dahil, SaveVideo ile klibi kaydedin—GPU gerekmez.",
-    "suggestedUseCases": [
-      "Sunumlar, moodboard'lar ve görünüm geliştirme için hızlı konsept görselleştirme.",
-      "Yerel sesli, anında paylaşılabilir kısa sosyal medya klipleri (dikey 9:16).",
-      "Reklam ve film ön görselleştirmesi: kamera hareketlerini ve bloklamayı keşfetmek için hızlı animatikler.",
-      "Pazarlama veya e-ticaret için ürün tanıtımları ve hareket çalışmaları.",
-      "Eğitsel açıklamalar: manuel düzenleme olmadan görsel girişler veya geçişler üretin."
     ],
     "title": "MiniMax H3: Metinden Videoya"
   },
@@ -14433,13 +14068,6 @@
       "İş tamamlandığında, MP4'ü SaveVideo çıktı klasöründen alın ve inceleyin. Çözünürlük, kare/FPS veya hareket ayarlarında yineleme yapın."
     ],
     "metaDescription": "ComfyUI eğitimi: Tek bir görseli LTX-2.5 ile yüksek kaliteli videoya dönüştürün. Yükle, çözünürlük ayarla, kareleri oluştur ve MP4 olarak kaydet—tamamen yerel.",
-    "suggestedUseCases": [
-      "Sinematik ön görselleştirme: mood, ışık ve kamera hissini değerlendirmek için stil karelerinden hızlı hareketli plakalar üretin.",
-      "VFX görünüm geliştirme: ana konsept sanattan hareket çalışmaları oluşturup malzeme ve ışık sürekliliğini test edin.",
-      "Ürün tanıtım çekimleri: tek bir ürün görselini promosyonlar ve açılış sayfaları için hafif bir yörünge veya paralaks klibe dönüştürün.",
-      "Sosyal kısa videolar ve döngüler: reels, hikayeler ve reklamlar için durağanlardan dikkat çekici mikro animasyonlar üretin.",
-      "Animatik yapı taşları: tam prodüksiyona geçmeden önce panolardan hızlıca hareketli sekanslar oluşturun."
-    ],
     "title": "LTX-2.5: Görüntüden Videoya"
   },
   "b3a950cbe689": {
@@ -15991,24 +15619,6 @@
   },
   "c3e308dab99b": {
     "extendedDescription": "Bu ComfyUI iş akışı, gerçekçi ürün yerleştirmeyi açık kaynaklı bir yapı ile otomatikleştirir. En fazla üç ürün görseli ve bir referans kompozisyon sağlarsınız; grafik, ürünleri metin duyarlı detay ve referansa uygun ışıklandırma ile sahneye yerleştirir. Qwen3-VL aşaması girdilerinizi inceler ve bağlama duyarlı bir düzenleme istemi yazar, Flux.2 Klein 9B çoklu görsel birleştirmeyi yapar ve LTX-2.3 son görseli kısa, düzenli bir ürün videosuna dönüştürür. LoadImage, PreviewImage, PreviewAny, BatchImagesNode, StringConcatenate ve SaveVideo gibi temel yardımcı düğümler, yineleme ve dışa aktarmayı kolaylaştırır.\n\nTeknik olarak, ürün ve referans görselleri yüklenir, toplu işlenir ve otomatik ölçeklenir; böylece Flux.2 Klein, kaynak çözünürlüğünüz ne olursa olsun net ve tutarlı girişler alır. İstem, Qwen3-VL tarafından (StringConcatenate ile yönlendirilerek) oluşturulur ve Flux.2 örnekleyiciye aktarılır; bu da yerleşim, etiket doğruluğu ve sahne ışıklandırmasını koşullandırır. Kompozit, PreviewImage/PreviewAny ile onaylandıktan sonra, LTX-2.3 son yerleşimden kısa bir hareketli segment üretir ve SaveVideo sonucu diske kaydeder. Özel çıkarım düğümleri (461b058e-342d-497e-aac1-a5fb6551e33a, fdd45ff8-8dff-43e8-b2c0-2d26053388b8, 6dbca6ef-ca4b-4af8-a99b-b834745f3a9b, 5c2c98c8-2e8f-47ca-9403-686e35a5ef94, 04e3b3b1-a711-485c-be05-f59f9507bd4e, ffacbfba-7659-45df-a3b8-7560f4800088) model çalıştırıcıları ve ölçekleme/koşullandırma mantığını kapsüller; böylece tamamen yerel veya Comfy Cloud üzerinde çalıştırabilirsiniz—kapalı API yok.",
-    "faqItems": [
-      {
-        "answer": "Hayır. İş akışı 1–3 ürün destekler. Kullanılmayan LoadImage düğümlerini boş bırakın; BatchImagesNode yalnızca sağladığınız görselleri işler.",
-        "question": "Üç ürün yuvasının hepsini kullanmak zorunda mıyım?"
-      },
-      {
-        "answer": "Yüksek çözünürlüklü ürün görselleri kullanın (tercihen temiz, önden etiketli) ve mümkünse şeffaf PNG tercih edin. Referans görseli hedef çıktı çözünürlüğüne yakın tutun. Metin veya kenarlar yumuşak görünüyorsa, giriş çözünürlüğünü artırın, Qwen3-VL istemini StringConcatenate ile iyileştirin veya son çıktı boyutunu küçültün.",
-        "question": "Net etiketler ve doğru ambalaj detayı nasıl elde edilir?"
-      },
-      {
-        "answer": "Evet. Tüm aşamalar açık modellerle (Qwen3-VL, Flux.2 Klein 9B, LTX-2.3) ve özel çıkarım düğümleriyle (ör. 461b058e…, fdd45ff8…, 6dbca6ef…, 5c2c98c8…, 04e3b3b1…, ffacbfba…) yerel olarak çalışır. Model ağırlıklarının kurulu olduğundan ve düğüm ayarlarında yolların tanımlı olduğundan emin olun.",
-        "question": "Bunu tamamen çevrimdışı çalıştırabilir miyim?"
-      },
-      {
-        "answer": "Çalışma çözünürlüğünü düşürün, LTX-2.3 süresini kısaltın veya kullanılmayan görsel yuvalarını devre dışı bırakın. Ayrıca, önce küçük boyutta birleştirme yapıp iyi bir tohum kilitleyebilir, ardından donanımınız uygunsa son geçişte yükseltebilirsiniz.",
-        "question": "VRAM yetersizse veya video renderı yavaşsa ne yapmalıyım?"
-      }
-    ],
     "metaDescription": "Qwen3-VL, Flux.2 Klein ve LTX-2.3 ile ürün yerleştirme için ComfyUI iş akışı. Ürün ve referans ekleyin, gerçekçi bir kompozit ve kısa video alın.",
     "suggestedUseCases": [
       "Gerçek ambalaj ve markaya uygun sahnelerle sosyal medya reklamları ve pazar yeri listelemeleri için hızlı maketler.",
@@ -16870,14 +16480,6 @@
         "question": "Video giriş ve çıkışında hangi dosya formatları destekleniyor?"
       }
     ],
-    "howToUse": [
-      "Videonuzu VHS_LoadVideo düğümüyle ComfyUI'ye yükleyin.",
-      "SAM3VideoSegmentation düğümüyle video segmentasyonu için SAM3 modelini yapılandırın.",
-      "TextBox1 düğümüne değiştirmek istediğiniz nesne komutlarını veya referans görsellerini girin.",
-      "Wan2.1 VACE modelini WanVideoSampler düğümüyle inpainting işlemi için kullanın.",
-      "SAM3VideoOutput düğümüyle maskeleme ve değiştirilmiş video segmentlerini önizleyin.",
-      "Son düzenlenmiş videoyu VHS_VideoCombine düğümüyle kaydedin."
-    ],
     "metaDescription": "ComfyUI'de SAM3 ve Wan2.1 VACE modelleriyle komut ve inpainting kullanarak videolardaki nesneleri kolayca değiştirin.",
     "title": "Herhangi Bir Nesneyi Değiştir"
   },
@@ -17641,13 +17243,6 @@
       }
     ],
     "metaDescription": "ComfyUI ile LTX-2.5 kullanarak ilk ve son görsellerden akıcı geçişler üretin. İki kare yükleyin, ara kareleri sentezleyin ve MP4/WebM olarak dışa aktarın.",
-    "suggestedUseCases": [
-      "İki storyboard karesi veya sahne durağanı arasında sinematik geçişler.",
-      "Sosyal içerik ve konsept görselleştirme için portre veya karakter morfları.",
-      "İki çekim arasında akıcı şekilde geçiş yapan öncesi/sonrası ürün tanıtımları.",
-      "Bir düzenlemede iki ortam durağanını bağlayarak köprü sekansı oluşturma.",
-      "Başlık ve açılışlar için logo'dan sahneye veya ikon'dan ürüne geçişler."
-    ],
     "title": "LTX-2.5: FLF2V"
   },
   "d82f4527c76a": {
@@ -18426,28 +18021,6 @@
     "title": "Comfy ile Reklamcılık - Moodboard Oluşturma"
   },
   "e0df9e9c7683": {
-    "faqItems": [
-      {
-        "answer": "OpenAIGPTImage1 düğümü OpenAI’nin gpt-image-1 modelini kullanır. Stil, OpenAIChatConfig’teki temel istem ve FL_PromptMulti şablonuyla kontrol edilir. Yaşlı gazete yerine dergi rengi, tabloid, fidye notu kolajı veya çizgi roman estetiğine geçmek için bunları düzenleyin.",
-        "question": "Görselleri hangi model oluşturuyor ve stili değiştirebilir miyim?"
-      },
-      {
-        "answer": "ImageBatchRepeatInterleaving ile her karenin kaç kez tekrar edileceğini, CreateVideo’da ise FPS’i ayarlayın. Daha fazla tekrar veya düşük FPS, kelime başına ekranda kalma süresini artırır. Hızlı, vurucu kesmeler için daha az tekrar ve yüksek FPS kullanın.",
-        "question": "Her kelimenin ekranda kalma süresini ve temposunu nasıl kontrol edebilirim?"
-      },
-      {
-        "answer": "Evet. OpenAIChatConfig’te sohbet düğümüne yalnızca anlamlı kelimelerden oluşan bir dizi döndürmesini söyleyin (ör. “a”, “an”, “the” gibi artikelleri ve noktalama işaretlerini çıkarın). Ayrıca tipografi için her kelimeyi büyük harfe dönüştürmesini de isteyebilirsiniz.",
-        "question": "Cümlemde noktalama veya gereksiz kelimeler var. Bunları filtreleyebilir miyim?"
-      },
-      {
-        "answer": "FL_PromptMulti’deki görsel istemi netleştirin: kalın serif veya sans-serif başlık, ortalanmış düzen, yüksek kontrastlı mürekkep, kırık beyaz gazete kağıdı ve minimum arka plan karmaşası belirtin. Kısa kelimeler ve büyük harf kullanmak genellikle sonuçları iyileştirir.",
-        "question": "Daha temiz ve okunaklı başlık tipografisi nasıl elde edebilirim?"
-      },
-      {
-        "answer": "Her kelime, gpt-image-1 ile bir görsel üretim çağrısı tetikler; uzun cümleler süreyi ve API maliyetini artırır. OpenAIChatConfig’te kelime sayısını sınırlamayı, testleri küçük görsel boyutlarında yapmayı ve SaveImage ile önizleme almayı düşünebilirsiniz.",
-        "question": "Uzun cümlelerde maliyet ve performans nasıl etkilenir?"
-      }
-    ],
     "metaDescription": "Bir cümle yazın ve otomatik olarak Vox tarzı arşiv gazete eşleşmeli kurgu videosu oluşturun. LLM kelimeleri böler; gpt-image-1 kareleri işler; FPS ve tekrarlar tempoyu belirler.",
     "suggestedUseCases": [
       "Anahtar kelimelerin hızlıca vurgulandığı açıklayıcı video girişleri.",
@@ -18729,7 +18302,6 @@
     "title": "Görselden 3D'ye"
   },
   "e4ab88456b9b": {
-    "description": "Bir sürücü videosu yükleyin ve istediğiniz diyaloğu yazarak LTX 2.3 ile videonuzun lipdub'unu oluşturun. İş akışı, dublajlı sesinizi Chatterbox ile orijinal karakterin sesine klonlar. Karakterinizin konuşmasını değiştirmek için tamamen açık kaynaklı bir iş akışıdır.",
     "extendedDescription": "Bu iş akışı, LTX 2.3 ve Chatterbox ses dönüştürme etrafında tam bir açık kaynak lip-dub hattı kurar. Konuşan bir kişinin \"sürücü\" videosunu ve söylemesini istediğiniz diyaloğu sağlarsınız. LoadVideo klibinizi alır, GetVideoComponents kareleri, FPS ve orijinal sesi çıkarır. Yazdığınız diyalog, PrimitiveStringMultiline isteminden RegexReplace ile noktalama ve boşluk temizliği yapılarak LTX 2.3 Lipdub düğümüne (özel düğüm ID: 1e1eaad5-a949-4d3e-9a68-694e64a936a0) aktarılır. Bu düğüm, LTX 2.3'e bir Lipdub LoRA ince ayarı uygulayarak ağız hareketlerini senaryonuza göre zamanlar ve öznenin kimliğini, baş hareketini ve sahne bütünlüğünü korur.\n\nSes için, aynı diyalog geçici bir dublaj parçası oluşturur ve bu FL_ChatterboxVC'ye aktarılır. Orijinal videonun sesi (GetVideoComponents'tan) ses referansı olarak kullanılarak, Chatterbox VC dublajı konuşmacının tınısı ve vokal özelliklerine uygun şekilde yeniden seslendirir. Son olarak, CreateVideo düzenlenmiş kareleri ve klonlanmış sesi kaynak FPS ile birleştirir, SaveVideo ise nihai lip-sync'li çıktıyı kaydeder. MarkdownNote'daki boyut kuralına dikkat edin: giriş genişliği × yüksekliği hedefinizin yarısı olmalı (örneğin, 960×544 giriş ~1920×1088 çıktı verir).",
     "faqItems": [
       {
@@ -18756,13 +18328,6 @@
       "LTX 2.3 Lipdub düğümünü (ID 1e1eaad5-a949-4d3e-9a68-694e64a936a0) yapılandırın. Video kareleri ve temizlenmiş metni aldığından emin olun. Lipdub LoRA, ağız hareketlerini yönlendirirken kimlik ve hareketi koruyacaktır.",
       "Sesi FL_ChatterboxVC'ye yönlendirin: oluşturulan dublaj/rehber sesi kaynak olarak ve orijinal videonun sesi (GetVideoComponents'tan) ses referansı olarak kullanılır. Dönüşüm seçeneklerini (ör. perde koruma/f0) isteğe göre ayarlayın.",
       "CreateVideo ile düzenlenmiş kareleri klonlanmış sesle kaynak FPS'te birleştirin. Son olarak, SaveVideo ile lipdub'u dışa aktarın. Sonucu inceleyin; hizalama sorunluysa metin zamanlamasını veya noktalamasını değiştirip tekrar çalıştırın."
-    ],
-    "suggestedUseCases": [
-      "Orijinal ekrandaki kimlik ve ses tınısı korunarak sosyal kliplerin yeni dillere dublajlanması.",
-      "Konuşan kafa içeriklerinde yanlış söylenen cümlelerin yeniden çekim olmadan düzeltilmesi.",
-      "Ürün tanıtım veya eğitim videolarının tutarlı sunucularla yerelleştirilmesi.",
-      "Ağız hareketlerinin özel esprilere uygun olduğu temiz, meme tarzı dublajlar oluşturma.",
-      "Hızlı ses testleri: Konuşmacının sesi ve performansı korunarak birden fazla senaryo denemesi."
     ],
     "title": "LTX 2.3 - Lipdub LoRA + Ses Klonlama"
   },
@@ -19152,40 +18717,6 @@
   },
   "e8099b642c9f": {
     "description": "MiniMax H3 ile yalnızca bir metin istemiyle yerel stereo sesli video oluşturun. Bu omni-modal model, tek geçişte ses, efekt ve müziği birlikte sentezler. Çıktı, 2K çözünürlüğe kadar, 24fps ve yaklaşık 15 saniyelik bir videodur; dosya girişi gerekmez — sadece bir istemle video elde edilir. Hızlı konsept görselleştirme, sosyal medya içeriği üretimi ve sesle senkronize hikaye anlatımı için idealdir.",
-    "extendedDescription": "Bu ComfyUI iş akışı, tek bir metin istemini MiniMax H3 ile yerel stereo sesli eksiksiz bir kısa videoya dönüştürür. Omni-modal üretici modelin çekirdeğinde H3 düğümü (4c314f31-ecda-4b08-ae98-faaba1bf613f) bulunur; bu düğüm, görselleri, sesi, efektleri ve müziği tek geçişte birlikte sentezler. ResolutionSelector, kararlı kod çözme için (32’nin katı) geçerli bir genişlik/yükseklik çifti seçer; SaveVideo ise gömülü sesle son konteyneri yazar. Kanvasta bir MarkdownNote hızlı ipuçları ve model bağlantıları sunar. Tipik çıktılar ~15 saniye, 24 fps ve 2K çözünürlüğe kadar olabilir — dosya girişi olmadan hızlı konsept görselleştirme ve sesle senkronize hikaye anlatımı için idealdir.\n\nArka planda iş akışı, MiniMax’in eşleşen VAE’lerini her iki mod için de kullanır: kareler için video VAE (minimax_h3_video_vae_fp16.safetensors) ve stereo ses için ses VAE (minimax_h3_audio_vae_fp32.safetensors). H3 düğümünün birleşik çıktısı doğrudan SaveVideo’ya yönlendirilir; böylece zaten senkronize edilmiş tek bir MP4 (veya seçilen konteyner) elde edersiniz, manuel ses karıştırmaya gerek kalmaz. Model görsel ve sesi birlikte ürettiği için, istemdeki ifadeler her ikisini de yönlendirir: sahneleri, tempoyu ve ses ipuçlarını (“yumuşak piyano müziği”, “çıtırdayan şömine”, “anlatıcı: …” gibi) tanımlayarak zamanlama ve tonu tek geçişte şekillendirebilirsiniz.",
-    "faqItems": [
-      {
-        "answer": "Sesi istemde açıkça tanımlayın. Anlatıcı için “anlatıcı: …”, müzik için enstrüman veya tür belirtin (örn. “hafif piyano arpejleri”), ortam veya efekt için açıklama ekleyin (“şehir ortamı”, “whoosh geçişi”). MiniMax H3 görsel ve sesi birlikte ürettiği için bu ipuçları zamanlama ve vurgunun senkronize olmasına yardımcı olur.",
-        "question": "Metin istemiyle sesi (anlatıcı, müzik, efekt) nasıl kontrol edebilirim?"
-      },
-      {
-        "answer": "Hedef platformunuza uygun bir en-boy oranı (örn. yatay için 16:9) ve kalite/hız dengesine uygun bir megapiksel seviyesi seçin. ResolutionSelector, modelin ve VAE’lerin beklediği şekilde 32’nin katı boyutlar üretir. Taslaklar için ~0.7–0.9 MP, daha yüksek kalite için 1.5–2.0 MP deneyin. Yüksek çözünürlükler daha uzun sürede üretilir.",
-        "question": "ResolutionSelector’da hangi çözünürlüğü seçmeliyim?"
-      },
-      {
-        "answer": "Temel grafik yaklaşık 15 saniye ve 24 fps hedefler; bu, modelin tipik ayarlarıyla uyumludur. H3 düğümü süre veya fps ayarı sunuyorsa değiştirebilirsiniz; ancak daha uzun klipler veya modelin doğal fps’sinden farklı değerler üretim süresini artırır ve zamansal tutarlılığı azaltabilir. Daha uzun hikayeler için birden fazla klip üretip sonradan birleştirin.",
-        "question": "~15 saniyeden uzun veya farklı fps ile çalışabilir miyim?"
-      },
-      {
-        "answer": "MiniMax H3 VAE’lerinin mevcut olduğundan emin olun: minimax_h3_video_vae_fp16.safetensors ve minimax_h3_audio_vae_fp32.safetensors (kanvas notundaki bağlantılara bakın). İş akışı otomatik indirme yapmıyorsa bunları ComfyUI/models/vae klasörüne yerleştirin. Makul üretim süreleri için modern bir GPU önerilir; CPU ile üretim mümkündür ancak çok daha yavaştır.",
-        "question": "İş akışından başka bir şey kurmam gerekir mi?"
-      }
-    ],
-    "howToUse": [
-      "MiniMax H3: Metinden Videoya iş akışını ComfyUI'de yükleyin ve tüm düğümlerin yeşil olduğundan emin olun. İstenirse, kanvas notundaki bağlantılardan VAE’leri indirip ComfyUI/models/vae klasörüne yerleştirin.",
-      "ResolutionSelector’u açın ve bir en-boy oranı ile megapiksel hedefi seçin. Kararlı kod çözme için çıktı genişlik/yükseklik çifti 32’nin katı olarak ayarlanır.",
-      "H3 üretici düğümünü (4c314f31-ecda-4b08-ae98-faaba1bf613f) açın ve isteminizi girin. Hem görsel hem de ses ipuçlarını ekleyin, örn. “Gün doğumunda sisli dağlar üzerinde süzülen drone çekimi; yumuşak piyano ve uzaktan kuş sesleri; anlatıcı: ‘Yeni bir gün başlıyor.’”",
-      "İsteğe bağlı olarak, mevcut ayarları (örn. süre veya tekrar edilebilirlik için tohum) ayarlayın. Çoğu durumda modelin doğal zamanlamasına uygun olması için 24 fps kullanın.",
-      "H3 düğümünün çıktısını SaveVideo’ya bağlayın (şablonda zaten bağlı) ve Kuyruğa Al/Çalıştır’a tıklayın. Üretim süresi çözünürlükle orantılıdır; hızlı önizleme için düşük çözünürlükle başlayın.",
-      "Oluşturulan dosyayı ComfyUI/output (veya özel kayıt yolunuzda) bulun. Sonuç, gömülü stereo sesli tek bir video olup incelemeye veya paylaşmaya hazırdır."
-    ],
-    "metaDescription": "ComfyUI ile MiniMax H3 kullanarak metin isteminden 15sn, 24fps, yerel stereo sesli video oluşturun. Tek geçiş, 2K'ya kadar, girişsiz — sadece istemden videoya.",
-    "suggestedUseCases": [
-      "Müzik ve efektlerin sahneyle uyumlu olduğu hızlı konsept tanıtım videoları veya ön görselleştirme.",
-      "Görsel ve sesin düzenleme gerektirmeden uyumlu olduğu sosyal medya klipleri ve tanıtımları.",
-      "Ekran üstü hareketle sentezlenmiş anlatım ve arayüz seslerinin birleştiği ürün tanıtım videoları.",
-      "Kısa filmler için hikaye taslakları; tempoyu ortam sesi ve geçiş efektleriyle yönlendirme."
-    ],
     "title": "MiniMax H3: Metinden Videoya"
   },
   "e8182e8f88c4": {
@@ -19656,14 +19187,6 @@
   "ed1c4eade3a3": {
     "description": "Seedance 2.0 ile viral bir sinemagraf kare efekti üretmek için tek tıkla çalışan bir iş akışı. Karakterinizin görselini yükleyin, isteğe bağlı olarak sahnedeki hareketi tanımlayın ve oluşturmak için tıklayın. Bu iş akışı, gerçekçi insan girişi yasağını/sınırlamasını atlar. Sinemagraf, durağan bir fotoğraf ile videonun birleşimidir; statik bir görselde ince, tekrarlayan ve kusursuz bir hareket bulunur.",
     "extendedDescription": "Seedance 2.0 - Viral Sinemagraf Efekti, tek bir karakter görselini ince hareketli, kısa ve döngüsel bir sinemagrafa dönüştürür. İş akışı, LoadImage (veya birden fazla için BatchImagesNode) ile durağan görselinizi yükleyerek başlar; ardından hareket açıklamanızı model dostu kısa hareket ipuçlarına dönüştüren hafif bir metin hattı (PrimitiveStringMultiline → RegexReplace → GeminiNode/GeminiNanoBanana2) kullanır. Maske tabanlı bir geçiş, hareketin nerede olacağını belirler: MaskPreview ile bölgeyi görselleştirir, MaskToImage ise maskeyi aşağı akışta kullanılmak üzere dönüştürür; böylece sadece seçili alan hareket eder, çerçevenin geri kalanı tamamen sabit kalır.\n\nTemelde, ByteDance2ReferenceNode, Seedance 2.0’ın referans tabanlı görselden videoya hareketini yalnızca maskelenmiş bölgede uygular; kaynak fotoğraftaki kimlik ve kompozisyonu korur. Kareler GetVideoComponents ve CreateVideo ile birleştirilir; PreviewAny ile sonuçları inceleyebilir, SaveVideo (ve anahtar kare/maske anlık görüntüleri için SaveImage) ile dışa aktarabilirsiniz. Grafik içinde iki özel yardımcı düğüm (f4cfd806-6db2-425e-9f50-3eb8fe546a77 ve e42b05e2-13fc-4ad5-822d-b89a8a297d35) önceden bağlıdır ve tek tıkla çalıştırma için manuel değişiklik gerektirmez. Sonuç; sosyal medya, başlıklar ve karakter tanıtımları için ideal, temiz ve kusursuz bir döngüdür—tüm sahneyi yeniden inşa etmeden hassas, kontrollü hareket.",
-    "howToUse": [
-      "İş akışını ComfyUI'de yükleyin ve kaynak görselinizi LoadImage düğümüne bırakın (birden fazla için BatchImagesNode kullanın).",
-      "PrimitiveStringMultiline düğümüne istediğiniz hareketi tanımlayın (ör. \"saç hafifçe sallanıyor ve gözler kırpıyor\"). RegexReplace ve GeminiNode/GeminiNanoBanana2 bunu otomatik olarak kısa hareket ipuçlarına dönüştürür.",
-      "Hareketli bölgeyi tanımlayın: MaskPreview ile animasyon yapılacak bölgeyi kontrol edin ve gerekirse ayarlayın; ardından MaskToImage ile hareket geçişi için dönüştürün, böylece arka plan sabit kalır.",
-      "ByteDance2ReferenceNode’u açarak hareket yoğunluğu ve döngü uzunluğu gibi ana kontrolleri gözden geçirin (sürümünüzde varsa). Platformunuza uygun fps/süreyi GetVideoComponents/CreateVideo’da ayarlayın.",
-      "Kuyruğa Al/Üret’e tıklayın. Ara kareleri PreviewAny ile izleyin; kenar artefaktları veya titreme görürseniz maske yumuşaklığını veya hareket yoğunluğunu ayarlayın.",
-      "Sonucunuzu SaveVideo (MP4) ile dışa aktarın; yineleme için maske veya ana kareleri kaydetmek isterseniz SaveImage kullanın."
-    ],
     "metaDescription": "Seedance 2.0 ile tek görselden kusursuz bir sinemagraf oluşturun. Hareket alanını maskeleyin, hareketi tanımlayın ve tek tıkla döngüsel video olarak dışa aktarın.",
     "suggestedUseCases": [
       "Sosyal medya gönderileri ve profil başlıkları için karakter portrelerinde ince nefes alma, göz kırpma veya saç hareketi.",
@@ -19676,7 +19199,6 @@
   },
   "eda6aeddc2ec": {
     "description": "Bir kaynak ses dosyası yükleyin, yeni bir ses tonu uygulayın veya farklı bir sesi klonlayın; değiştirilmiş bir ses çıktısı oluşturun.",
-    "extendedDescription": "Bu ComfyUI iş akışı, ElevenLabs Speech-to-Speech API ile ses dönüştürme işlemi yapar. Bir kaynak ses klibi (LoadAudio veya RecordAudio ile) sağlarsınız, hedef sesi seçersiniz (hazır bir ses için ElevenLabsVoiceSelector veya yeni bir klon oluşturmak için ElevenLabsInstantVoiceClone ile) ve ElevenLabsSpeechToSpeech düğümü, orijinalin zamanlamasını ve içeriğini koruyarak seçilen sesin tınısına uygun yeni bir kayıt üretir. Çıktı, SaveAudioMP3 veya SaveAudioOpus ile kaydedilebilir.\n\nTeknik olarak, kaynak dalga formunuz ElevenLabsSpeechToSpeech’e ve bir hedef ses kimliğine yönlendirilir. 1. Seçenek’te, ElevenLabsVoiceSelector ElevenLabs hesabınızı sorgular ve doğrudan kullanılacak bir ses seçer. 2. Seçenek’te, ElevenLabsInstantVoiceClone temiz bir referans örneği yükler ve ardından Speech-to-Speech düğümüne iletilen yeni bir ses kaynağı döndürür. Note düğümü rehberlik içerir ve bazı düğümler başlangıçta atlanır; yalnızca ihtiyacınız olanları etkinleştirebilirsiniz. Bu tasarım, hazır sesler ve anında klonlar arasında kolayca karşılaştırma yapmanızı ve dosya yönetimini açıkça kaydetme düğümleriyle basit tutmanızı sağlar.",
     "howToUse": [
       "İş akışını ComfyUI'de yükleyin ve Note düğümünü okuyun. ElevenLabs düğümlerinde (düğüm alanları veya ComfyUI ortam/yapılandırmasında) ElevenLabs API anahtarınızı ekleyin.",
       "Kaynak sesi sağlayın: LoadAudio ile bir dosya içe aktarın (WAV/MP3/OGG dosyanızı yerleştirin) veya Source Audio grubunda RecordAudio ile bir kayıt alın.",
@@ -20511,7 +20033,6 @@
   },
   "f889bba5102a": {
     "description": "Herhangi bir konuyu ekşi jelibon şeker tarzında bir karaktere dönüştürmek için bir Qwen Image LoRA uygulayın. İsteme bir hayvan adı girerek stilize, yenilebilir görünümlü bir canlı oluşturun.",
-    "extendedDescription": "Bu iş akışı, herhangi bir hayvan istemini Qwen-Image modeli ve bir stil LoRA ile yarı saydam, şeker kaplı \"ekşi jelibon\" karakterine dönüştürür. Grafiğin çekirdeği, metin koşullandırma, örnekleme ve LoRA uygulamasını yöneten tek bir Qwen-Image üretim düğümüdür (id: e5cfe5ba-2ae0-4bc4-869f-ab2228cb44d3), ardından sonucu diske yazan bir SaveImage düğümü gelir. İki açıklama (Note ve MarkdownNote), kullanım ipuçları ve ComfyUI’nin Alt Grafik rehberine bağlantı sağlar, böylece jelibon tarzı bloğu kendi projelerinizde kapsülleyip tekrar kullanabilirsiniz.\n\nArka planda, Qwen-Image düğümü kendi VAE'ünü (qwen_image_vae.safetensors) ve metin kodlayıcısını (Qwen 2.5 VL 7B) yükler, ardından Gummy Animals LoRA'i modelin dikkat katmanlarına enjekte eder. Bu düşük dereceli adaptasyon, temel modeli tam ağı yeniden eğitmeden tutarlı bir jelibon estetiğine yönlendirir. Görünümü, istemdeki ifadelerle (ör. \"tombul corgi, yarı saydam ekşi jelibon, şeker kristalleri\") ve adımlar, rehberlik, çözünürlük, tohum ve LoRA gücü gibi standart üretim parametreleriyle kontrol edersiniz; böylece stil yoğunluğunu konu sadakatiyle dengeleyebilirsiniz. SaveImage düğümü, son kareleri hızlı yineleme için ComfyUI/output klasörünüze kaydeder.",
     "faqItems": [
       {
         "answer": "Evet. Qwen-Image ComfyUI eklentisini kurun ve varlıklarını indirin. qwen_image_vae.safetensors dosyasını models/vae'ye yerleştirin ve Qwen metin kodlayıcısının (Qwen 2.5 VL 7B) eklenti talimatlarına göre kurulu olduğundan emin olun. Gummy Animals LoRA'i LoRA/models dizininize koyun, böylece üretici düğüm onu yükleyebilir.",
@@ -20697,14 +20218,6 @@
   },
   "f9cffe716495": {
     "description": "Metin açıklamalarını yüksek kaliteli videolara dönüştürün. VACE-14B modeliyle 480p ve 720p destekler.",
-    "howToUse": [
-      "ComfyUI'de iş akışını yükleyin ve modelleri indirin: Wan2.1 VACE-14B (480p/720p) veya VACE-1.3B (yalnızca 480p) seçin. UNETLoader, VAELoader ve CLIPLoader'ı Burada modelleri yükleyin grubunda eşleşen kontrol noktalarına yönlendirin.",
-      "İstem grubunu açın ve pozitif isteminizi CLIPTextEncode'a girin. İsteğe bağlı olarak, ikinci bir CLIPTextEncode ile negatif istem (ör. sağlanan Çince kalite filtreleri) ekleyin.",
-      "Çözünürlük ve süre seçin: WanVaceToVideo'da hedef boyutunuzu ayarlayın (14B için 480p veya 720p; 1.3B için 480p) ve kare hızını belirleyin. Belirli bir klip uzunluğu gerekiyorsa TrimVideoLatent ile tam kare sayısını sabitleyin.",
-      "Hız ve kalite arasında karar verin: taslakları hızlandırmak için LoraLoader'ı CausVid LoRA ile 0.3–0.7 güçte etkinleştirin ve KSampler'u ~2–4 adım ve cfg ≈ 1.0 olarak ayarlayın. Nihai kalite için LoRA'i atlayın ve 14B modelinde ~20 adım ve cfg ≈ 6.0 kullanın.",
-      "Grafiği çalıştırın. Hareket titrek veya yumuşak görünüyorsa, LoRA gücünü azaltın, birkaç adım ekleyin veya cfg'yi biraz düşürün. İçerik amacınızdan saparsa, istemi ayarlayın ve KSampler'da yeni bir tohum deneyin.",
-      "Sonucunuzu dışa aktarın: CreateVideo + SaveVideo ile MP4 yazın (fps/bitrate ayarlayın), hızlı önizleme döngüsü için SaveAnimatedWEBP kullanın."
-    ],
     "metaDescription": "ComfyUI Wan2.1 VACE metinden videoya eğitimi: 480p/720p klipler üretin, LoRA ile hızı ayarlayın, MP4/WEBP dışa aktarın; adım adım net rehberlik.",
     "suggestedUseCases": [
       "Yalnızca metinle storyboard ve animatikler için hızlı önizleme.",
@@ -20912,7 +20425,6 @@
   },
   "fd3af468b1e2": {
     "description": "İki referans görselden sinematik video üretin: Seedance 2.0 Mini ile, yapay zeka destekli kamera hareketi ve tutarlı karakter üretimiyle tek bir video çıktısı elde edin. Hikaye anlatımı, marka içeriği ve kısa film üretiminde çekim kompozisyonu ve görsel sürekliliğin önemli olduğu durumlar için idealdir.\n\n",
-    "extendedDescription": "Seedance 2.0 Mini: Referans ile Videoya, iki durağan görseli yapay zeka destekli kamera hareketi ve güçlü karakter tutarlılığı ile tek bir sinematik videoya dönüştürür. ComfyUI'de iş akışı sade ve odaklıdır: iki LoadImage düğümü, Seedance 2.0 Mini modelini çalıştıran ByteDance2ReferenceNode'a veri sağlar ve kareler SaveVideo ile son klibe kodlanır. Genellikle biri kimlik (yüz/özne) için yakın plan, diğeri poz, kıyafet veya sahne için daha geniş bir görsel olmak üzere tamamlayıcı iki referans kullanılır; model, zaman boyunca aynı özneyi koruyacak şekilde ipuçlarını harmanlar ve sanal kamerayı hareket ettirerek çekim benzeri bir sonuç üretir.\n\nTeknik olarak, ByteDance2ReferenceNode her iki referans görseli alır ve bu görsellere dayalı bir kare dizisi sentezler. Hareket, kompozisyon ve zamansal tutarlılığı dahili olarak yönetir; ayrı bir örnekleyici veya akış düğümüne gerek yoktur. SaveVideo, üretilen kareleri seçtiğiniz çözünürlük ve FPS ile birleştirir. Minimum düğüm seti, hızlı yineleme için idealdir: referansları değiştirin, hareket/uzunluk ayarlarını düzenleyin ve hikaye anlatımı, marka içeriği veya kısa film sahneleri için hızlıca klipler dışa aktarın.",
     "faqItems": [
       {
         "answer": "İş akışı iki referans için tasarlanmıştır: biri kimlik, diğeri poz veya stil için. Sadece bir görseliniz varsa, her iki girişe de verebilirsiniz; ancak tamamlayıcı ikinci bir görsel kullanmak, daha dinamik hareket ve çeşitlilik sağlar.",
@@ -21089,25 +20601,6 @@
   },
   "fedbcfb05b08": {
     "description": "Filigranlı bir giriş videosu yükleyin ve tek tıkla filigranları kaldırın.",
-    "extendedDescription": "Bu ComfyUI iş akışı, bir videodaki kalıcı filigranları, her karede LoRA destekli bir difüzyon geçişiyle üzerini boyayarak kaldırır. İş akışı, LoadVideo ile klibinizi içe aktarır ve GetVideoComponents ile kareleri, boyutları ve zamanlama bilgisini çıkarır. Temel işlem, iki özel düğüm (UUID: 3b019976-c705-40af-8f45-081975d72105 ve 83cfc570-fff1-4869-8c43-d39ef189634b) tarafından yürütülür; bu düğümler, filigranın bulunduğu alanı temiz arka plan detayıyla yeniden oluşturmak için dizi boyunca LTX 2.3 LoRA rehberli boyama adımını uygular. Son olarak, SaveVideo işlenmiş kareleri yeni bir video dosyası olarak birleştirir.\n\nTeknik olarak, bu işlem hattı, Stable Diffusion tarzı bir modelin LTX 2.3 LoRA adaptörüyle güçlendirilmiş haliyle video-dan-video'ya boyama gerçekleştirir; böylece yeniden yapılandırma, filigranı bastırırken gerçekçi içeriklere yönlendirilir. Özel işlem aşaması, kare bazında tutarlılığı korur ve yalnızca işaretli alanın yeniden oluşturulmasını sağlayan maske tabanlı düzenlemeler kullanır; böylece çerçevenin geri kalanı korunur. İşlem kare seviyesinde ve boyama ile yürütüldüğü için, geleneksel filtrelerdeki tipik bulanıklık veya leke izlerinden kaçınılır ve yarı saydam, köşe logolarında daha iyi sonuç verir. Bu, sahip olunan veya lisanslı görüntüleri manuel rotoskopi olmadan temizlemek için pratik, tek tıkla bir çözümdür.",
-    "faqItems": [
-      {
-        "answer": "Boyama işlemi için LTX 2.3 LoRA rehberli bir işlem hattı kullanır. LTX 2.3 LoRA'yi models/loras dizinine yerleştirin ve uyumlu bir temel kontrol noktasının models/checkpoints içinde olduğundan emin olun. Özel işlem düğümü (UUID: 3b019976-c705-40af-8f45-081975d72105 ve 83cfc570-fff1-4869-8c43-d39ef189634b) LoRA'yi video karelerine uygular.",
-        "question": "Bu iş akışı filigranları kaldırmak için hangi modeli kullanıyor?"
-      },
-      {
-        "answer": "Sürekli, sabit filigranlar (örn. köşe logoları veya tarih damgaları) için optimize edilmiştir. Hareketli, animasyonlu veya geniş alan kaplayan üst yazılar tutarlı şekilde boyanması daha zordur ve parametre ayarı, ön maskeleme veya manuel temizlik gerektirebilir.",
-        "question": "Hareketli veya animasyonlu filigranlarda çalışır mı?"
-      },
-      {
-        "answer": "SaveVideo genellikle yalnızca işlenmiş video akışını yazar. Orijinal sesi istiyorsanız, işlem sonrası bir video editörü veya şu komutla birleştirin: ffmpeg -i clean.mp4 -i source.mp4 -map 0:v -map 1:a -c copy final.mp4.",
-        "question": "Çıktıda orijinal ses korunur mu?"
-      },
-      {
-        "answer": "LoRA ağırlığını ve gürültü azaltma gücünü orta derecede artırmayı, işlem gürültüsünü azaltmak için hafifçe küçültmeyi ve filigran bölgesinin özel düğümdeki boyama maske ayarlarıyla tamamen kapsandığından emin olmayı deneyin. Çok inatçı durumlarda, sahne kesitleri etrafında bölümler halinde işleyin.",
-        "question": "Zor filigranlarda sonucu nasıl iyileştirebilirim?"
-      }
-    ],
     "howToUse": [
       "İş akışını ComfyUI'de açın ve gerekli düğümlerin mevcut olduğundan emin olun: LoadVideo, GetVideoComponents, iki özel işlem düğümü (UUID: 3b019976-c705-40af-8f45-081975d72105 ve 83cfc570-fff1-4869-8c43-d39ef189634b) ve SaveVideo.",
       "LTX 2.3 LoRA dosyasını ComfyUI models/loras dizinine yerleştirin ve uyumlu temel kontrol noktasının models/checkpoints içinde mevcut olduğundan emin olun (özel işlem düğümü her ikisine de referans verecektir).",

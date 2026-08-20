@@ -2296,14 +2296,6 @@
         "question": "Como comparar e exportar resultados?"
       }
     ],
-    "howToUse": [
-      "Carregue o JSON do fluxo de trabalho no ComfyUI. Identifique os dois nós LoadImage: o superior é Pessoa, o inferior é Roupa (veja o MarkdownNote para dicas rápidas).",
-      "Escolha uma foto de pessoa clara, de frente, com a parte superior do corpo visível e poucas obstruções. Para a roupa, use uma imagem de produto bem iluminada, de frente e com fundo simples (sem modelo).",
-      "Arraste as imagens para seus respectivos nós LoadImage. Confirme que ambos estão conectados ao FluxVTONode e que a saída do FluxVTONode está ligada ao SaveImage, ImageCompare e (opcionalmente) ImageStitch.",
-      "Clique em Queue Prompt/Execute. O FluxVTONode irá alinhar e transferir a roupa para a pessoa, preservando rosto e pose.",
-      "Revise as saídas: use ImageCompare para ver antes/depois rapidamente e ImageStitch se o fluxo fornecer um painel 3-em-1 (roupa, pessoa, resultado). Se o alinhamento não ficar bom, tente uma foto de pessoa com pose mais reta ou uma imagem de roupa com vista frontal mais clara, depois execute novamente.",
-      "Quando estiver satisfeito, configure o caminho/nome do arquivo no SaveImage se necessário e execute novamente (ou clique com o direito na prévia salva) para exportar a imagem final da prova virtual."
-    ],
     "metaDescription": "ComfyUI FLUX Virtual Try-On: aplique uma imagem de roupa a uma foto de pessoa preservando rosto e pose, com comparação antes/depois e salvamento fácil.",
     "suggestedUseCases": [
       "Mockups para e-commerce: visualize como um produto pode ficar em um modelo sem ensaio fotográfico.",
@@ -3084,14 +3076,7 @@
       "Defina o caminho do arquivo de saída no VHS_VideoCombine. Opcionalmente, se seu Video Helper Suite suportar, configure passagem de áudio ou planeje remuxar o áudio depois.",
       "Execute o fluxo. Verifique o vídeo de saída para suavidade e artefatos. Se necessário, ajuste o fator de interpolação ou configurações de codificação e execute novamente."
     ],
-    "metaDescription": "Tutorial ComfyUI: Interpolação de quadros GIMM VFI para aumentar FPS sem mudar a duração do vídeo usando VHS_LoadVideo e VHS_VideoCombine.",
-    "suggestedUseCases": [
-      "Suavizar filmagens de mão ou com gimbal para reduzir micro-tremores sem alterar o tempo de execução.",
-      "Aumentar FPS de capturas de tela ou movimentos de UI para maior clareza de movimento.",
-      "Converter material cinematográfico de 24/30 fps para 48/60+ fps para reprodução fluida em telas de alta taxa de atualização.",
-      "Aumentar densidade temporal antes de processamentos adicionais (ex: estabilização ou redução de ruído) que se beneficiam de mais quadros.",
-      "Aprimorar gravações de animação ou jogos onde o ritmo consistente de quadros melhora a qualidade percebida."
-    ]
+    "metaDescription": "Tutorial ComfyUI: Interpolação de quadros GIMM VFI para aumentar FPS sem mudar a duração do vídeo usando VHS_LoadVideo e VHS_VideoCombine."
   },
   "26e1f4eddd7e": {
     "description": "Insira um prompt de texto descrevendo a cena desejada. Gere quatro imagens estéticas e de alta qualidade que interpretam seu prompt com variedade criativa.",
@@ -4591,7 +4576,6 @@
   },
   "3cb47a67b81a": {
     "description": "Geração estilizada de texto para vídeo usando os LoRAs LTX 2.3 da VRGameDevGirl84 + Workflow, adaptado para rodar no Comfy Cloud. Cria mundos e personagens de feltro adoráveis.",
-    "extendedDescription": "LTX 2.3 - Felt Aconchegante é um fluxo de trabalho estilizado de texto para vídeo que utiliza os LoRAs LTX 2.3 da VRGameDevGirl84 junto ao modelo LTX-2.3-22B-DISTILLED-1.1 para gerar animações curtas e adoráveis de \"feltro\" a partir de um prompt. A geração principal é feita por um nó personalizado LTX (ID 45d6b185-beee-4467-b4c2-debdf835cb35) configurado para carregar o VAE de vídeo LTX2 (LTX2_video_vae_bf16.safetensors) para amostragem de vídeo em espaço latente. Você escolhe um LoRA em um menu suspenso, inclui sua palavra-chave no prompt (por exemplo, F3ltCut0u7 para o visual feltro aconchegante), e o nó produz uma sequência de quadros estilizados. O nó MarkdownNote embutido na tela fornece instruções rápidas e lista as palavras-chave dos LoRA, assim você não precisa sair do workspace.\n\nApós a difusão, os quadros são montados em um clipe reproduzível com o VHS_VideoCombine, onde você define a taxa de quadros e o formato de saída. Essa separação (gerar quadros primeiro, depois codificar) torna a iteração rápida e previsível: você pode ajustar prompts, força do LoRA, seed, quantidade de quadros ou resolução no nó de geração, e depois rodar apenas a etapa de combinação para mudar FPS ou container. O resultado é um pipeline confiável e amigável para iniciantes para criar animações suaves e artesanais—ótimo para vinhetas aconchegantes, trechos de personagens ou posts sociais em loop. Observação: o VAE de áudio (LTX2_audio_vae_bf16.safetensors) está listado nos assets, mas não está conectado neste canvas por padrão.",
     "faqItems": [
       {
         "answer": "Sim. Cada LoRA do LTX 2.3 tem uma palavra-chave (ex: F3ltCut0u7) que ativa seu estilo. Inclua no prompt positivo junto com o assunto para resultados consistentes.",
@@ -4776,14 +4760,6 @@
         "answer": "Tente aumentar os steps do KSampler moderadamente, diminuir o CFG se o som estiver áspero e manter prompts concisos e específicos. Garanta que o VAE correto do Ace-Step esteja carregado e evite durações muito longas em um único passe se notar instabilidade.",
         "question": "Como melhoro a qualidade do áudio ou reduzo artefatos?"
       }
-    ],
-    "howToUse": [
-      "Carregue o JSON do fluxo no ComfyUI, depois aponte UNETLoader e VAELoader para seus checkpoints UNet e VAE do Ace-Step 1.5XL.",
-      "Escolha o modo de letra: defina o ComfySwitchNode para Automático (use Tema + BPM + Duração) ou Manual (cole letras em PrimitiveStringMultiline).",
-      "Para letras automáticas: insira um Tema curto, defina BPM (PrimitiveInt) e Duração (PrimitiveFloat). Os nós StringReplace/TextGenerate vão gerar letras estruturadas no tamanho da faixa.",
-      "Para letras manuais: cole suas letras e, se desejar, adicione estilo ou mood nos grupos de Prompt que alimentam o TextEncodeAceStepAudio1.5.",
-      "Configure o básico da geração: defina seed/steps/CFG em KSampler, confirme a duração em EmptyAceStep1.5LatentAudio e mantenha ModelSamplingAuraFlow no padrão, a menos que precise de outro sampler.",
-      "Coloque o fluxo na fila para gerar. Use PreviewAny para ouvir, depois ajuste prompts ou sampler se necessário. Quando estiver satisfeito, defina nome/format em SaveAudioAdvanced e execute para exportar."
     ],
     "metaDescription": "Gerador de Músicas ComfyUI: use Ace-Step 1.5XL para criar letras automáticas com BPM/duração ou use as suas, depois gere e exporte uma música completa.",
     "title": "Gerador de Músicas"
@@ -5587,11 +5563,6 @@
   },
   "46a303cbccf9": {
     "description": "Gere um novo vídeo alimentando o MiniMax H3 com uma imagem de referência, até nove imagens, três vídeos e três clipes de áudio junto com um prompt de texto, permitindo que o modelo combine identidade de personagem, movimento, câmera, voz ou estilo dessas fontes enquanto produz áudio estéreo nativo em uma única passagem. A saída é um único vídeo MP4 em até 2K de resolução e 24fps por cerca de 15 segundos. Ideal para animação consistente de personagens, geração de vídeo com transferência de estilo e criação de conteúdo sincronizado com áudio.",
-    "extendedDescription": "",
-    "faqItems": [],
-    "howToUse": [],
-    "metaDescription": "",
-    "suggestedUseCases": [],
     "title": "MiniMax H3: Referência para Vídeo"
   },
   "46a80518c9c6": {
@@ -6546,33 +6517,6 @@
     "title": "Gerar Modelo 3D a partir de Imagem Única"
   },
   "50199f76fe74": {
-    "faqItems": [
-      {
-        "answer": "Sim. Mantenha os caracteres chineses intactos conforme fornecidos no Note/MarkdownNote. Adicione suas instruções de edição após eles. Remover ou alterar pode afetar o condicionamento e gerar resultados inconsistentes.",
-        "question": "Preciso manter os caracteres chineses nas notas de prompt?"
-      },
-      {
-        "answer": "O fluxo é ajustado para personagens ilustrados (usa uma ilustração LoRA). Você pode tentar fotos, mas para melhores resultados reduza a intensidade da ilustração LoRA e confie mais na reiluminação para evitar estilização excessiva.",
-        "question": "Posso usar personagens fotografados ou apenas ilustrações?"
-      },
-      {
-        "answer": "Reduza a intensidade da reiluminação LoRA, refine suas instruções de prompt (ex: luz mais suave, temperatura de cor neutra) e garanta que o fundo não esteja saturado ou estourado. Pequenos ajustes no prompt e equilíbrio das intensidades LoRA geralmente resolvem.",
-        "question": "Por que meus resultados estão superexpostos ou com cor alterada?"
-      },
-      {
-        "answer": "Um PNG transparente (silhueta limpa) gera o melhor resultado. Se sua fonte não tem alpha, faça a máscara do personagem antes de importar para evitar halos ou vazamentos de fundo nas bordas.",
-        "question": "Preciso de um recorte com transparência para o personagem?"
-      }
-    ],
-    "howToUse": [
-      "Abra o fluxo no ComfyUI. Se estiver rodando localmente, baixe os modelos referenciados (ex: codificadores de texto como qwen_2.5_vl_7b_fp8_scaled.safetensors) para a pasta models/text_encoders para que o Subgraph possa carregá-los.",
-      "Carregue seus inputs: conecte uma imagem de personagem (PNG com transparência recomendado) ao nó LoadImage de personagem e uma imagem de ambiente/fundo ao LoadImage de ambiente.",
-      "Prompt: localize o nó Note/MarkdownNote no grafo. Mantenha os caracteres chineses exatamente como estão, depois adicione suas instruções de edição após eles. Exemplo: （保留中文说明）…，补充：soft side light, warm key, subtle rim light, match environment shadows.",
-      "Ajuste o Subgraph: selecione o nó com type ID 9e3c3756-d15f-4361-8e99-c35673036e68. Ajuste os controles expostos (ex: intensidade da ilustração LoRA, intensidade da reiluminação LoRA, opções de mesclagem) para equilibrar estilo e iluminação. Se precisar de controle mais fino, clique duas vezes para abrir o Subgraph e ajustar parâmetros internos.",
-      "Execute: rode o fluxo para visualizar os resultados. Itere refinando o texto do prompt (adicione após o texto chinês), ajustando as intensidades LoRA e reexecutando até que a iluminação do personagem e o ambiente estejam coesos.",
-      "Exporte: o nó SaveImage grava as saídas na pasta ComfyUI/output. Defina um prefixo de nome de arquivo se disponível para organizar versões."
-    ],
-    "metaDescription": "Reilumine personagens ilustrados para combinar com um novo ambiente e mescle-os no ComfyUI usando Subgraph com ilustração + reiluminação LoRA. Inclui dicas de prompt.",
     "suggestedUseCases": [
       "Storyboard e key art: reiluminar poses consistentes de personagens em múltiplos fundos.",
       "Composições anime/ilustração: inserir personagens estilizados em novas cenas mantendo o estilo original.",
@@ -8547,14 +8491,7 @@
   },
   "6a2b37d44146": {
     "description": "Envie seu personagem, cena e produto. Integra todas as imagens em uma fotografia de estilo editorial de moda.",
-    "extendedDescription": "Este fluxo de trabalho ComfyUI constrói rapidamente uma folha de contato para conceitos editoriais de moda, compondo três entradas—seu personagem, um cenário/fundo e um produto—em imagens coesas. Três nós LoadImage trazem seus ativos, um nó PrimitiveStringMultiline armazena seu briefing criativo, e um GeminiImage2Node usa o modelo \"Nano Banana Pro\" para integrar as imagens conforme suas instruções (iluminação, clima, estilo, composição). Como o modelo condiciona em todas as três fontes mais texto, ele pode harmonizar cor e luz mantendo identidade e detalhes do produto.\n\nApós o GeminiImage2Node produzir uma ou mais variações, um BatchImagesNode monta tudo em uma folha de contato multi-tile para revisão rápida lado a lado. Por fim, SaveImage grava a grade resultante (e/ou quadros individuais, dependendo da configuração do grafo) na sua pasta de saída. O resultado é uma ferramenta prática e amigável à iteração: alimente com novos personagens, cenas ou produtos e compare rapidamente direções editoriais sem reconstruir o pipeline.",
-    "suggestedUseCases": [
-      "Exploração de lookbook de moda: compare rapidamente direções de iluminação e estilo em várias composições.",
-      "Testes de herói e lifestyle para e-commerce: posicione um produto com presença consistente de personagem em diferentes cenários para avaliar impacto visual.",
-      "Planejamento de campanhas sociais: gere uma grade de variações editoriais para selecionar os melhores criativos.",
-      "Apresentações para clientes: produza folhas de contato polidas que comunicam múltiplos conceitos em um único material.",
-      "Desenvolvimento de moodboard: harmonize referências diversas (personagem, cenário, produto) em quadros editoriais unificados."
-    ]
+    "extendedDescription": "Este fluxo de trabalho ComfyUI constrói rapidamente uma folha de contato para conceitos editoriais de moda, compondo três entradas—seu personagem, um cenário/fundo e um produto—em imagens coesas. Três nós LoadImage trazem seus ativos, um nó PrimitiveStringMultiline armazena seu briefing criativo, e um GeminiImage2Node usa o modelo \"Nano Banana Pro\" para integrar as imagens conforme suas instruções (iluminação, clima, estilo, composição). Como o modelo condiciona em todas as três fontes mais texto, ele pode harmonizar cor e luz mantendo identidade e detalhes do produto.\n\nApós o GeminiImage2Node produzir uma ou mais variações, um BatchImagesNode monta tudo em uma folha de contato multi-tile para revisão rápida lado a lado. Por fim, SaveImage grava a grade resultante (e/ou quadros individuais, dependendo da configuração do grafo) na sua pasta de saída. O resultado é uma ferramenta prática e amigável à iteração: alimente com novos personagens, cenas ou produtos e compare rapidamente direções editoriais sem reconstruir o pipeline."
   },
   "6a74b644797c": {
     "description": "Gere imagens a partir de prompts de texto usando a API OpenAI Dall-E 3.",
@@ -9383,7 +9320,6 @@
   },
   "72448fe4e4b5": {
     "description": "Gere imagens guiadas por detecção de bordas usando Flux.1 Canny.",
-    "extendedDescription": "O fluxo de trabalho Flux.1 Modelo Canny no ComfyUI foi projetado para aprimorar a geração de imagens integrando detecção de bordas com o modelo Flux.1. Este fluxo utiliza a técnica de detecção de bordas Canny para guiar o processo de geração, garantindo que as imagens resultantes sigam de perto os contornos estruturais das imagens de entrada. O fluxo emprega uma série de nós, incluindo o nó Canny para detecção de bordas e o nó FluxGuidance para incorporar essas bordas ao processo de geração. Ao utilizar esses nós, o usuário obtém saídas mais controladas e precisas, sendo especialmente útil para tarefas que exigem a manutenção de detalhes estruturais específicos.\n\nO fluxo começa com o carregamento dos modelos necessários, como Flux.1 e CLIPTextEncode para condicionamento textual. O nó KSampler é então usado para amostrar imagens com base nas bordas detectadas e no prompt de texto fornecido. O nó VAEDecode ajuda a decodificar o espaço latente amostrado em uma imagem visível, que é então salva usando o nó SaveImage. Esta configuração é especialmente benéfica para artistas e designers que precisam gerar imagens mantendo a integridade de contornos ou formas específicas, oferecendo um equilíbrio entre liberdade criativa e fidelidade estrutural.",
     "faqItems": [
       {
         "answer": "O nó Canny detecta bordas na imagem enviada, fornecendo um guia estrutural para o processo de geração de imagens.",
@@ -9401,14 +9337,6 @@
         "answer": "O nó FluxGuidance integra as bordas detectadas ao processo de geração, garantindo que a saída final siga o guia estrutural.",
         "question": "Como o nó FluxGuidance contribui para o fluxo?"
       }
-    ],
-    "howToUse": [
-      "Carregue o fluxo Flux.1 Modelo Canny no ComfyUI.",
-      "Envie uma imagem que deseja usar como guia estrutural.",
-      "Configure o nó Canny para detectar bordas na imagem enviada.",
-      "Insira um prompt descritivo no nó CLIPTextEncode.",
-      "Execute o fluxo para gerar uma imagem guiada pelas bordas detectadas.",
-      "Salve a imagem final usando o nó SaveImage."
     ],
     "metaDescription": "Gere imagens precisas com o Modelo Flux.1 Canny usando detecção de bordas no ComfyUI. Perfeito para manter detalhes estruturais na geração de imagens.",
     "suggestedUseCases": [
@@ -10848,13 +10776,6 @@
     "description": "",
     "extendedDescription": "Este fluxo do ComfyUI cria storyboards publicitários rapidamente, transformando uma grade simples de 6 quadros e uma lista de cenas em esboços limpos em preto e branco, podendo depois elevar esses esboços a styleframes de qualidade de produção. O grupo STORYBOARD GENERATOR recebe suas descrições de cenas do INPUT SHOT LIST, mescla com instruções de estilo via StringConcatenate e envia para OpenAIGPTImage1 (gpt-image-1 da OpenAI) ou GeminiImage2Node para geração de imagem. A primeira imagem carregada é usada como referência da grade, guiando o modelo a desenhar dentro de cada quadro e colocar a descrição como legenda abaixo. BatchImagesNode processa todos os seis quadros de uma vez, e SaveImage grava o storyboard final. Nós MarkdownNote no grafo trazem dicas, enquanto valores de PrimitiveNode definem padrões como estilo monocromático e número de quadros.",
     "metaDescription": "Crie storyboards publicitários de 6 quadros a partir de uma lista de cenas e eleve-os a styleframes usando nós de imagem OpenAI ou Gemini no ComfyUI.",
-    "suggestedUseCases": [
-      "Apresentações e revisões com clientes: storyboards rápidos e consistentes de 6 quadros para comerciais ou spots digitais.",
-      "Pré-visualização interna: iterar enquadramentos e beats de produto antes de filmar.",
-      "Exploração de estilo: converter um esboço mais moodboard em keyframes polidos.",
-      "E-commerce e lançamentos: storyboard de cenas principais e transições para anúncios curtos.",
-      "Adaptações para redes sociais: transformar uma lista de cenas em múltiplas narrativas de 6 quadros."
-    ],
     "title": "Comfy para Publicidade - Criação de Storyboard"
   },
   "88f014a33e2a": {
@@ -11979,14 +11900,6 @@
         "question": "Meu clipe é longo. Como processo o vídeo inteiro?"
       }
     ],
-    "howToUse": [
-      "Carregue o fluxo de trabalho no ComfyUI, depois defina seus inputs: use LoadImage para o personagem de referência e LoadVideo para o vídeo de referência. GetVideoComponents extrairá quadros e fps automaticamente.",
-      "Confirme o tamanho e proporção de saída. Use GetImageSize na referência (ou vídeo de referência), depois use ComfyMathExpression para definir/escalar largura e altura para que o modelo e o CreateVideo fiquem consistentes.",
-      "Abra o subgrafo Motion Transfer (Wan Animate 2) e defina seu prompt de texto para descrever o fundo e o clima da câmera. Mantenha prompts seguros para identidade (evite descrever outro personagem).",
-      "Execute o primeiro subgrafo Motion Transfer. BatchImagesNode duplicará a imagem de referência para igualar o número de quadros do vídeo de referência, e PreviewAny pode ser usado para checar resultados intermediários.",
-      "Se seu vídeo de referência for mais longo do que um passe suporta: selecione o subgrafo Motion Transfer acima (em bypass), pressione Ctrl+B para ativar, ajuste para que prompt/tamanho correspondam ao primeiro, e conecte a saída de imagem ao BatchImagesNode. Duplique o subgrafo com Ctrl+C e Ctrl+Shift+V quantas vezes forem necessárias para cobrir todo o vídeo.",
-      "Por fim, envie os quadros gerados para o CreateVideo, defina o fps a partir do GetVideoComponents e use SaveVideo para gravar a animação final no disco."
-    ],
     "metaDescription": "Anime um personagem estático com o Wan Animate 2 transferindo movimento de um vídeo de referência. Prompt controla fundo e câmera. Não requer extração de pose.",
     "suggestedUseCases": [
       "Substituição de personagem: faça um mascote ou avatar estilizado executar movimentos de uma referência em vídeo.",
@@ -12070,8 +11983,7 @@
       "Trocar rostos em vídeos promocionais para destacar diferentes embaixadores de marca.",
       "Aprimorar conteúdo em vídeo substituindo rostos por dublês digitais para cenas de ação ou complexas.",
       "Produzir conteúdo estilo deepfake para paródias ou fins educacionais com responsabilidade ética."
-    ],
-    "title": "Fluxo de Troca de Rosto"
+    ]
   },
   "947be2b6d997": {
     "description": "Envie de 1 a 5 referências de estilo e crie um ID de estilo para gerar imagens consistentes e alinhadas à marca.",
@@ -13180,24 +13092,6 @@
     "title": "Gerador de Anime"
   },
   "9f1bb8c2f14f": {
-    "faqItems": [
-      {
-        "answer": "Não é necessário checkpoint para a gradação—o GLSLShader aplica as curvas do CurveEditor diretamente. Para vídeo, é preciso o ByteDance2ReferenceNode (Seedance 2.0) e suas dependências. Sem ele, é possível graduar e exportar apenas a imagem.",
-        "question": "Preciso de modelo de difusão ou checkpoint para este fluxo?"
-      },
-      {
-        "answer": "Não. GeminiNode é opcional e só auxilia na criação/refino do prompt de movimento. Você pode digitar o prompt manualmente e enviar ao ByteDance2ReferenceNode. Se usar Gemini, configure as credenciais de API conforme instruções do nó.",
-        "question": "O GeminiNode é obrigatório?"
-      },
-      {
-        "answer": "Mantenha curvas suaves com poucos pontos de ancoragem, evite S-curves extremas e misture a grade usando os controles PrimitiveFloat conectados ao GLSLShader. Use ImageHistogram para manter pretos e brancos dentro do range e exporte com bitrate alto no SaveVideo para minimizar artefatos de compressão.",
-        "question": "Como evitar banding ou clipping de cor ao usar curvas?"
-      },
-      {
-        "answer": "Confirme que o ByteDance2ReferenceNode usa a saída da imagem graduada como referência. Reduza força do movimento ou estilização se disponível, mantenha seed fixo para repetibilidade e garanta que não há transformações de cor adicionais antes do SaveVideo.",
-        "question": "As cores do vídeo diferem do still graduado. Como manter o visual consistente?"
-      }
-    ],
     "title": "Curvas de Cor para Vídeo"
   },
   "9f9f595534d8": {
@@ -15468,7 +15362,6 @@
     "title": "Tripo: Multiview para Modelo"
   },
   "b95499a55c9f": {
-    "description": "Envie uma imagem de origem e um áudio de destino. Gere um vídeo corporal completo dublado com movimento sincronizado, preservando a identidade original, o fundo e o movimento da câmera.",
     "extendedDescription": "InfiniteTalk: Dublagem de Vídeo Corporal Completo Guiada por Áudio transforma uma única imagem e uma ou mais faixas de áudio em um vídeo de corpo inteiro sincronizado com os lábios, preservando a identidade original, o fundo e o movimento da câmera. O núcleo do pipeline é o WanInfiniteTalkToVideo, que funde recursos do modelo Wan2.1 I2V carregado com um embedding de áudio para guiar o movimento corporal e facial. O Passo 1 - Carregar Modelos prepara o UNet e o VAE (UNETLoader, VAELoader) para síntese de imagem para vídeo, e carrega os backbones de texto e áudio (CLIPLoader com CLIPTextEncode para prompts de câmera/palco, e AudioEncoderLoader com AudioEncoderEncode para características de voz). Você importa o quadro inicial via LoadImage, depois desenha máscaras por personagem no MaskEditor para localizar o movimento em cada falante.",
     "faqItems": [
       {
@@ -17946,14 +17839,6 @@
         "answer": "O desempenho depende da sua GPU. Clipes 720p–1080p de alguns minutos são um bom começo. Para material mais longo ou 4K, processe em segmentos ou reduza a resolução antes, depois faça upscale após a restauração. Reduzir resolução ou duração ajuda a evitar limites de VRAM e acelera o processamento.",
         "question": "Quais resoluções e durações de clipe são práticas?"
       }
-    ],
-    "howToUse": [
-      "Carregue o JSON do fluxo no ComfyUI, depois abra o nó LoadVideo e defina o caminho para seu clipe de origem (formatos como MP4 ou MOV funcionam melhor).",
-      "Verifique o nó GetVideoComponents para confirmar se lê o FPS e resolução corretos; esses valores já devem estar conectados ao restante do grafo.",
-      "Localize os nós do núcleo de restauração (IDs: 14beb77c-6207-496b-9559-1eeb98b2ee76 e 5784f1cc-cf8c-4289-9c5b-2e837048198f). Deixe os padrões para o primeiro teste. Se houver ajuste de força/peso do LoRA, comece em torno de 0.7–0.85 para limpeza equilibrada.",
-      "Abra o nó SaveVideo e escolha diretório/nome de arquivo de saída. Certifique-se de que a entrada FPS está conectada ao GetVideoComponents para que o tempo de exportação corresponda ao original.",
-      "Clique em Colocar na Fila/Executar. Monitore o uso de VRAM no seu sistema; clipes longos ou de alta resolução levam mais tempo.",
-      "Revise o resultado salvo pelo SaveVideo. Se a saída estiver muito suavizada, reduza a força do LoRA (se disponível). Se restarem artefatos, tente força um pouco maior ou processe em resolução menor e depois faça upscale."
     ]
   },
   "d686f64879fb": {
@@ -18524,25 +18409,6 @@
   },
   "db4717458b6a": {
     "description": "Gere vídeos personalizados com áudio sincronizado a partir de um prompt de texto, imagem de referência e um trecho de áudio. Use ID-LoRA para adaptar aparência e voz de uma pessoa em um único modelo generativo.",
-    "extendedDescription": "Este fluxo de trabalho ComfyUI cria clipes de vídeo personalizados com sincronização labial ao condicionar o LTX-2.3 em três entradas: uma imagem de referência (aparência), um trecho de áudio (timing e estilo vocal) e um prompt estruturado (cena, transcrição e contexto sonoro). A lógica central está encapsulada em um subgrafo (nó customizado com ID 98ee9e5b-467b-40aa-a534-36033f27d0b4), que orquestra a geração do LTX-2.3 com condicionamento de identidade ID-LoRA. O LoadImage fornece a referência de rosto/pose, LoadAudio ou RecordAudio fornece sua fala, e SaveVideo grava o vídeo final. Um MarkdownNote no canvas resume o formato do prompt estruturado e links para os recursos do LTX-2.3 e ID-LoRA.\n\nTecnicamente, o ID-LoRA injeta um adaptador de identidade leve no processo de difusão de vídeo do LTX-2.3 para que a pessoa gerada corresponda à imagem de referência sem necessidade de fine-tune completo. O prompt é dividido em três tags esperadas pelo subgrafo: [VISUAL] (cena e aparência), [SPEECH] (as palavras exatas a serem ditas) e [SOUNDS] (estilo vocal e sons ambientes). O áudio direciona os movimentos da boca e o timing, enquanto [SPEECH] ajuda o modelo a resolver detalhes de fonemas para articulação labial mais clara. O resultado é um vídeo curto do seu personagem dizendo a frase fornecida, visualmente alinhado à imagem de referência e sincronizado temporalmente ao áudio.",
-    "faqItems": [
-      {
-        "answer": "Não é necessário treinamento completo. O fluxo usa ID-LoRA como adaptador de identidade leve aplicado na geração. Forneça uma imagem de referência de alta qualidade para melhorar a semelhança.",
-        "question": "Preciso treinar algo para corresponder à identidade da pessoa?"
-      },
-      {
-        "answer": "Use três tags: [VISUAL] para detalhes de cena e aparência, [SPEECH] para as palavras exatas a serem ditas (deve coincidir com seu áudio) e [SOUNDS] para estilo vocal e sons ambientes. Uma seção [SPEECH] precisa ajuda a produzir movimentos labiais mais claros.",
-        "question": "O que devo colocar no prompt estruturado?"
-      },
-      {
-        "answer": "Use uma gravação de voz limpa e sem ruído, fale em ritmo constante e garanta que a transcrição [SPEECH] coincida exatamente com o áudio. Escolha uma imagem de referência frontal e bem iluminada para clareza na região da boca.",
-        "question": "Como obter a melhor sincronização labial?"
-      },
-      {
-        "answer": "O fluxo sincroniza visualmente a partir do seu áudio. Se o arquivo final de vídeo contém ou não uma trilha de áudio embutida depende da configuração do SaveVideo. Se receber um vídeo mudo, você pode adicionar o áudio original em um editor de vídeo ou ajustar o subgrafo para integrar a muxagem de áudio.",
-        "question": "A saída inclui áudio?"
-      }
-    ],
     "howToUse": [
       "Carregue o fluxo de trabalho no ComfyUI e certifique-se de que os arquivos do modelo LTX-2.3 estão disponíveis localmente (veja o repositório Lightricks/LTX-2.3 se precisar baixar os pesos).",
       "Adicione uma imagem de referência clara e frontal via o nó LoadImage (boa iluminação, sem obstruções).",
@@ -18670,33 +18536,7 @@
     "title": "Quiver: Texto para SVG"
   },
   "dc4b3f6dab6e": {
-    "description": "Faça upload do editorial de moda e da imagem do produto. Gere 8 variações de ângulo distintas com consistência de produto a partir de apenas 2 gerações Nano Banana.",
-    "faqItems": [
-      {
-        "answer": "Edite o nó PrimitiveStringMultiline. Substitua ou reordene as diretrizes de ângulo conforme necessário. O fluxo irá gerar uma imagem por linha e montar todas as oito no contato sheet.",
-        "question": "Como altero quais oito ângulos são gerados?"
-      },
-      {
-        "answer": "Não. O GeminiImage2Node (gemini-3-pro-image-preview) é um auxiliar opcional para derivar legendas ou dicas de ângulo da referência editorial. Você pode usar apenas as diretrizes manuais no PrimitiveStringMultiline se preferir controle total.",
-        "question": "Preciso usar o GeminiImage2Node?"
-      },
-      {
-        "answer": "A consistência vem do uso da mesma imagem de produto e de prompts bem definidos com Nano Banana Pro. Mantenha a imagem do produto limpa e bem iluminada, evite modificadores criativos excessivos e reutilize uma seed fixa para repetibilidade mais rigorosa.",
-        "question": "Como o fluxo mantém a consistência do produto?"
-      },
-      {
-        "answer": "Sim. O BatchImagesNode envia cada frame para o SaveImage. Você pode manter tanto a grade 8-up quanto os frames individuais, ou desabilitar a saída da grade se quiser apenas imagens separadas.",
-        "question": "Posso exportar imagens individuais além do contato sheet?"
-      }
-    ],
-    "howToUse": [
-      "Carregue o fluxo no ComfyUI e abra o painel de nós. Confirme que os nós customizados do comfyui_essentials estão instalados para que os UUIDs 68c58c16-e698-45a4-97f9-54ae8eb9dee9 e 487baed2-dc27-49c3-a6b2-0bf45a53e64d sejam resolvidos corretamente.",
-      "Use os nós LoadImage para importar sua referência editorial de moda e a imagem do produto (de preferência um packshot limpo ou imagem mascarada). Verifique se ambos são visualizados corretamente.",
-      "Abra o nó PrimitiveStringMultiline e revise as diretrizes de ângulo (ex: frente, três-quartos, perfil, ângulo baixo, sobre o ombro, costas, etc.). Edite ou substitua esta lista para os oito ângulos desejados.",
-      "Selecione Nano Banana Pro como modelo nos nós de geração do grafo (quando aplicável) e confirme que a resolução de saída está definida para vertical 9:16 em 4K (2160x3840). Use o PrimitiveNode para definir parâmetros numéricos (ex: seed ou count = 8).",
-      "Opcionalmente, ative ou conecte o GeminiImage2Node (gemini-3-pro-image-preview) para extrair legendas ou dicas de ângulo da imagem editorial e alimentar seu bloco de prompt. Se preferir controle manual, mantenha apenas o prompt multiline.",
-      "Execute o fluxo. O BatchImagesNode reunirá os oito resultados, os nós de layout essenciais montarão a grade 8-up, RegexReplace limpará nomes de arquivos e SaveImage gravará o contato sheet final (e frames individuais opcionais) na pasta de saída escolhida."
-    ]
+    "description": "Faça upload do editorial de moda e da imagem do produto. Gere 8 variações de ângulo distintas com consistência de produto a partir de apenas 2 gerações Nano Banana."
   },
   "dc62b97bc1fc": {
     "description": "Edite imagens usando o modelo LongCat-Image-Edit. Suporta instruções bilíngues para edição global, local, por texto e por referência, preservando a consistência visual.",
@@ -19013,29 +18853,6 @@
     "title": "Comfy para Publicidade - Criação de Moodboard"
   },
   "e0df9e9c7683": {
-    "extendedDescription": "Este fluxo de trabalho ComfyUI transforma qualquer frase em uma montagem match-cut de jornal de arquivo no estilo Vox. Um OpenAIChatNode (configurado pelo OpenAIChatConfig) recebe sua frase e a divide em uma lista limpa de palavras. O FL_PromptMulti expande essas palavras em prompts de imagem por palavra, e o OpenAIGPTImage1 chama o modelo gpt-image-1 da OpenAI para renderizar cada palavra como uma manchete editorial em uma página de jornal envelhecida. O SaveImage pode opcionalmente salvar os quadros individuais para inspeção e iteração.\n\nApós a geração dos quadros, o ImageRemoveAlpha+ garante que cada imagem tenha fundo opaco para codificação de vídeo. O ImageListToImageBatch organiza os quadros, e o ImageBatchRepeatInterleaving duplica cada quadro um número definido de vezes para criar o ritmo stop-motion típico dos match cuts. O CreateVideo monta o lote em um MP4 na taxa de quadros escolhida, e o SaveVideo grava o clipe final. Você pode mudar rapidamente a direção visual editando o prompt base no OpenAIChatConfig—alternando de jornal monocromático para revista colorida, tabloide, recorte de resgate ou quadrinhos—enquanto FPS e repetições permitem ajustar o tempo e a legibilidade.",
-    "faqItems": [
-      {
-        "answer": "O nó OpenAIGPTImage1 usa o gpt-image-1 da OpenAI. O estilo é controlado pelo prompt base no OpenAIChatConfig e pelo template do FL_PromptMulti. Edite-os para alternar de jornal envelhecido para revista colorida, tabloide, recorte de resgate ou estética de quadrinhos.",
-        "question": "Qual modelo gera as imagens e posso mudar o estilo?"
-      },
-      {
-        "answer": "Use o ImageBatchRepeatInterleaving para definir quantas vezes cada quadro é repetido e ajuste o FPS no CreateVideo. Mais repetições ou FPS menor aumentam o tempo de exibição por palavra. Para cortes rápidos, use menos repetições e FPS mais alto.",
-        "question": "Como controlo o ritmo e a legibilidade de cada palavra na tela?"
-      },
-      {
-        "answer": "Sim. No OpenAIChatConfig, instrua o nó de chat a retornar apenas palavras relevantes (ex: remova artigos como “um”, “uma”, “o”, “a” e pontuação). Você também pode pedir para colocar tudo em maiúsculas para tipografia consistente.",
-        "question": "Minha frase inclui pontuação ou palavras irrelevantes. Posso filtrá-las?"
-      },
-      {
-        "answer": "Refine o prompt de imagem no FL_PromptMulti: especifique uma manchete em negrito com serifa ou sem serifa, layout centralizado, tinta de alto contraste em papel jornal off-white e fundo limpo. Palavras curtas e uso de maiúsculas geralmente melhoram o resultado.",
-        "question": "Como obter tipografia de manchete mais limpa e legível?"
-      },
-      {
-        "answer": "Cada palavra gera uma chamada de imagem para o gpt-image-1, então frases longas aumentam o tempo e o custo de API. Considere limitar o número de palavras no OpenAIChatConfig, testar em tamanhos menores e pré-visualizar com SaveImage antes de exportar o vídeo final.",
-        "question": "E quanto ao custo e desempenho com frases longas?"
-      }
-    ],
     "howToUse": [
       "Carregue o fluxo Text Match Cut no ComfyUI e adicione sua chave de API OpenAI ao OpenAIChatNode/OpenAIGPTImage1 (ou defina via variáveis de ambiente, se suportado).",
       "Abra o nó OpenAIChatConfig e defina o prompt base. Descreva o estilo visual (ex: “página editorial envelhecida, papel jornal off-white, halftone, manchete em negrito com serifa”) e instrua para retornar uma lista limpa de palavras da sua frase.",
@@ -19292,7 +19109,6 @@
     "title": "HiDream E1.1 Edição de Imagem"
   },
   "e41b80eb587d": {
-    "description": "Um fluxo t2v para o estilo LoRA baseado em Qwen-Image. Gera imagens que vão de design de personagens de anime fofo, bande dessinée europeia, risografia indie, aquarela de livro infantil, mangá shoujo retrô e ilustração de graphic novel.",
     "extendedDescription": "Este fluxo tutorial combina o modelo base Qwen-Image com o estilo Alvdansen Illustration v1.0 LoRA para transformar prompts de texto em ilustrações finalizadas. Ele cobre uma ampla gama de estilos ilustrativos—design de personagens de anime fofo, bande dessinée europeia, risografia indie, aquarela de livro infantil, mangá shoujo retrô e ilustração de graphic novel—guiando o modelo base com um LoRA treinado para essas estéticas. O núcleo do grafo é um nó gerador Qwen‑Image personalizado (id: e5cfe5ba-2ae0-4bc4-869f-ab2228cb44d3) que aceita seu prompt e aplica o estilo LoRA na inferência. Um nó MarkdownNote fornece dicas de uso e links, e o nó SaveImage salva seus resultados no disco.\n\nTecnicamente, o fluxo carrega o checkpoint Qwen-Image e mistura os pesos do Alvdansen Illustration LoRA em uma intensidade definida pelo usuário. Seu prompt determina o assunto e a composição; o LoRA direciona o traço, textura e paleta para a família de estilos treinada. Você controla o visual ajustando a intensidade do LoRA (de sutil a forte), resolução/proporção e seed para reprodutibilidade ou variação. Esta configuração é útil quando você quer direção de arte consistente sem re-treinar—iterando rapidamente, comparando saídas com diferentes seeds e refinando a intensidade do estilo antes de exportar pelo SaveImage.",
     "faqItems": [
       {
@@ -19312,14 +19128,7 @@
         "question": "Como obtenho personagens consistentes em várias imagens?"
       }
     ],
-    "metaDescription": "Tutorial ComfyUI: Gere imagens ilustradas com Qwen-Image e Alvdansen Illustration LoRA. Aprenda configuração, prompts, intensidade do LoRA e salvamento de resultados.",
-    "suggestedUseCases": [
-      "Fichas de design de personagem com traço e paleta consistentes entre iterações.",
-      "Exploração de painéis de graphic novel ou bande dessinée para testar composição e clima.",
-      "Mockups de pôster/zine risografia indie com formas marcantes e paleta limitada.",
-      "Páginas-conceito de livros infantis e aquarela de histórias.",
-      "Ilustrações spot de mangá shoujo retrô com traço expressivo e textura tipo screentone."
-    ]
+    "metaDescription": "Tutorial ComfyUI: Gere imagens ilustradas com Qwen-Image e Alvdansen Illustration LoRA. Aprenda configuração, prompts, intensidade do LoRA e salvamento de resultados."
   },
   "e4a4339afda4": {
     "description": "Envie uma imagem e gere um vídeo orbital e arquivo 3D (.obj) do seu objeto.",
@@ -19422,7 +19231,6 @@
   },
   "e5c914d15241": {
     "description": "Descreva os elementos que deseja na imagem e decomponha-os precisamente a partir da imagem.",
-    "extendedDescription": "O fluxo de trabalho Qwen-Image-Layered Controle de Decomposição foi criado para ajudar usuários a decompor uma imagem em seus elementos constituintes usando o modelo Qwen-Image-Layered. Este fluxo é especialmente útil para artistas e designers que precisam isolar partes específicas de uma imagem para manipulação ou análise posterior. O processo começa com o carregamento da imagem pelo nó LoadImage, seguido do redimensionamento para as dimensões desejadas com o nó ImageScaleToMaxDimension. O núcleo do fluxo envolve o nó f754a936-daaf-4b6e-9658-41fdc54d301d, que utiliza o modelo Qwen-Image-Layered para realizar a decomposição.\n\nEste fluxo é tecnicamente robusto, permitindo controle preciso sobre as camadas da imagem, que podem ser salvas pelo nó SaveImage. O nó MarkdownNote é usado para documentar o processo e fornecer orientações ao longo do fluxo. Esta decomposição em camadas é útil em cenários que exigem edição detalhada, como design gráfico, arte digital e até mesmo em imagens científicas onde recursos específicos precisam ser isolados e analisados.",
     "faqItems": [
       {
         "answer": "O tamanho recomendado é 640px para uso padrão e 1024px para necessidades de alta resolução.",
@@ -19769,40 +19577,6 @@
   },
   "e8099b642c9f": {
     "description": "Gere vídeo com áudio estéreo nativo diretamente de um prompt de texto usando o MiniMax H3, um modelo omni-modal que sintetiza voz, efeitos sonoros e música em uma única passagem. A saída é de até 2K de resolução, 24fps e cerca de 15 segundos de duração, sem necessidade de arquivos de entrada — apenas um prompt para um vídeo de saída. Ideal para visualização rápida de conceitos, criação de conteúdo para redes sociais e storytelling sincronizado com áudio.",
-    "extendedDescription": "Este fluxo de trabalho ComfyUI transforma um único prompt de texto em um vídeo curto completo com áudio estéreo nativo usando o MiniMax H3, um modelo generativo omni-modal. A geração principal é feita pelo nó H3 (4c314f31-ecda-4b08-ae98-faaba1bf613f), que sintetiza visual, voz, efeitos sonoros e música em uma única passagem. O ResolutionSelector escolhe um par de largura/altura válido (múltiplos de 32) para decodificação estável, enquanto o SaveVideo salva o arquivo final com áudio embutido. Um MarkdownNote no canvas traz dicas rápidas e links dos modelos. As saídas típicas têm cerca de 15 segundos a 24 fps e podem chegar a 2K de resolução—ideal para visualização rápida de conceitos e storytelling sincronizado com áudio sem arquivos de entrada.\n\nNos bastidores, o fluxo usa os VAEs pareados do MiniMax para decodificar ambas as modalidades: um VAE de vídeo (minimax_h3_video_vae_fp16.safetensors) para os quadros e um VAE de áudio (minimax_h3_audio_vae_fp32.safetensors) para som estéreo. Ao encaminhar a saída unificada do nó H3 diretamente para o SaveVideo, você obtém um único MP4 (ou container escolhido) já sincronizado, sem necessidade de mixagem manual de áudio. Como o modelo gera imagem e áudio juntos, o texto do prompt direciona ambos: você pode descrever cenas, ritmo e dicas de áudio (ex: “música de piano suave”, “lareira crepitando” ou “narrador: ...”) para moldar o tempo e o tom em uma só passagem.",
-    "faqItems": [
-      {
-        "answer": "Descreva o som explicitamente no seu prompt. Use dicas como “narrador: ...” para voz, nomeie instrumentos ou gêneros para música (ex: “arpejos de piano suave”) e especifique ambiente ou efeitos (“ambiente de rua”, “efeito de transição”). Como o MiniMax H3 gera áudio e visual juntos, essas dicas ajudam a manter o tempo e a ênfase sincronizados.",
-        "question": "Como controlo o áudio (voz, música, SFX) a partir do prompt de texto?"
-      },
-      {
-        "answer": "Escolha uma proporção que combine com sua plataforma alvo (ex: 16:9 para paisagem) e um nível de megapixels que equilibre qualidade e velocidade. O ResolutionSelector gera dimensões em múltiplos de 32, como esperado pelo modelo e pelos VAEs. Para rascunhos, tente ~0,7–0,9 MP; para mais qualidade, vá para 1,5–2,0 MP. Resoluções maiores levam mais tempo para renderizar.",
-        "question": "Qual resolução devo escolher no ResolutionSelector?"
-      },
-      {
-        "answer": "O grafo base gera cerca de 15 segundos a 24 fps, alinhado com as configurações típicas do modelo. Se o nó H3 permitir, você pode ajustar duração ou fps—mas clipes mais longos ou taxas não nativas aumentam o tempo de geração e podem reduzir a consistência temporal. Para histórias longas, gere vários clipes e edite depois.",
-        "question": "Posso ultrapassar ~15 segundos ou mudar o frame rate?"
-      },
-      {
-        "answer": "Garanta que os VAEs do MiniMax H3 estejam disponíveis: minimax_h3_video_vae_fp16.safetensors e minimax_h3_audio_vae_fp32.safetensors (veja os links na nota do canvas). Coloque-os em ComfyUI/models/vae se o fluxo não buscar automaticamente. Uma GPU moderna é recomendada para tempos de renderização razoáveis; renderização em CPU é possível, mas bem mais lenta.",
-        "question": "Preciso instalar algo além do fluxo de trabalho?"
-      }
-    ],
-    "howToUse": [
-      "Carregue o fluxo de trabalho MiniMax H3: Texto para Vídeo no ComfyUI e confirme que todos os nós estão verdes. Se solicitado, baixe os VAEs pelos links na nota do canvas e coloque-os em ComfyUI/models/vae.",
-      "Abra o ResolutionSelector e escolha uma proporção e orçamento de megapixels. Ele gera um par de largura/altura em múltiplos de 32 para decodificação estável.",
-      "Abra o nó gerador H3 (4c314f31-ecda-4b08-ae98-faaba1bf613f) e insira seu prompt. Inclua tanto visuais quanto dicas de áudio, ex: “Um drone sobrevoando montanhas com névoa ao amanhecer; piano suave e pássaros ao fundo; narrador: ‘Um novo dia começa.’”",
-      "Opcionalmente ajuste configurações expostas (ex: duração, se disponível, ou seed para repetibilidade). Mantenha 24 fps na maioria dos casos para coincidir com o tempo nativo do modelo.",
-      "Conecte a saída do nó H3 ao SaveVideo (já conectado no template) e clique em Queue/Execute. O tempo de geração aumenta com a resolução; comece com valores menores para prévias rápidas.",
-      "Encontre o arquivo gerado em ComfyUI/output (ou no caminho de salvamento personalizado). O resultado é um único vídeo com áudio estéreo embutido, pronto para revisão ou compartilhamento."
-    ],
-    "metaDescription": "Gere um vídeo de 15s, 24fps com áudio estéreo nativo a partir de um prompt de texto no ComfyUI usando MiniMax H3. Uma passagem, até 2K, sem entradas—apenas prompt para vídeo.",
-    "suggestedUseCases": [
-      "Reels rápidos de conceito para apresentações ou pré-visualização, com música e SFX alinhados à cena.",
-      "Clipes e teasers para redes sociais onde narração e visuais precisam estar sincronizados sem edição manual.",
-      "Snippets explicativos de produto que combinam ação na tela com narração sintetizada e sons de interface.",
-      "Rascunhos de storytelling para curtas, guiando ritmo com áudio ambiente e efeitos de transição."
-    ],
     "title": "MiniMax H3: Texto para Vídeo"
   },
   "e8182e8f88c4": {
@@ -20329,14 +20103,6 @@
         "question": "Preciso alterar os nós utilitários personalizados com nomes de ID?"
       }
     ],
-    "howToUse": [
-      "Carregue o fluxo no ComfyUI e insira sua imagem de origem no nó LoadImage (use BatchImagesNode se quiser processar múltiplas imagens).",
-      "Descreva o movimento desejado (ex: \"cabelo balança suavemente e olhos piscam\") no nó PrimitiveStringMultiline. RegexReplace e GeminiNode/GeminiNanoBanana2 vão simplificar automaticamente em dicas de movimento concisas.",
-      "Defina a região de movimento: use MaskPreview para checar a área a animar e ajuste conforme necessário, depois deixe MaskToImage converter para a etapa de movimento, mantendo o fundo estático.",
-      "Abra o ByteDance2ReferenceNode para revisar controles como intensidade do movimento e duração do loop (se disponíveis). Defina fps/duração em GetVideoComponents/CreateVideo conforme sua plataforma.",
-      "Clique em Queue Prompt/Gerar. Monitore quadros intermediários com PreviewAny; ajuste suavidade da máscara ou intensidade do movimento se notar artefatos ou tremores.",
-      "Exporte o resultado com SaveVideo (MP4) e opcionalmente SaveImage para máscaras ou quadros-chave que queira guardar para iteração."
-    ],
     "suggestedUseCases": [
       "Retratos de personagens com respiração sutil, piscar de olhos ou movimento de cabelo para posts sociais e cabeçalhos de perfil.",
       "Imagens de produto com destaques suaves ou elementos de fundo em loop para chamar atenção sem distração.",
@@ -20495,7 +20261,6 @@
   },
   "ef543bd4a773": {
     "description": "Este fluxo de trabalho transforma um playblast bruto de CG em uma tomada final renderizada usando Seedance 2.0.\n\nEle preserva sua animação e câmera do playblast, enquanto Nano Banana Pro gera imagens de referência e grades multiângulo para definir o visual dos assets e melhorar a consistência. Um nó Gemini personalizado constrói prompts estruturados, permitindo que Seedance reinterprete a tomada com um estilo controlado e pronto para produção.\n\nO resultado é um pipeline rápido e repetível que substitui o render tradicional por uma saída orientada por IA, mantendo controle total sobre o movimento e a intenção.",
-    "extendedDescription": "Seedance Playblast2Render é um fluxo de trabalho ComfyUI que transforma um playblast bruto de CG em um render estilizado e pronto para produção usando Seedance 2.0. O pipeline preserva o movimento e enquadramento originais ao condicionar o renderizador com o vídeo do playblast, depois adiciona direção de arte controlada por meio de referências selecionadas e um prompt estruturado. VHS_LoadVideo (com VHS_VideoInfo) carrega o playblast e extrai taxa de quadros e duração, enquanto ImageFromBatch+ ajuda a escolher quadros principais para explorar estilos. Nano Banana Pro (via o nó GeminiNanoBanana2) gera painéis multiângulo e grades de referência que podem ser montados com ImageBatchMulti e LoadImage. Os nós PreviewImage/PreviewAny aparecem ao longo do fluxo para você conferir cada etapa antes de renderizar.\n\nUm GeminiNode personalizado constrói um prompt limpo e sensível à tomada a partir de suas anotações, guiado por instruções de sistema incluídas para Seedance. Essas referências e o playblast são enviados ao ByteDance2ReferenceNode para travar movimento, silhueta e câmera, e então renderizados no ByteDance2TextToVideoNode. SetNode/GetNode mantêm parâmetros compartilhados (como nome da tomada ou FPS) sincronizados entre grupos. Quando estiver satisfeito, SaveVideo exporta o clipe final. O resultado é um caminho rápido e repetível que substitui o render offline tradicional por uma saída orientada por IA—mantendo controle total sobre tempo, câmera e intenção.\n\nO fluxo é organizado em grupos claros: LOAD PLAYBLAST, (OPCIONAL) GERAR FRAMES DE ESTILO, GERAR ASSETS INDIVIDUAIS, GERAR DESCRIÇÃO DA TOMADA E ESTILO PARA SEEDANCE e RENDER DIFUSIVO BASEADO EM REFERÊNCIAS E ANIMAÇÃO DO PLAYBLAST. Há também um grupo GERAR FAUX-PLAYBLAST para testar o pipeline sem um playblast real. Por usar prompting estruturado (GeminiNode), condicionamento por referência (ByteDance2ReferenceNode) e grades de referência (GeminiNanoBanana2 + ImageBatchMulti), é especialmente forte em manter continuidade de personagem/props e entregar um visual consistente entre tomadas.",
     "faqItems": [
       {
         "answer": "Seu vídeo de playblast é enviado ao ByteDance2ReferenceNode como fonte de condicionamento. Esse nó guia o ByteDance2TextToVideoNode para que tempo, movimento e enquadramento do playblast sejam respeitados enquanto Seedance 2.0 reinterpreta a aparência com seu prompt e referências.",
@@ -21346,14 +21111,6 @@
         "answer": "Sim, o fluxo é otimizado para rodar eficientemente em hardware de consumo, incluindo sistemas mais antigos.",
         "question": "É possível usar este fluxo em hardware antigo?"
       }
-    ],
-    "howToUse": [
-      "Carregue o ACE-Step 1.5 Fluxo de Geração de Música no ComfyUI.",
-      "Certifique-se de que o modelo 'acestep_v1.5_turbo.safetensors' está carregado na seção diffusion_models.",
-      "Insira seu prompt de texto descrevendo o estilo musical desejado e letras opcionais.",
-      "Ajuste as configurações de duração usando o PrimitiveNode para definir o tempo do áudio.",
-      "Execute o fluxo para gerar o áudio, utilizando os nós KSampler e ModelSamplingAuraFlow.",
-      "Salve o áudio gerado como arquivo MP3 usando o nó SaveAudioMP3."
     ],
     "suggestedUseCases": [
       "Criar trilhas de fundo para vídeos ou podcasts.",

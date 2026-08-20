@@ -227,39 +227,15 @@
       ]
     },
     "02b3722db38c": {
-      "hash": "803cb84473f3c0bf2cbeb97630dbee04",
+      "hash": "34662fb8a342af0b993e9433a013fad9",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "可选闪电LoRA",
-          "suggestion": "可选 lightning LoRA",
-          "reason": "'lightning LoRA' is part of the Wan 2.2 Lightning LoRA model name and is left in English in extendedDescription and faqItems ('lightning LoRA'), but translated as 闪电LoRA here and in howToUse — inconsistent naming across the same page."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "major",
-          "span": "如有闪电LoRA路径，首次运行建议禁用。",
-          "suggestion": "如有 lightning LoRA 路径，首次运行建议禁用。",
-          "reason": "Same term rendered as 闪电LoRA here but kept as 'lightning LoRA' in extendedDescription and FAQ; model-name component should stay English and be consistent page-wide."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
+          "field": "suggestedUseCases",
+          "category": "fluency",
           "severity": "minor",
-          "span": "复制一个Video S2V Extend子流程",
-          "suggestion": "复制一个 Video S2V Extend 子工作流",
-          "reason": "'subgraph' is rendered 子工作流 in extendedDescription and faqItems but 子流程 here; inconsistent terminology for the same workflow element."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "WanSoundImageToVideo生成视频潜变量",
-          "suggestion": "WanSoundImageToVideo 生成视频 latent",
-          "reason": "'latent(s)' is left in English in extendedDescription and faqItems but translated as 潜变量 in this step, creating inconsistent terminology within the entry."
+          "span": "品牌艺术品生成音频响应短片（点头、表情等）。",
+          "suggestion": "用品牌视觉素材生成音频响应的预告短片（点头、细微表情）。",
+          "reason": "Missing preposition makes the phrase read as if the artwork is the agent generating the clip; '艺术品' is an odd rendering of 'brand artwork', and 'teaser' plus 'subtle' are dropped ('表情等' loses the nuance)."
         },
         {
           "field": "extendedDescription",
@@ -267,15 +243,7 @@
           "severity": "minor",
           "span": "“过烘焙/发白”外观",
           "suggestion": "“过烘焙”外观",
-          "reason": "Adds '发白' (washed out), which is not stated in the English source at this point ('overbaked' look only)."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "品牌艺术品生成音频响应短片（点头、表情等）。",
-          "suggestion": "用品牌视觉素材生成音频响应的预告短片（点头、细微表情）。",
-          "reason": "Missing preposition makes the sentence read ambiguously; '品牌艺术品' is an unnatural rendering of 'brand artwork', and 'teaser'/'subtle' nuances are dropped."
+          "reason": "'/发白' (washed out) is added information not present in the English 'overbaked look'."
         }
       ]
     },
@@ -293,57 +261,8 @@
       ]
     },
     "0314e3bcf260": {
-      "hash": "20095016c6ceba1fddba910cc08b38ba",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "Flux.1补画工作流",
-          "suggestion": "Flux.1 Inpaint 工作流",
-          "reason": "The workflow name is left in English in the title ('Flux.1 Inpaint') and in extendedDescription, but rendered as '补画' here; the page should use one consistent name for the workflow."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "major",
-          "span": "加载Flux.1补画工作流",
-          "suggestion": "加载 Flux.1 Inpaint 工作流",
-          "reason": "Workflow name inconsistent with the title and extendedDescription, which keep 'Flux.1 Inpaint' in English."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "使用Flux.1补画模型进行修复",
-          "suggestion": "使用 Flux.1 Fill Inpainting 模型进行修复",
-          "reason": "English specifies the 'Flux.1 Fill Inpainting model'; the translation drops 'Fill Inpainting' and translates the model name, contradicting extendedDescription which keeps it in English."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "哪些图片最适合用Flux.1补画工作流？",
-          "suggestion": "哪些图片最适合用 Flux.1 Inpaint 工作流？",
-          "reason": "Same workflow-name inconsistency as elsewhere on the page; title keeps the English name."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "修补因损坏或数据丢失的数字图片",
-          "suggestion": "修补已损坏或数据缺失的数字图片",
-          "reason": "Ungrammatical Chinese: '因...的' construction is incomplete/broken; a native speaker would not write this."
-        },
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "用Flux.1补画工作流，利用先进补画技术无缝修复图片缺失部分。",
-          "suggestion": "使用 Flux.1 Inpaint 工作流，利用先进的图像修复技术无缝补全图像缺失部分。",
-          "reason": "Missing spaces between Latin and Chinese text (inconsistent with extendedDescription which spaces them), and '用...利用' reads terse/awkward."
-        }
-      ]
+      "hash": "0f5ab753151f29e40a1620f38dd1d929",
+      "findings": []
     },
     "04bae0edf048": {
       "hash": "91c87865e9b3adfd571a9cda9e74284e",
@@ -676,47 +595,39 @@
       ]
     },
     "0a6672ca248d": {
-      "hash": "3f6b1d87242d79a6f362efc4915eb44d",
+      "hash": "0319e2e8fc99a18ee99408b8e1173388",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "context",
-          "severity": "major",
-          "span": "为主体生成遮罩",
-          "suggestion": "为主体生成掩码（与全文统一使用同一译法）",
-          "reason": "The single English term 'mask' is rendered three different ways across the page: 抠像 (title/description), 掩码 (description, extendedDescription, FAQ) and 遮罩 (suggestedUseCases). One consistent rendering should be used throughout the entry."
+          "field": "description",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "无需逐帧描边",
+          "suggestion": "无需逐帧手动抠像（rotoscoping）",
+          "reason": "'rotoscoping' is frame-by-frame manual matting/masking; '描边' means outlining/stroking, which misnames the technique."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "仅保留抠像像素的cut-out流",
-          "suggestion": "仅保留掩码区域像素的 cut-out 流",
-          "reason": "'masked pixels' means pixels inside the mask; '抠像像素' is not a meaningful rendering and conflicts with the term used elsewhere."
+          "suggestion": "仅保留掩码内像素的抠像（cut-out）流",
+          "reason": "English says 'only the masked pixels are kept'; '抠像像素' is vague and does not render 'masked pixels'."
         },
         {
-          "field": "description",
-          "category": "accuracy",
+          "field": "howToUse",
+          "category": "context",
           "severity": "minor",
-          "span": "无需逐帧描边",
-          "suggestion": "无需逐帧手动抠像（转描）",
-          "reason": "'rotoscoping' is rendered as 描边 (stroking/outlining), which is not the standard term for frame-by-frame rotoscoping."
+          "span": "将SAM3的叠加、掩码、cut-out输出分别连接到不同SaveVideo节点",
+          "suggestion": "将SAM3的叠加、掩码、抠像（cut-out）输出分别连接到不同SaveVideo节点",
+          "reason": "'cut-out' is left untranslated here and in the FAQ, while metaDescription renders it as 抠像结果 — inconsistent terminology within the same page."
         },
         {
-          "field": "suggestedUseCases",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "减少手动抠像工作",
-          "suggestion": "无需手动逐帧抠像",
-          "reason": "English says 'without manual rotoscoping' (elimination), translation weakens it to 'reduce manual work'."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "自动对人脸或车牌打码，可通过遮罩并叠加模糊后处理",
-          "suggestion": "自动为人脸或车牌生成掩码并应用模糊后处理，实现打码效果",
-          "reason": "打码 implies mosaic/pixelation rather than the blur stated in English, and the clause order makes the sentence read awkwardly."
+          "span": "工作流内含MarkdownNote节点，便于提示词编写和测试。",
+          "suggestion": "工作流中的MarkdownNote节点提供了关于提示词编写和测试的内嵌提示说明。",
+          "reason": "Omits that the node 'provides inline reminders'; the translation implies the node itself makes prompt writing convenient."
         }
       ]
     },
@@ -980,71 +891,23 @@
       ]
     },
     "11657ed32877": {
-      "hash": "9178eb451ff99679af828646649f5c43",
+      "hash": "08e4482490ff4985c37cba517d3ee80a",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "快速表达概念艺术与设计",
-          "suggestion": "为概念艺术与设计快速生成富有表现力的图像",
-          "reason": "The English 'fast, expressive renders for concept art and design' is reduced to '快速表达概念艺术与设计', which drops 'renders' (generated images) and reads as an ungrammatical fragment ('quickly express concept art and design')."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "本工作流用Krea-2 Turbo将文本提示转为图片，是一款为速度和表现力优化的文生图模型。",
-          "suggestion": "本工作流使用 Krea-2 Turbo 将文本提示词转换为图像；Krea-2 Turbo 是一款为速度和富有表现力的风格化效果而设计的蒸馏文生图模型。",
-          "reason": "Dangling apposition: '是一款……模型' grammatically attaches to 本工作流 (the workflow), so the sentence says the workflow is a text-to-image model."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "是一款为速度和表现力优化的文生图模型",
-          "suggestion": "是一款为速度和富有表现力的风格化效果而设计的蒸馏（distilled）文生图模型",
-          "reason": "Omits 'distilled' and 'stylized results' from the English source description of the model."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "ResolutionSelector子流程输出匹配宽高",
-          "suggestion": "ResolutionSelector 子图输出匹配的宽/高",
-          "reason": "'subgraph' is rendered as 子流程, which does not match the ComfyUI product term (子图 / 子工作流); the same wrong term is reused later in '流程已封装为紧凑子流程'."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "点击Queue Prompt",
-          "suggestion": "点击“执行提示词”",
-          "reason": "'Queue Prompt' is a ComfyUI UI label that must be rendered as 执行提示词; leaving it in English does not match the localized app."
-        },
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "该基础模型更偏向审美质量与创作控制",
           "suggestion": "该基础模型专为审美质量与创作控制而打造",
-          "reason": "'built for aesthetic quality and creative control' is weakened to '更偏向' (leans more toward), altering the claim about the model's design purpose."
+          "reason": "EN says the model is 'built for' aesthetic quality and creative control; '更偏向' (leans more toward) weakens/alters the claim."
         },
         {
-          "field": "faqItems",
-          "category": "accuracy",
+          "field": "suggestedUseCases",
+          "category": "fluency",
           "severity": "minor",
-          "span": "在Krea-2节点（如有）设置固定Seed",
-          "suggestion": "在排队执行前，在 Krea-2 节点上设置固定的 Seed（如该参数已暴露）",
-          "reason": "'(if exposed)' is misplaced so it reads as qualifying the node rather than the Seed control, and 'before queuing the prompt' is dropped."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "保持提示词、模型、风格和分辨率一致",
-          "suggestion": "保持提示词、模型、LoRA 组合和分辨率一致",
-          "reason": "'LoRA set' is translated as 风格 (style), losing the specific reference to the set of LoRAs used."
+          "span": "用LoRA做风格对比",
+          "suggestion": "用 LoRA 做风格对比",
+          "reason": "Missing space around Latin term LoRA; the rest of the entry (e.g. '使用 Krea 2') uses spacing, so this is inconsistent."
         }
       ]
     },
@@ -1053,55 +916,39 @@
       "findings": []
     },
     "13ba3af78782": {
-      "hash": "0ff2b03bf5894ca75822dcd09892dee9",
+      "hash": "502678b25c260e594087f1058a05593f",
       "findings": [
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "高效内容生产流程",
-          "suggestion": "大批量内容生产流程",
-          "reason": "'high-volume' means large-volume/high-throughput, not '高效' (highly efficient). The translation changes the claim."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "高效内容生产流程中需要本地一致生成的场景。",
-          "suggestion": "为需要稳定本地运行的大批量流程快速生成内容。",
-          "reason": "Same 'high-volume' → '高效' error, and the source's main action 'Rapid content generation' is dropped, turning the use case into a vague scenario description."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Queue Prompt",
-          "suggestion": "执行提示词",
-          "reason": "Product-UI term 'Queue Prompt' must be rendered as 执行提示词 to match the ComfyUI app; it was left untranslated."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "空间超分",
-          "suggestion": "空间放大",
-          "reason": "Inconsistent rendering of 'spatial upscaling': the description, extendedDescription and FAQ all use 空间放大, while this step uses 空间超分."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "符合模型要求的 32 倍数宽高",
-          "suggestion": "符合模型偏好的 32 倍数宽高",
-          "reason": "English says the model's 'preferred' multiples-of-32; '要求' states it as a hard requirement."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "适合中低端显卡预览",
-          "suggestion": "在普通显卡上都是稳妥的起点",
-          "reason": "'safe starting points on modest GPUs' is rendered as suitable 'for preview'; 'preview' is not in the source and 'starting points' is lost."
+          "suggestion": "在中低端显卡上都是稳妥的起点",
+          "reason": "The English says both resolutions are 'safe starting points on modest GPUs'; the translation adds the notion of 'preview' (预览), which is not in the source."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "保证时间一致性和电影节奏",
+          "suggestion": "有助于保持时间一致性和电影节奏",
+          "reason": "English 'helping maintain' is hedged; 保证 ('guarantee') overstates the claim."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "可启用节点的空间放大，无需重新生成运动",
+          "suggestion": "可启用该节点可选的空间放大以提升分辨率，无需从头重新生成运动",
+          "reason": "Omits 'optional' and 'to boost resolution' from the source sentence."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "你可在节点中设置帧率，确保输出文件与项目交付要求一致",
+          "suggestion": "你可在节点中设置帧率以匹配目标节奏，并确保输出文件符合项目交付规格",
+          "reason": "Omits 'to match your target pacing' from the English answer."
         }
       ]
     },
@@ -1371,31 +1218,23 @@
       ]
     },
     "1a126268f912": {
-      "hash": "877479306ed8f5abd18939727b23c909",
+      "hash": "8ad98bb948b0ed8e244ae4ffea97ce10",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "在电影场景中复现编排动作，提升特效表现。",
-          "suggestion": "通过在不同角色间复现编排动作，增强电影场景表现。",
-          "reason": "English says 'replicating choreographed actions across different characters' to enhance cinematic scenes; translation omits 'across different characters' and adds '特效表现' (special-effects performance) which is not in the source."
-        },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "查看输出视频，确认姿态迁移符合预期；必要时调整设置并重试。",
-          "suggestion": "查看输出视频，确认姿态迁移符合预期，必要时进行调整。",
-          "reason": "'调整设置并重试' adds 'settings' and 'retry' which are not stated in the English 'make adjustments if necessary'."
+          "span": "必要时调整设置并重试",
+          "suggestion": "必要时进行调整",
+          "reason": "Adds 'adjust settings and retry' — the English only says 'make adjustments if necessary', with no mention of settings or re-running."
         },
         {
-          "field": "extendedDescription",
+          "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "流程先加载包含目标动作的参考视频",
-          "suggestion": "流程先加载包含所需动作的参考视频",
-          "reason": "'目标动作' (target movements) risks confusion with the 'target video' mentioned later; English says 'desired movements'."
+          "span": "轻松实现视频到视频的动作转换",
+          "suggestion": "实现无缝的视频到视频转换",
+          "reason": "'seamless' is rendered as '轻松' (easily), and 'transformation' is narrowed to '动作转换' (motion conversion); also repeats '实现' twice in one sentence."
         }
       ]
     },
@@ -1434,23 +1273,15 @@
       ]
     },
     "18da3456241d": {
-      "hash": "3b19d01239c93ec7cab9cebe9ea3bcb9",
+      "hash": "bc64c875063ec3e6feede8a81e89a14a",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "major",
-          "span": "采样器配置保持为为 Wan 2.1 提供的默认设置。",
-          "suggestion": "采样器配置保持为 Wan 2.1 提供的默认设置。",
-          "reason": "Duplicated character '为为' — a typographical error a native speaker would immediately notice."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
+          "field": "faqItems",
+          "category": "terminology",
           "severity": "minor",
-          "span": "Step1-加载模型，Step2-上传start_image，Step3-设置视频尺寸，Step4-输入提示词",
-          "suggestion": "Step1 - Load models，Step2 - Upload start_image，Step3 - Video size，Step4 - Prompt",
-          "reason": "These are literal group labels inside the workflow; howToUse keeps them in English (e.g. 'Step3 - Video size'), so translating them here makes the page inconsistent and the labels harder to match with the UI."
+          "span": "用CLIPVisionLoader加载视觉主干",
+          "suggestion": "用 CLIPVisionLoader 加载 CLIP 视觉主干",
+          "reason": "The English says 'a CLIP vision backbone'; the required proper noun CLIP is dropped from the translated phrase."
         },
         {
           "field": "faqItems",
@@ -1458,7 +1289,31 @@
           "severity": "minor",
           "span": "抑制不需要的风格或内容",
           "suggestion": "抑制不需要的伪影或风格",
-          "reason": "EN says 'unwanted artifacts or styles'; 'artifacts' (伪影) was rendered as '内容' (content), losing the technical meaning."
+          "reason": "'artifacts' is rendered as 内容 (content), which changes the meaning; it should be 伪影."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "请确保起始图片宽高比与目标视频一致。",
+          "suggestion": "请使起始图片的宽高比与“视频尺寸”组中设置的目标宽/高一致。",
+          "reason": "Omits the English reference to the target width/height set in the Video size group, losing an actionable detail."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "适合角色转身、微动作肖像、产品展示等场景",
+          "suggestion": "适合仅凭单张静态图片制作角色转身、肖像微动作或产品主视觉动画",
+          "reason": "Omits 'all from a single still', a key qualifier of the English sentence."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "微动作肖像",
+          "suggestion": "肖像微动作",
+          "reason": "Word order reverses the meaning of 'subtle portrait motions' and reads unnaturally as a noun phrase in Chinese."
         }
       ]
     },
@@ -1484,39 +1339,23 @@
       ]
     },
     "1c0a3a9faad3": {
-      "hash": "8afce12579cc14b86adf9bfa62f7483f",
+      "hash": "bc2f8c108351440bb97fe8e8b5bfa0c9",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "context",
-          "severity": "major",
-          "span": "在 AI 人像中使用 Face Recovery 与低到中等 Creativity 改善五官与皮肤质感。",
-          "suggestion": "在 AI 人像中使用人脸修复与低到中等创意度改善五官与皮肤质感。",
-          "reason": "Inconsistent terminology within the same entry: 'Face Recovery' and 'Creativity' are rendered in Chinese (人脸修复 / 创意度) in the description, extendedDescription, howToUse and FAQ, but left in English here."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "context",
-          "severity": "major",
-          "span": "并使用 Preserve Color 保持配色一致",
-          "suggestion": "并使用色彩保留保持配色一致",
-          "reason": "'Preserve Color' is translated as 色彩保留 elsewhere in the entry (howToUse, FAQ); leaving it in English here is inconsistent for the page read as a whole."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
+          "field": "extendedDescription",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "场景 matte painting",
-          "suggestion": "接景绘景（matte painting）",
-          "reason": "Untranslated English term mid-sentence; the rest of the list is fully localized, so a Chinese rendering (with optional English in parentheses) reads better."
+          "span": "颗粒感控制可为过于干净的图像增加胶片质感",
+          "suggestion": "颗粒感控制可添加胶片质感，以减少过于干净、过于人工的观感",
+          "reason": "EN says grain reduces a 'too-clean, synthetic look'; the translation drops the 'synthetic' aspect and rephrases as adding grain to an already-too-clean image, weakening the purpose statement."
         },
         {
-          "field": "faqItems",
-          "category": "fluency",
+          "field": "description",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "整体色板",
-          "suggestion": "整体色彩基调",
-          "reason": "色板 is an unusual rendering of 'palette' in this context; 色彩基调 or 配色 reads more natural in Chinese."
+          "span": "1–9 级创意控制",
+          "suggestion": "1–9 的 Creativity（创意度）控制",
+          "reason": "The English capitalizes 'Creativity' as a UI parameter name; elsewhere in the entry it is rendered 创意度. Using 创意控制 here is inconsistent with 创意度 used in extendedDescription/howToUse/FAQ."
         }
       ]
     },
@@ -1766,47 +1605,23 @@
       ]
     },
     "1fb07c3b4b99": {
-      "hash": "216f6e5a9e04de176854454fa5c20605",
+      "hash": "3cd3e8789a69eff3a77337622e10852b",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "点击 Queue Prompt。",
-          "suggestion": "点击执行提示词。",
-          "reason": "'Queue Prompt' is a ComfyUI UI term with a required translation (执行提示词); it was left in English."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
+          "field": "metaDescription",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "或缩短片段以提升时间一致性",
-          "suggestion": "或缩短片段以提升时序一致性",
-          "reason": "'temporal consistency' is rendered 时序一致性 in extendedDescription and FAQ but 时间一致性 here; inconsistent terminology within the same entry."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "（例如“preserve background, avoid extra people”）",
-          "suggestion": "（例如“保留背景，避免出现多余人物”）",
-          "reason": "Other prompt examples in the same step were translated into Chinese, and the FAQ translates the identical phrase; leaving this one in English is inconsistent."
+          "span": "重绘",
+          "suggestion": "改变风格 / 重设风格",
+          "reason": "'restyle' means changing the visual style; '重绘' reads as 'repaint/redraw' (commonly associated with inpainting) and is also inconsistent with '风格转换' used in the description."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "使模型能推断如何在帧间应用变化",
-          "suggestion": "使模型能推断在何处以及如何在帧间应用变化",
-          "reason": "Omits 'where' from 'where and how to apply changes'."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "添加、移除、变更或风格转换",
-          "suggestion": "添加、移除、更改或转换",
-          "reason": "English 'Convert' is generic; translating it as 风格转换 (style conversion) adds information not present in the source."
+          "suggestion": "使模型能推断在帧间何处以及如何应用变化",
+          "reason": "The English 'where and how' is reduced to 'how'; the 'where' (location of the edit) is omitted."
         }
       ]
     },
@@ -2089,41 +1904,8 @@
       ]
     },
     "27bacca060cb": {
-      "hash": "e05bb6854250e471a377bd23fef77a59",
-      "findings": [
-        {
-          "field": "title",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "9B 精炼版",
-          "suggestion": "9B 蒸馏版",
-          "reason": "\"Distilled\" here refers to model distillation (knowledge distillation). The standard Chinese ML term is 蒸馏; 精炼 ('refined/purified') is not the established term and misleads readers about the model type."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "BFL 精炼模型",
-          "suggestion": "BFL 蒸馏模型",
-          "reason": "Same terminology issue: 'distilled model' should be 蒸馏模型, not 精炼模型."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "Flux.2 [Klein] 9B 精炼：图像编辑工作流",
-          "suggestion": "Flux.2 [Klein] 9B 蒸馏版：图像编辑工作流",
-          "reason": "Workflow name rendered differently from the title (精炼版 vs 精炼), inconsistent within the page; should match the title exactly."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "获取详细说明",
-          "suggestion": "获取关于子工作流在此工作流中如何实现的详细说明",
-          "reason": "Omits 'on how subgraphs are implemented in this workflow' from the English answer."
-        }
-      ]
+      "hash": "58a840400f82514318d4b28927dd2122",
+      "findings": []
     },
     "299685fcb8dd": {
       "hash": "9dc51d941d641ffd0c1a5a5ee5fc63ef",
@@ -2595,31 +2377,39 @@
       ]
     },
     "32890fa5798a": {
-      "hash": "99fea198f1c8c8c09bd2f30401680397",
+      "hash": "fdd78d623c9c3991b36616dfadad7fe7",
       "findings": [
         {
           "field": "description",
           "category": "fluency",
           "severity": "minor",
           "span": "将单张照片生成高细节3D模型",
-          "suggestion": "根据单张照片生成高细节3D模型",
-          "reason": "The construction '将X生成Y' is ungrammatical in Chinese; '将' requires a transformation verb (转换为) or should be replaced by '根据/从'."
+          "suggestion": "根据单张照片生成高细节 3D 模型",
+          "reason": "The construction 将 X 生成 Y is not idiomatic; 将 requires a transformation verb (转换为) or should be 根据/从 X 生成 Y."
         },
         {
-          "field": "extendedDescription",
+          "field": "howToUse",
           "category": "accuracy",
-          "severity": "major",
-          "span": "便于批量建模",
-          "suggestion": "以获得更稳健、更完整的模型",
-          "reason": "English says multiple images are used 'for a more robust model creation' (one better model), not for batch-producing many models; the translation changes the meaning."
+          "severity": "minor",
+          "span": "依次通过 Rodin3D_Regular、Rodin3D_Detail、Rodin3D_Smooth 和 Rodin3D_Sketch 节点处理图片",
+          "suggestion": "通过 Rodin3D_Regular、Rodin3D_Detail、Rodin3D_Smooth 和 Rodin3D_Sketch 节点处理图片",
+          "reason": "依次 ('in sequence') adds an ordering requirement that the English does not state; the nodes are simply listed."
         },
         {
-          "field": "extendedDescription",
-          "category": "fluency",
+          "field": "suggestedUseCases",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "将单张照片生成高质量3D模型",
-          "suggestion": "根据单张照片生成高细节3D模型",
-          "reason": "Same ungrammatical '将…生成' construction; also 'detailed' is rendered as 高质量 (high-quality), inconsistent with 高细节 used elsewhere on the page."
+          "span": "开发虚拟现实环境中的高细节物体",
+          "suggestion": "利用高细节物体开发虚拟现实环境",
+          "reason": "Reverses the object of the sentence: the English is about developing VR environments (using detailed objects), not about developing objects inside environments."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "提升建筑可视化项目的真实感",
+          "suggestion": "用逼真的模型提升建筑可视化项目",
+          "reason": "Omits 'with lifelike models' and shifts the meaning to enhancing realism rather than enhancing projects by using lifelike models."
         }
       ]
     },
@@ -3047,47 +2837,39 @@
       ]
     },
     "3eb92c1b2380": {
-      "hash": "794745c87c3e2762fa8d184072524cf8",
+      "hash": "97bc397c82e6a114578dcabe7d5cf55c",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "文本转视频流程",
-          "suggestion": "文本转视频工作流",
-          "reason": "'Workflow' is rendered as 工作流 in the title (最终工作流) but as 流程 throughout the metaDescription, extendedDescription, howToUse and FAQ. The required product-UI translation for 'Workflow' is 工作流; the page should use one consistent term."
+          "field": "extendedDescription",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "生成一张或多张种子可控的关键帧",
+          "suggestion": "生成一帧或多帧种子可控的关键帧",
+          "reason": "Wrong measure word: 张 is used for images/sheets, while 关键帧 (keyframes) takes 帧."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "SaveImage 和 SaveVideo 节点分别用于各阶段的导出。",
-          "suggestion": "SaveImage 和 SaveVideo 在各阶段提供干净、可复现的导出。",
-          "reason": "Omits 'clean, reproducible' from the source and adds '分别' (respectively), which the English does not state."
+          "suggestion": "SaveImage 和 SaveVideo 在每个阶段提供干净、可复现的导出。",
+          "reason": "Omits the qualifiers 'clean, reproducible' from the English source and adds '分别', which is not in the original."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "生成一张或多张种子可控的关键帧",
-          "suggestion": "以你选定的分辨率生成一张或多张种子可控的关键帧",
-          "reason": "Omits 'at your chosen resolution' from the source sentence."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "在 ComfyUI 中加载“AI on the Lot 2026 - 最终工作流 - t2v”JSON",
-          "suggestion": "在 ComfyUI 中加载“AI on the Lot 2026 - Final WF - t2v”JSON",
-          "reason": "This references the actual JSON file name, which exists only in English; a translated name will not match what the user must look for."
+          "span": "各阶段模块化，可用于文本转图像、图像转视频或端到端文本转视频。",
+          "suggestion": "各阶段模块化，可在同一工作流中用于纯文本生图、纯图生视频，或端到端文本生视频。",
+          "reason": "Omits 'with the same graph' (同一工作流), a meaningful part of the source claim."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "需要安装哪些模型才能运行？",
-          "suggestion": "运行此工作流需要安装特定的模型吗？",
-          "reason": "The English is a yes/no question ('Do I need specific models installed?'); the translation turns it into 'which models are needed', changing the question's intent."
+          "suggestion": "运行该工作流需要安装特定模型吗？",
+          "reason": "The English question is a yes/no question ('Do I need specific models installed?'); the translation turns it into 'which models are needed', changing the question's intent."
         }
       ]
     },
@@ -3143,41 +2925,8 @@
       ]
     },
     "40770c9eb41b": {
-      "hash": "22e2960651162b276a603fa8efed4d35",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "本流程适合实时视频生成吗？",
-          "suggestion": "本工作流适合实时视频生成吗？",
-          "reason": "'workflow' must be rendered as 工作流 (required UI term); here it is translated as 流程, which is also inconsistent with '工作流' used elsewhere in the same entry (e.g. 'LTX-2 工作流')."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "流程会自动调整为最接近的有效参数",
-          "suggestion": "工作流会自动调整为最接近的有效参数",
-          "reason": "'The workflow' rendered as 流程 instead of the required term 工作流, inconsistent with the rest of the page."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "因计算量较大，不适合实时应用",
-          "suggestion": "由于处理需求较高，可能不适合实时应用",
-          "reason": "English hedges with 'may not be suitable'; the translation states it flatly as unsuitable, strengthening the claim."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "丰富口型同步",
-          "suggestion": "富有表现力的口型同步",
-          "reason": "'expressive' means richly expressive, not 'abundant/rich in quantity'; 丰富 shifts the meaning."
-        }
-      ]
+      "hash": "c834a4fcd4a21de9423a549f24742aae",
+      "findings": []
     },
     "414a6f8e0c33": {
       "hash": "2ca73fd1c0302ffc3d3d75af85960f77",
@@ -3468,7 +3217,7 @@
       "findings": []
     },
     "46a303cbccf9": {
-      "hash": "0dea6f5d830ce3df5a0491436be811dc",
+      "hash": "d0f50b4a312c19ba493b917c3b783d71",
       "findings": []
     },
     "45c0ce6bcf2e": {
@@ -4053,25 +3802,8 @@
       ]
     },
     "4e8809f5dfd3": {
-      "hash": "50cf4da1dde762bebf8f491f50e62e5b",
-      "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "运行流程，将文本输入送入Flux.1 Krea Dev模型处理。",
-          "suggestion": "运行工作流，将文本输入送入 Flux.1 Krea Dev 模型处理。",
-          "reason": "'Workflow' must be rendered as 工作流 (required UI term). Step 1 of the same list already uses 工作流, so '流程' here is both a terminology violation and internally inconsistent."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "major",
-          "span": "虽然流程以写实为主，但可通过不同文本输入尝试多种艺术风格。",
-          "suggestion": "虽然该工作流以写实为主，但可通过不同文本输入尝试多种艺术风格。",
-          "reason": "'workflow' is rendered as 流程 here (and in the other FAQ answers/questions: 该流程可以生成非写实风格图片吗？/该流程适合初学者吗？) while the howToUse and title context use 工作流. Required term is 工作流; the page must be consistent."
-        }
-      ]
+      "hash": "30acb0a1767724e36f01a32c52b9249c",
+      "findings": []
     },
     "4ec378ca0cea": {
       "hash": "1e6cf1ccae7b865ed409fff00d71d9d8",
@@ -4695,7 +4427,7 @@
       ]
     },
     "5ae006b13a36": {
-      "hash": "b871303b269ba6591cea3f125e515097",
+      "hash": "db590f1a9eb7fd7ae4a833ba04c85a47",
       "findings": [
         {
           "field": "title",
@@ -4703,39 +4435,15 @@
           "severity": "minor",
           "span": "文本转图像",
           "suggestion": "文本生成图像",
-          "reason": "The required product-UI rendering for 'Text to image' is 文本生成图像; '文本转图像' deviates from the app's standard wording."
+          "reason": "The product glossary maps 'Text to image' to 文本生成图像; using 文本转图像 diverges from the required app wording."
         },
         {
           "field": "suggestedUseCases",
-          "category": "fluency",
+          "category": "accuracy",
           "severity": "minor",
           "span": "信息图或UI风格视觉，结构化区域和标签。",
-          "suggestion": "信息图或 UI 风格视觉，可受益于结构化区域和标签。",
-          "reason": "The verb phrase 'that benefit from' is dropped, leaving an ungrammatical sentence fragment in Chinese."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "模型会尽量平衡色彩和整体画质。",
-          "suggestion": "模型会在兼顾整体画质的同时尽量遵循你设定的色板。",
-          "reason": "English says the model aims to respect YOUR palette while balancing image quality; the translation drops the palette-adherence claim and reduces it to generic color/quality balancing."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "如：",
-          "suggestion": "示例（键名可能因模板而异）：",
-          "reason": "Omits the English caveat '(keys may vary by template)', losing information about the example's variability."
-        },
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "生成高质量图片",
-          "suggestion": "生成高质量图像",
-          "reason": "Inconsistent rendering of 'image' across the page: the title uses 图像 while description/howToUse use 图片."
+          "suggestion": "信息图或 UI 风格视觉，可从结构化区域和标签中获益。",
+          "reason": "The English 'that benefit from structured regions and labels' is dropped, leaving a verbless fragment that omits the stated benefit relationship."
         }
       ]
     },
@@ -5639,57 +5347,8 @@
       ]
     },
     "6a2b37d44146": {
-      "hash": "9a3273b3a04f7ca13d7178d8f92a935c",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "ComfyUI联系表",
-          "suggestion": "ComfyUI 印样图（contact sheet）",
-          "reason": "'Contact sheet' is a photography term meaning a grid of thumbnail proofs; '联系表' means a contact/address list and is a mistranslation that misleads readers about the workflow's purpose."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "可复用联系表",
-          "suggestion": "可复用的印样图（contact sheet）",
-          "reason": "Same mistranslation of 'contact sheet' as '联系表' (contact list) instead of the photographic proof-sheet/grid meaning."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "步骤1：联系表工作流",
-          "suggestion": "步骤1：印样图（Contact Sheet）工作流",
-          "reason": "'Contact Sheet Workflow' node/JSON title rendered as '联系表' (contact list), which is the wrong sense of the term and inconsistent with the workflow's actual output."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "BatchImagesNode会将多帧拼为单一联系表",
-          "suggestion": "BatchImagesNode 会将多帧拼为单张印样图",
-          "reason": "'Contact sheet' again mistranslated as '联系表' (contact list) rather than a photographic proof grid."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "GeminiImage2Node生成一组变体后",
-          "suggestion": "GeminiImage2Node 生成一个或多个变体后",
-          "reason": "English says 'one or more variations'; '一组变体' implies a set and loses the 'one or more' nuance."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "如节点暴露输出尺寸或变体数量等参数",
-          "suggestion": "如该节点提供输出尺寸或变体数量等参数",
-          "reason": "'暴露' is a literal calque of 'exposes' and reads awkwardly; the FAQ uses the more natural '有…控制', so this is also internally inconsistent."
-        }
-      ]
+      "hash": "287066c41f1851409d01f0717bdf0045",
+      "findings": []
     },
     "6afbca6e9d22": {
       "hash": "530c39e7d6921940d33c79189f311306",
@@ -5863,41 +5522,8 @@
       ]
     },
     "6c3fa01b5d73": {
-      "hash": "9934572c5f323626aa9817ca6a4284ed",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "3x3接触表图片变体",
-          "suggestion": "3x3 变体样片图（contact sheet）",
-          "reason": "'contact sheet' is rendered as 接触表, a literal word-by-word rendering that is not the Chinese photography term and is unintelligible to readers; use 样片图/印样 (or keep 'contact sheet')."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "本工作流可快速生成3x3接触表",
-          "suggestion": "本工作流可快速生成 3x3 样片图（contact sheet）",
-          "reason": "Same mistranslation of 'contact sheet' as 接触表; it does not convey the meaning of a grid/proof sheet of thumbnails and should be fixed consistently across all fields (also appears in howToUse and faqItems)."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "保持Select Image分组旁路",
-          "suggestion": "保持 Select Image 分组绕过（Bypass）",
-          "reason": "Product-UI term 'Bypass' must be translated as 绕过 to match the ComfyUI app; 旁路 is used here and in the following step (取消旁路 / 旁路3x3接触表分组)."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "定位两个分组：3x3接触表和Select Image",
-          "suggestion": "定位两个分组：3x3 Contact Sheet 和 Select Image",
-          "reason": "Inconsistent handling of the two in-graph group labels: one group name is translated while the other is left in English, making it harder for the user to find the group on the canvas."
-        }
-      ]
+      "hash": "ff320ed859f3900826dcbe1b39a82cd4",
+      "findings": []
     },
     "6f4fb6e37e4e": {
       "hash": "25c3f82ac3bb08c70ffeb41b75c6e905",
@@ -6548,23 +6174,15 @@
       ]
     },
     "7905fe6d550c": {
-      "hash": "7ffbac9a44daf885a016ddf87f667652",
+      "hash": "8e90b362d9306eca6f5bfec372a045f7",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "执行流程，完成物体替换。",
-          "suggestion": "执行工作流，完成物体替换。",
-          "reason": "'workflow' must be rendered as the standard product term 工作流; '流程' is inconsistent with the rest of the hub terminology."
-        },
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "高质量替换图像中的物体",
           "suggestion": "以无与伦比的质量替换图像中的物体",
-          "reason": "English says 'unmatched quality'; the translation weakens this to generic 'high quality'."
+          "reason": "English says 'with unmatched quality' (superlative claim); the translation weakens it to merely 'high quality', losing the marketing emphasis."
         },
         {
           "field": "suggestedUseCases",
@@ -6572,7 +6190,7 @@
           "severity": "minor",
           "span": "为产品目录批量更新图片，保持风格一致。",
           "suggestion": "使用更新后的产品创建风格一致的图片目录。",
-          "reason": "English is 'Creating consistent image catalogs with updated products'; the translation adds '批量' (batch) which is not in the source and shifts the action from creating catalogs to updating images."
+          "reason": "Adds '批量' (batch), which is not in the English, and reframes 'creating consistent image catalogs' as 'updating images for a catalog'."
         }
       ]
     },
@@ -6602,39 +6220,23 @@
       "findings": []
     },
     "795f78f5c9cb": {
-      "hash": "a86e64cea7d1e4e766ec640b6fbace0f",
+      "hash": "f43e72d6f845b5e70bd47150dda89486",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "运行流程",
-          "suggestion": "运行工作流",
-          "reason": "'Workflow' must be rendered as 工作流 per the required product-UI terminology; 流程 is inconsistent with the rest of the hub."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "目前流程专注于克隆上传的语音样本",
-          "suggestion": "目前工作流专注于克隆提供的语音样本",
-          "reason": "'workflow' rendered as 流程 instead of the required 工作流, and inconsistent within the page."
-        },
         {
           "field": "title",
           "category": "accuracy",
           "severity": "minor",
           "span": "多说话人对话与声音克隆",
           "suggestion": "使用克隆声音的多说话人对话",
-          "reason": "English says conversation 'with cloned voices' (voices are the means); the translation reads as 'conversation and voice cloning', listing two separate features."
+          "reason": "EN 'Conversation with Cloned Voices' describes a conversation produced using cloned voices; the translation reads as 'multi-speaker conversation AND voice cloning', turning a modifier into a second coordinate feature."
         },
         {
           "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "用Chatter Box克隆多说话人音频",
-          "suggestion": "用 Chatter Box 以克隆声音创建多说话人音频",
-          "reason": "English is 'create multi-speaker audio with cloned voices'; the translation says 'clone multi-speaker audio', which shifts the object of cloning from the voices to the audio."
+          "suggestion": "使用 Chatter Box 通过克隆声音创建多说话人音频",
+          "reason": "EN says 'Create multi-speaker audio with cloned voices'; the translation says 'clone multi-speaker audio', implying the audio itself is cloned rather than the voices."
         }
       ]
     },
@@ -7141,15 +6743,15 @@
       ]
     },
     "894c44a995a2": {
-      "hash": "e98872802677f7af666738e5b7c597f6",
+      "hash": "1fd2532f30847ef97e584ab437cfc096",
       "findings": [
         {
           "field": "extendedDescription",
-          "category": "accuracy",
+          "category": "fluency",
           "severity": "minor",
-          "span": "Wan2VideoEditApi 节点会在全片范围内一致地替换角色或场景",
-          "suggestion": "让 Wan2VideoEditApi 节点在所有帧上一致地应用角色或场景替换",
-          "reason": "English says 'across frames' (consistently across frames), not 'across the whole film/shot'; '全片' overstates scope. Minor."
+          "span": "本 ComfyUI 工作流演示了基于参考图的视频编辑，使用 Wan2.7。",
+          "suggestion": "本 ComfyUI 工作流演示了如何使用 Wan2.7 进行基于参考图的视频编辑。",
+          "reason": "The trailing '，使用 Wan2.7。' is an awkward afterthought placement; native Chinese would put the model reference before the object."
         },
         {
           "field": "extendedDescription",
@@ -7157,15 +6759,23 @@
           "severity": "minor",
           "span": "适合全片角色替换或场景重绘",
           "suggestion": "适合在整个镜头中替换角色或重新布置场景",
-          "reason": "'across an entire shot' rendered as '全片' (entire film) — slight scope inaccuracy."
+          "reason": "'across an entire shot' refers to a single camera shot, not the whole film ('全片')."
         },
         {
-          "field": "faqItems",
+          "field": "extendedDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "请使用高分辨率、角度和光线匹配的视频参考图片",
-          "suggestion": "请使用与视频角度和光照相匹配的高分辨率参考图片",
-          "reason": "'video reference images' misparses the English 'reference images that match the video's angle and lighting'; current phrasing reads as 'video reference images', altering meaning."
+          "severity": "minor",
+          "span": "节点需三类输入",
+          "suggestion": "节点需要三个关键输入",
+          "reason": "EN says 'three essential inputs'; '三类' (three categories/types) shifts the meaning and drops 'essential'."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "在全片范围内一致地替换角色或场景",
+          "suggestion": "跨帧一致地替换角色或场景",
+          "reason": "EN is 'consistently across frames'; '全片范围内' (across the whole film) overstates the scope."
         }
       ]
     },
@@ -7174,31 +6784,15 @@
       "findings": []
     },
     "88f014a33e2a": {
-      "hash": "4d9162ad7cefb9160f6e308f74b035d0",
+      "hash": "e8c6d7879d550c180d03718a158732fb",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "该流程最多可用几张参考图片？",
-          "suggestion": "该工作流最多可用几张参考图片？",
-          "reason": "'workflow' must be rendered as the mandated product term 工作流; 流程 is used here while the title, description and howToUse all use 工作流, creating page-level inconsistency."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Grok 模型在流程中起什么作用？",
-          "suggestion": "Grok 模型在该工作流中起什么作用？",
-          "reason": "'this workflow' must use the mandated term 工作流, not 流程; inconsistent with the rest of the entry."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "可在流程内配置 Grok 模型参数",
-          "suggestion": "可在工作流内配置 Grok 模型参数",
-          "reason": "'within the workflow' must use the mandated term 工作流 rather than 流程, for consistency with the other fields."
+          "field": "metaDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "转为风格一致的视频",
+          "suggestion": "转为一致性更高的视频",
+          "reason": "The English says 'consistent videos'; the translation narrows this to style consistency ('风格一致'), adding a specification not present in the source."
         }
       ]
     },
@@ -7599,31 +7193,23 @@
       ]
     },
     "90bbb7c2ceda": {
-      "hash": "abbee30c2c1c2e52ec6cbfea65bf8c58",
+      "hash": "8366cd479e07ff5931b7c69851c94c58",
       "findings": [
         {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "流程通过KlingTextToVideoWithAudio节点生成包含对白、音乐、音效和环境音的视频",
-          "suggestion": "工作流通过 KlingTextToVideoWithAudio 节点生成包含对白、音乐、音效和环境音的视频",
-          "reason": "'workflow' must render as 工作流 (required product-UI term). The text opens with 工作流 but then switches to 流程 for the same word repeatedly in the same paragraph, creating inconsistent terminology across the page."
-        },
-        {
           "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "用MarkdownNote节点为流程添加注释，便于整理。",
-          "suggestion": "用 MarkdownNote 节点为工作流添加注释，便于整理。",
-          "reason": "Same inconsistency: 'workflow' is rendered 工作流 in the surrounding steps but 流程 here."
-        },
-        {
-          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "SaveVideo节点便于保存最终输出",
-          "suggestion": "SaveVideo 节点确保最终输出被保存，便于访问和分享",
-          "reason": "Omits 'for easy access and sharing' from the English source."
+          "span": "在ComfyUI中加载Kling2.6：故事视频与音频工作流。",
+          "suggestion": "在 ComfyUI 中加载 Kling2.6: Storytelling Videos with Audio 工作流。",
+          "reason": "The workflow template name is a proper title; translating it may prevent users from locating it, and 'Videos with Audio' rendered as '故事视频与音频' reads as two separate items."
+        },
+        {
+          "field": "metaDescription",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "用Kling2.6和文本提示生成带同步音频的故事视频",
+          "suggestion": "使用 Kling2.6，将文本提示转化为带同步音频的故事视频",
+          "reason": "Missing spaces around the Latin-script product name (Kling2.6) which is standard in zh technical copy; also merges two English sentences, losing the 'Transform text prompts into...' structure."
         }
       ]
     },
@@ -7727,33 +7313,8 @@
       "findings": []
     },
     "90d086fef9e3": {
-      "hash": "b471633f766dc7005f28a595a32f5ffe",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "黑工",
-          "suggestion": "blackwork（黑色填充风格）",
-          "reason": "'blackwork' is a tattoo style name; '黑工' literally reads as 'black labor/illegal worker' in Chinese and is meaningless here. Should keep the English style name or use an established rendering."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "本流程用的是什么模型，可以更换吗？",
-          "suggestion": "本工作流用的是什么模型，可以更换吗？",
-          "reason": "'workflow' must render as 工作流 per the product-UI term list; '流程' is inconsistent with the rest of the hub."
-        },
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "助力客户灵感",
-          "suggestion": "生成可直接向客户展示的灵感参考图",
-          "reason": "'client-ready inspiration' means images ready to show to clients, not 'boosting the client's inspiration'; the translation shifts the meaning."
-        }
-      ]
+      "hash": "3f2cd873ce3a2724845886b7749389f7",
+      "findings": []
     },
     "91a17d5206d2": {
       "hash": "e3c3ac351ad09303e7e297d2adc729b8",
@@ -8125,39 +7686,39 @@
       ]
     },
     "94ed41b87579": {
-      "hash": "1bce428a584fc1ac9bfb33b39ec73abc",
+      "hash": "7bb44d9859c19700565d1715be2436d7",
       "findings": [
         {
-          "field": "title",
-          "category": "terminology",
+          "field": "faqItems",
+          "category": "context",
           "severity": "major",
-          "span": "文生图+超分",
-          "suggestion": "T2I + 超分",
-          "reason": "'T2I' is on the list of proper nouns that must remain in English; it was translated to 文生图 in the title (and repeated in extendedDescription)."
+          "span": "超分阶段的超分倍数或强度控件",
+          "suggestion": "放大阶段的放大倍数或强度控件",
+          "reason": "The term 'upscale' is rendered as 放大 in the description and metaDescription but as 超分 throughout the FAQ; the page should use one consistent term (the app uses 放大 for upscaling)."
         },
         {
-          "field": "description",
+          "field": "faqItems",
           "category": "context",
           "severity": "minor",
-          "span": "放大步骤",
-          "suggestion": "超分步骤",
-          "reason": "'Upscale' is rendered as 超分 in the title, extendedDescription and FAQ, but as 放大 here and in metaDescription; the page should use one term consistently."
+          "span": "此工作流用哪个模型做文生图？",
+          "suggestion": "此工作流用哪个模型做文本转图像？",
+          "reason": "'text-to-image' is translated as 文本转图像 in the description/metaDescription but as 文生图 in the FAQ, creating inconsistent terminology across the page."
         },
         {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "文本转图像",
-          "suggestion": "文生图",
-          "reason": "'text-to-image' is rendered 文生图 in the title/extendedDescription but 文本转图像 here and in metaDescription — inconsistent terminology within the same entry."
-        },
-        {
-          "field": "suggestedUseCases",
+          "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
-          "span": "生成社交媒体需要的高清边缘和可读文字图片。",
-          "suggestion": "生成社交媒体图片，超分后仍保持锐利边缘和可读文字。",
-          "reason": "Omits 'after upscaling' from the source, and the compressed noun phrase reads awkwardly in Chinese."
+          "span": "（由节点决定）",
+          "suggestion": "（由该节点提供）",
+          "reason": "English says 'as exposed by that node', i.e. the node exposes the checkpoint option; the translation says the node 'decides', which shifts the meaning."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "请确认两张图片都已连接到 ImageCompare 输入后再运行",
+          "suggestion": "请确认两个图像输出都已连接到 ImageCompare 的输入后再运行",
+          "reason": "English refers to 'both image outputs' (node outputs), not 'two pictures'; the translation loses the notion of output connections."
         }
       ]
     },
@@ -8300,39 +7861,55 @@
       ]
     },
     "9974666c3acb": {
-      "hash": "50c3bbe4a0c57a3f4fd9885645a96081",
+      "hash": "0637fb715f6523775dc336293dfb0bbe",
       "findings": [
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "接收 LoadImage 输入的图片作为声音参考",
-          "suggestion": "接收 LoadImage 输入的图片作为视觉参考，用以推导匹配的声线",
-          "reason": "English says the image is used as a 'visual reference' to derive a matching vocal identity; the translation calls it a 'voice/sound reference', which is contradictory and loses the visual-to-vocal derivation."
+          "suggestion": "接收 LoadImage 输入的图片作为视觉参考",
+          "reason": "EN says the image is a 'visual reference' used to derive a vocal identity; rendering it as '声音参考' (sound reference) mislabels the input modality."
         },
         {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "major",
-          "span": "队列并运行流程",
-          "suggestion": "将工作流加入队列并运行",
-          "reason": "'队列并运行' uses the noun 队列 as a verb; a native speaker would not write this. Also 'graph' is rendered as 流程 while 工作流 is used elsewhere in the same entry, creating inconsistency."
-        },
-        {
-          "field": "suggestedUseCases",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "短视频/短剧",
-          "suggestion": "短视频内容（Reels/Shorts）",
-          "reason": "'shorts' refers to the short-video format, not 短剧 ('short drama series'); the rendering misstates the platform format."
+          "span": "图片决定模型的声音特征",
+          "suggestion": "图片影响/引导模型的声音特征",
+          "reason": "EN 'conditions' is weaker than '决定' (determines), overstating the image's control over the voice."
+        },
+        {
+          "field": "faqItems",
+          "category": "context",
+          "severity": "minor",
+          "span": "本流程不提供分轨",
+          "suggestion": "本工作流不提供分轨",
+          "reason": "'Workflow' must be rendered as 工作流 (as done in extendedDescription); '流程' here is inconsistent within the same page."
+        },
+        {
+          "field": "faqItems",
+          "category": "context",
+          "severity": "minor",
+          "span": "按扩展安装说明完成设置后再运行流程",
+          "suggestion": "按扩展安装说明完成设置后再运行工作流",
+          "reason": "Same inconsistency: 'graph/workflow' rendered as 流程 instead of the required/consistent 工作流."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "清晰、单主体、光线良好的正面肖像",
+          "suggestion": "清晰、单主体、光线良好且遮挡较少的肖像",
+          "reason": "Adds '正面' (frontal), which is not in the English, and omits 'minimal occlusion'."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "一条提示生成成品音频",
-          "suggestion": "由单条提示生成轻柔的背景音乐",
-          "reason": "Adds 'finished audio' which the English does not state, and drops the qualifier 'light' for the background music."
+          "suggestion": "轻柔的背景音乐，均由一条提示生成",
+          "reason": "Adds the claim of a 'finished audio' deliverable not present in EN, and omits 'light' background music."
         }
       ]
     },
@@ -8432,39 +8009,15 @@
       ]
     },
     "99aec65eea89": {
-      "hash": "8bb043a0a725ac477c6c4dbe347b02b4",
+      "hash": "1499f701e70eef3db74d072503dfec1e",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "MelBandRoFormerModelLoader加载预训练权重（MelBandRoformer_fp16.safetensors）",
-          "suggestion": "MelBandRoFormerModelLoader 从 models/diffusion_models 加载预训练权重（MelBandRoformer_fp16.safetensors）",
-          "reason": "The English specifies the model path 'from models/diffusion_models', which is omitted in the translation; this is actionable setup information for the user."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "或调整Sampler参数（如分块/重叠）",
-          "suggestion": "或调整 Sampler 参数（如分块/重叠，若你的节点版本提供该选项）",
-          "reason": "The qualifier '(if exposed by your node version)' is omitted, so the translation implies these options are always available."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "如节点支持，可尝试增加重叠或调整分块大小。",
           "suggestion": "如你的节点版本提供这些选项，可尝试在 MelBandRoFormerSampler 中增加重叠或调整分块大小。",
-          "reason": "The node name 'MelBandRoFormerSampler' present in the English answer is dropped, losing the pointer to where the controls live."
-        },
-        {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "分离声部",
-          "suggestion": "分离音轨",
-          "reason": "'stems' is rendered as 音轨/分轨 everywhere else on the page (人声和伴奏两轨, 两轨分离); '声部' here is inconsistent and reads as a musical 'voice part' rather than an audio stem."
+          "reason": "The English specifies the node where these controls live ('in MelBandRoFormerSampler'); the translation omits the node name, losing actionable information."
         }
       ]
     },
@@ -8693,55 +8246,39 @@
       ]
     },
     "9e033fb4e06a": {
-      "hash": "ef6b241eaa9b33b59a6db1fae80a9d05",
+      "hash": "d71e5022171c88a9ec9fd7464c39359c",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "什么类型的图片最适合本流程？",
-          "suggestion": "什么类型的图片最适合本工作流？",
-          "reason": "'Workflow' must be rendered as 工作流 (required product-UI term); the FAQ uses 流程 while the description correctly uses 工作流, creating page-level inconsistency."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "运行本流程需要特殊硬件吗？",
-          "suggestion": "运行本工作流需要特殊硬件吗？",
-          "reason": "Same term issue: 'workflow' must be 工作流, not 流程."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
+          "field": "title",
+          "category": "fluency",
           "severity": "minor",
-          "span": "虽然流程针对人像优化",
-          "suggestion": "虽然本工作流针对人像优化",
-          "reason": "'workflow' rendered as 流程 instead of the required 工作流."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "如保持边缘细节",
-          "suggestion": "如保持 canny 边缘细节",
-          "reason": "Omits 'canny', which specifies the edge-detection type referenced in the English source."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "用 SaveImage 节点保存输出，获得新的人像图片。",
-          "suggestion": "用 SaveImage 节点保存输出，存储重新打光后的人像。",
-          "reason": "Drops 'relighted' and weakens 'store' to 获得, losing the point that the saved portrait is the relit result."
+          "span": "人像重光",
+          "suggestion": "人像重新打光",
+          "reason": "'重光' is not idiomatic Chinese for 'relight'; native users would say '重新打光' or '重打光'."
         },
         {
           "field": "metaDescription",
           "category": "context",
           "severity": "minor",
           "span": "Portrait Relight",
-          "suggestion": "人像重光（Portrait Relight）",
-          "reason": "The workflow name is translated as 人像重光 in the title but left in English here, so the page is inconsistent."
+          "suggestion": "人像重新打光（Portrait Relight）",
+          "reason": "The workflow name is translated as 人像重光 in the title but left in English here, making the page inconsistent."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "如保持边缘细节",
+          "suggestion": "如保持 Canny 边缘细节",
+          "reason": "Omits 'canny', which refers to the specific Canny edge detection used in the workflow."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "获得新的人像图片",
+          "suggestion": "保存重新打光后的人像",
+          "reason": "Drops 'relighted' from 'newly relighted portrait', losing the key attribute of the output."
         }
       ]
     },
@@ -9200,108 +8737,19 @@
       ]
     },
     "a335e0968d76": {
-      "hash": "7e6f096b929451ca8d383528c9541653",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "单击采样",
-          "suggestion": "单次采样（one-shot 采样）",
-          "reason": "'one-shots' in audio production means single-hit/one-shot samples; '单击采样' reads as 'single-click sampling', which is wrong and misleading."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "合成完整曲目、乐句、音效或单击采样",
-          "suggestion": "合成完整曲目、乐器乐句、音效或单次采样（one-shot）",
-          "reason": "Same mistranslation of 'one-shot samples' as '单击采样' (single-click sampling); also 'instrument phrases' loses the 'instrument' qualifier."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "短时长（如 0.5–2 秒）适合单击采样",
-          "suggestion": "短时长（如 0.5–2 秒）适合单次采样（one-shot）",
-          "reason": "Repeats the incorrect rendering of 'one-shots' as '单击采样'."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "加静音吉他",
-          "suggestion": "加入闷音吉他",
-          "reason": "'muted guitar' is a playing technique (palm-muted/闷音), not a silent guitar; '静音吉他' reverses the meaning of the prompt example."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "请检查节点设置和 ComfyUI 控制台提示。",
-          "suggestion": "请检查节点设置和 ComfyUI 控制台，查看是否有凭据或模型路径相关提示。",
-          "reason": "Omits 'for credential or model path' from the English source."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "时长越长，资源消耗越大",
-          "suggestion": "时长越长，耗时和资源消耗越大",
-          "reason": "Omits 'take more time' from 'Longer durations take more time and resources'."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "请查看 SaveAudioAdvanced 节点选项和保存文件的元数据",
-          "suggestion": "请查看 SaveAudioAdvanced 节点选项，并在操作系统或 DAW 中查看保存文件的元数据",
-          "reason": "Omits 'in your OS or DAW' from the source."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "如何获得更一致或可控的变体？",
-          "suggestion": "如何获得更一致的结果或可控的变体？",
-          "reason": "Drops 'results' from 'more consistent results or controlled variations'."
-        }
-      ]
+      "hash": "d75ad2bd03b137db42db285f028592f7",
+      "findings": []
     },
     "a3e50e79cb89": {
-      "hash": "c8b9921a95e5280a585618ad9391f46d",
+      "hash": "ee5bddd3d5ef8638ded8579a1abff766",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "适合调色阶段",
-          "suggestion": "适合视觉风格试验阶段",
-          "reason": "'look development' means exploring the visual style/look, not color grading (调色). The translation states a different production stage than the English."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "潜变量空间超分支路",
-          "suggestion": "潜空间超分分支流程",
-          "reason": "'超分支路' is ambiguous to read (parses as 超/分支路 vs 超分/支路); rephrase for clarity."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "教育微型物理模拟和受物理启发的序列",
-          "suggestion": "教育类微型模拟和受物理启发的序列",
-          "reason": "English says 'Educational micro-simulations'; the translation adds '物理' to the first item, creating redundancy with the following clause."
-        },
-        {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "默认步数为 20，兼顾速度和质量",
-          "suggestion": "默认步数为 20，以获得合理的渲染时间",
-          "reason": "English only mentions 'reasonable render times'; the translation adds a quality claim not present in the source."
+          "span": "支持可选 1080p 超分和超分辨率",
+          "suggestion": "支持可选的 1080p 放大和超分辨率",
+          "reason": "EN says 'optional 1080p upscaling and super-resolution'; translating both 'upscaling' and 'super-resolution' as 超分 makes the sentence redundant/confusing ('超分和超分辨率')."
         }
       ]
     },
@@ -9417,31 +8865,31 @@
       ]
     },
     "a517ab82b0f1": {
-      "hash": "934a941f954eb4353a5afe830d8fa361",
+      "hash": "40333636dfaeeda55d71639e9a007602",
       "findings": [
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "本流程需要哪些模型？",
-          "suggestion": "本工作流需要哪些模型？",
-          "reason": "'workflow' must be rendered as 工作流 per the required product-UI terminology; 流程 is also inconsistent with 工作流 used elsewhere on the page (howToUse)."
-        },
         {
           "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "生成动态视频",
-          "suggestion": "生成带有电影级镜头运动的动态视频",
-          "reason": "Omits 'with cinematic movements', a key capability stated in the English source and present in the description field."
+          "span": "用 Wan 2.1 Fun Camera 1.3B 模型生成动态视频",
+          "suggestion": "用 Wan 2.1 Fun Camera 1.3B 模型生成带电影级镜头运动的动态视频",
+          "reason": "The English 'with cinematic movements' is dropped; the key selling point (cinematic camera movement) is omitted, and it is present in the sibling description field."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "为数字艺术项目添加运动，增强叙事表现力。",
+          "suggestion": "通过为静态图像添加运动，增强数字艺术项目的叙事表现力。",
+          "reason": "Omits 'to static images', losing the specific input type described in the English source."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "制作更具吸引力的教育视频。",
-          "suggestion": "制作画面吸引人的教育视频，保持观众兴趣。",
-          "reason": "Drops 'with engaging visuals to maintain viewer interest'; the condensed version loses the specific rationale in the source."
+          "suggestion": "制作画面吸引人的教育视频，保持观众的兴趣。",
+          "reason": "Omits 'to maintain viewer interest', condensing away part of the source meaning."
         }
       ]
     },
@@ -10171,33 +9619,8 @@
       ]
     },
     "b4d8756a63c1": {
-      "hash": "e5efc34e9613a27c727a3a7497dae127",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "ACE-Step v1 有何不同？",
-          "suggestion": "ACE-Step v1 与其他文本转音频模型有何不同？",
-          "reason": "The English question 'What makes ACE-Step v1 different from other text-to-audio models?' omits the comparison object ('other text-to-audio models'); the Chinese question reads incomplete ('different from what?') and loses SEO-relevant content."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "使用该流程有何技术要求？",
-          "suggestion": "使用该工作流有何技术要求？",
-          "reason": "'workflow' is rendered as 工作流 everywhere else in the entry (title, description, howToUse); using 流程 here is inconsistent."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "建议文本同时包含",
-          "suggestion": "请确保文本同时包含",
-          "reason": "English says 'Ensure your text includes...' which is an instruction; 建议 ('it is suggested') weakens it to a recommendation."
-        }
-      ]
+      "hash": "014f9857153d39285b291998e3e08e50",
+      "findings": []
     },
     "b58cf4e5cec5": {
       "hash": "9a12d3fe9b4f9c042e6b2c701b743ccb",
@@ -10449,33 +9872,8 @@
       ]
     },
     "b8c030205d86": {
-      "hash": "fc479ab4bfaec092f5c586f55a8935f1",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "此流程能为视频添加新细节吗？",
-          "suggestion": "此工作流能为视频添加新细节吗？",
-          "reason": "'workflow' must be rendered as 工作流 (required product-UI term). The FAQ uses 流程 while the metaDescription uses 工作流, creating an inconsistency across the page."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "本流程比基于扩散的方法更快",
-          "suggestion": "本工作流比基于扩散的方法更快",
-          "reason": "Same term inconsistency: 'workflow' should be 工作流 throughout, matching the metaDescription."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "4x 模型提升四倍",
-          "suggestion": "4x 模型将分辨率提升为 4 倍",
-          "reason": "'提升四倍' can be read as a 5x increase in strict Chinese; 'quadruples it' means the resolution becomes 4x."
-        }
-      ]
+      "hash": "38d252020b8a84dc53809d85bb20509c",
+      "findings": []
     },
     "ba62b8d37772": {
       "hash": "4f8968b9f4a9b1785b77f5d2c45a4822",
@@ -10618,63 +10016,47 @@
       ]
     },
     "bd874c5e02d6": {
-      "hash": "7f609f44a4b8967bb9dc67be5f5fcc2e",
+      "hash": "bfc8cbb92172d13cb9c9a6a128e24c40",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "在ComfyUI中加载流程",
-          "suggestion": "在 ComfyUI 中加载工作流",
-          "reason": "'Workflow' must be rendered as 工作流 (required product-UI term); '流程' is used here while the extendedDescription correctly uses 工作流, creating page-level inconsistency."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "运行此流程需要API密钥吗？",
-          "suggestion": "运行此工作流需要 API 密钥吗？",
-          "reason": "'workflow' rendered as 流程 instead of the required 工作流; inconsistent with 工作流 used elsewhere on the same page."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "运行最终流程",
-          "suggestion": "运行最终工作流",
-          "reason": "'graph/workflow' rendered as 流程; should stay consistent with 工作流 used in the extendedDescription."
-        },
-        {
-          "field": "extendedDescription",
+          "field": "suggestedUseCases",
           "category": "accuracy",
-          "severity": "minor",
-          "span": "上传1–2分钟干净样本自定义音色",
-          "suggestion": "用 ElevenLabsInstantVoiceClone 自定义你自己的音色",
-          "reason": "Adds a detail ('upload a clean 1–2 minute sample') that is not present in the English extendedDescription sentence."
+          "severity": "major",
+          "span": "测评与口播",
+          "suggestion": "客户证言与评价",
+          "reason": "'Testimonials and reviews' is rendered as '测评与口播' (reviews and voice-over presentation); '口播' does not mean 'testimonials' and introduces a concept not in the source."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "major",
+          "span": "带表情TTS",
+          "suggestion": "富有表现力的TTS语音",
+          "reason": "'expressive TTS' mistranslated as '带表情' (facial expression); expressive here refers to expressive speech synthesis, not facial expressions."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "用客户照片和友好语音生成说话人短视频",
-          "suggestion": "用客户照片和友好的克隆语音生成说话人短视频",
-          "reason": "Omits 'cloned' from 'friendly, cloned voice', dropping a key capability mentioned in the source."
+          "span": "渲染口型同步短视频",
+          "suggestion": "为 TikTok/Reels 渲染口型同步短视频",
+          "reason": "The source specifies the target platforms 'for TikTok/Reels', which is omitted in the translation."
         },
         {
           "field": "suggestedUseCases",
-          "category": "fluency",
+          "category": "accuracy",
           "severity": "minor",
           "span": "用插画生成带表情TTS的讲解视频",
-          "suggestion": "用插图生成由旁白讲述、语音富有表现力的讲解视频",
-          "reason": "'expressive TTS' rendered as 带表情TTS reads unnatural/misleading (suggests facial expressions), and 'narrator-led' is dropped."
+          "suggestion": "用示意图生成由旁白主讲、语音富有表现力的讲解视频",
+          "reason": "'narrator-led explainers' is flattened to '讲解视频', dropping the narrator-led aspect; 'illustrative images' is narrowed to '插画'."
         },
         {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
+          "field": "title",
+          "category": "context",
           "severity": "minor",
-          "span": "社交推广：用活动视觉自动生成脚本，渲染口型同步短视频。",
-          "suggestion": "社交推广：用活动视觉快速生成脚本，渲染适用于 TikTok/Reels 的口型同步短视频。",
-          "reason": "Omits the 'for TikTok/Reels' target platforms stated in the English source."
+          "span": "UGC视频生成与语音克隆",
+          "suggestion": "使用语音克隆生成 UGC 视频",
+          "reason": "The English title means generating UGC video *with* voice cloning; '与' turns it into two coordinated features rather than one process using the other."
         }
       ]
     },
@@ -12315,7 +11697,7 @@
       "findings": []
     },
     "d6bda294b8ec": {
-      "hash": "aa4015fcc0dc2f1e74eacca72f769692",
+      "hash": "be6791b62f015e44cc4c0a987e9316e2",
       "findings": [
         {
           "field": "title",
@@ -12323,68 +11705,76 @@
           "severity": "minor",
           "span": "文本转图像",
           "suggestion": "文本生成图像",
-          "reason": "Product-UI term 'Text to image' has a required translation (文本生成图像); '文本转图像' deviates from the app glossary."
+          "reason": "The product-UI term 'Text to image' has a required translation (文本生成图像); the page uses a different rendering, breaking consistency with the ComfyUI app."
         },
         {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "用 SaveImage 节点在 ComfyUI 输出目录查看结果",
-          "suggestion": "查看 SaveImage 节点保存在 ComfyUI 输出目录中的结果",
-          "reason": "Reverses agency: the English says to inspect the output that the SaveImage node saved, not to use the SaveImage node to view results."
-        },
-        {
-          "field": "howToUse",
+          "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "用推荐预设设置图片尺寸",
-          "suggestion": "使用经过测试的预设设置图片尺寸",
-          "reason": "'tested presets' rendered as 'recommended presets'; changes the claim made in the English source."
+          "span": "支持多语言文本渲染",
+          "suggestion": "具备出色的多语言文本渲染能力",
+          "reason": "Omits the qualifier 'strong' from 'strong multilingual text rendering', weakening the stated capability."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
-          "span": "如字符模糊，可优化措辞或调整分辨率",
-          "suggestion": "如字符看起来含糊不清，可反复调整措辞",
-          "reason": "Adds '调整分辨率' (adjust resolution), which is not in the English answer for this point."
+          "span": "如字符模糊，可优化措辞或调整分辨率。",
+          "suggestion": "如字符看起来模糊，可反复调整措辞。",
+          "reason": "Adds advice ('adjust the resolution') that is not in the English source, which only suggests iterating on wording."
         },
         {
           "field": "faqItems",
           "category": "context",
           "severity": "minor",
-          "span": "更轻量的精度/权重",
-          "suggestion": "更轻量的精度/checkpoint",
-          "reason": "'checkpoint' is kept in English elsewhere in the same page (howToUse and FAQ 1) but rendered as 权重 here, creating inconsistent terminology."
+          "span": "或选用更轻量的精度/权重",
+          "suggestion": "或在可用时选用更轻量的精度/checkpoint",
+          "reason": "'checkpoint' is kept in English in FAQ 1 (选择 checkpoint) but rendered as 权重 here; also drops 'if available'. Inconsistent terminology within the same page."
         }
       ]
     },
     "d70243b6fc64": {
-      "hash": "e75525d4e69a16945b59a3339e93f6e4",
+      "hash": "9e7c16fafcddeb12e46dabf754ca8b66",
       "findings": [
         {
-          "field": "description",
+          "field": "howToUse",
           "category": "accuracy",
           "severity": "major",
-          "span": "一键生成专业级证件照",
-          "suggestion": "生成专业水准的人像形象照",
-          "reason": "Two problems: (1) '证件照' means an ID/passport photo, which is not what an English 'professional headshot portrait' is (a business/profile portrait, 职业形象照/商务人像). This mistranslation recurs across metaDescription, extendedDescription, howToUse and suggestedUseCases and should be fixed consistently. (2) '一键' (one-click) is not in the English source and overstates the workflow."
+          "span": "导出最终证件照",
+          "suggestion": "导出最终形象照（头像照）",
+          "reason": "'headshot' is a professional portrait, not an ID/passport photo. '证件照' specifically denotes a standardized ID photo and misstates the output type."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
-          "severity": "minor",
-          "span": "确定最终风格后再拍摄实体照片",
-          "suggestion": "确定最终造型后再预约影棚拍摄",
-          "reason": "The English says 'before scheduling a studio session'; the translation drops the studio-booking element and renders it vaguely as 'taking a physical photo'."
+          "severity": "major",
+          "span": "专业 LinkedIn 或简历证件照",
+          "suggestion": "用于 LinkedIn 或简历的专业形象照",
+          "reason": "'headshots' rendered as '证件照' (ID photo). For LinkedIn profiles this is factually wrong and inconsistent with the professional-portrait purpose of the workflow."
         },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
           "span": "面部居中、表情自然、无遮挡",
-          "suggestion": "面部居中且端正、表情自然、遮挡最少",
-          "reason": "Omits 'Ensure the face is centered and upright' (the 'upright' part) and renders 'minimal occlusion' as absolute '无遮挡' (no occlusion)."
+          "suggestion": "面部居中且端正、表情自然、尽量少遮挡",
+          "reason": "Omits 'and upright' from 'Ensure the face is centered and upright'; also 'minimal occlusion' is overstated as '无遮挡' (no occlusion at all)."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "按需调整文本或切换设置",
+          "suggestion": "按需调整文本或开关节点（Switch）的设置",
+          "reason": "'switch settings' means the settings of the switch node; '切换设置' reads as 'toggle the settings', changing the meaning."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "请使用清晰、光线充足、正面无遮挡的自拍",
+          "suggestion": "请使用清晰、光线充足、正面且完整露出面部、背景简洁的自拍",
+          "reason": "Omits 'with your full face visible' and 'minimal clutter' from the English answer."
         }
       ]
     },
@@ -12796,33 +12186,8 @@
       "findings": []
     },
     "dc73712c1842": {
-      "hash": "dd0e0c1c1996541d8d0e0cb9de1a282a",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "该流程能处理多长的视频？",
-          "suggestion": "该工作流能处理任意长度的视频吗？",
-          "reason": "'Workflow' must be rendered as 工作流 (required product-UI term); here it is rendered as 流程, which is also inconsistent with howToUse where 工作流 is used."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "本流程专为DWPose模型优化。",
-          "suggestion": "本工作流专为DWPose模型优化。",
-          "reason": "'Workflow' must be rendered as 工作流; 流程 is inconsistent with the rest of the page."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "流程按序处理帧，并用高级算法保证帧间一致性，实现时序稳定。",
-          "suggestion": "工作流按序处理帧，并用高级算法保证帧间一致性，实现时序稳定。",
-          "reason": "Same workflow term inconsistency (流程 vs 工作流) within the same entry."
-        }
-      ]
+      "hash": "ff630533bdee3b48e1a48081c7d9cd95",
+      "findings": []
     },
     "dc7727f63c0c": {
       "hash": "091e73719f72fc79d302116f63497f75",
@@ -13000,31 +12365,31 @@
       ]
     },
     "e1e03cafda18": {
-      "hash": "14a54939f3a62bc0a98f753ddf556e31",
+      "hash": "505ddc28ef845c551336b5342900f700",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "品牌一致的社交媒体剪辑，一次批量应用多种风格。",
-          "suggestion": "品牌一致的社交媒体剪辑，一次批量为多个镜头应用统一的品牌风格。",
-          "reason": "English says a single house style is applied across multiple takes in one batch; the translation reverses this into 'applying multiple styles', losing 'across multiple takes' and contradicting the source."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "点击队列运行",
-          "suggestion": "点击“执行提示词”运行",
-          "reason": "'Queue Prompt' is a product-UI term that must be rendered as 执行提示词 to match the ComfyUI app."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "融合深度、首帧风格参考和提示词",
-          "suggestion": "将该结构与由 GPT-Image-2 从首帧生成的风格参考融合",
-          "reason": "Adds '提示词' (prompt), which is not one of the two signals stated in the English answer, and omits that the reference is created by GPT-Image-2."
+          "suggestion": "融合该结构信息与由 GPT-Image-2 从首帧生成的风格参考",
+          "reason": "The English sentence only mentions blending the depth structure with the first-frame style reference; the translation adds '提示词' (prompt), which is not stated here."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "批量节点会分流输入",
+          "suggestion": "批量节点（a3edb32a-4533-45e3-8eb2-84399225da2e）会分流输入",
+          "reason": "The node ID given in the English answer ('The batch nodes (a3edb32a-4533-45e3-8eb2-84399225da2e)') is omitted, removing information that helps users locate the node."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "最终得到一组风格稳定、保持原始运动和时序的风格化视频。",
+          "suggestion": "最终得到一组风格统一、稳定的片段，在保持原始时序和运动的同时呈现你所选择的美学风格。",
+          "reason": "Omits 'while reflecting your chosen aesthetic' from the English source."
         }
       ]
     },
@@ -13042,25 +12407,8 @@
       ]
     },
     "e2df0992de37": {
-      "hash": "d5a1349872d94612a15bf1d99feecb61",
-      "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "将低分辨率产品图片超分至更好展示效果。",
-          "suggestion": "对低分辨率产品图片进行超分放大，以获得更好的展示效果。",
-          "reason": "Ungrammatical construction: '超分至更好展示效果' pairs the verb with a non-result complement; a native speaker would not write this."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "生成高分辨率、高质量",
-          "suggestion": "生成放大后的高质量",
-          "reason": "'upscaled' means the image is enlarged/upscaled, rendered here as 'high resolution', which shifts the meaning slightly."
-        }
-      ]
+      "hash": "14b8c7384bcae08648b795e5706a9877",
+      "findings": []
     },
     "e2716c39cb46": {
       "hash": "032f9ad191d458f3aba82e817b5dce00",
@@ -13372,23 +12720,15 @@
       ]
     },
     "e8099b642c9f": {
-      "hash": "8c6c51ac012129554469c017a06e5ae6",
+      "hash": "3b25c6ba4e17008ff273a1099b35b830",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "可选调整暴露参数（如时长、种子等）。",
-          "suggestion": "可选择性调整已开放的参数（如可用时可调整时长，或设置种子以便复现）。",
-          "reason": "'暴露参数' is a literal, unnatural rendering of 'exposed settings'; native phrasing would be 已开放/可调参数. Also drops 'if available' and 'for repeatability'."
-        },
-        {
-          "field": "howToUse",
+          "field": "description",
           "category": "accuracy",
           "severity": "minor",
-          "span": "选择宽高比和像素预算",
-          "suggestion": "选择宽高比和百万像素（MP）目标",
-          "reason": "'megapixel target' rendered as 'pixel budget'; the FAQ later uses MP values, so 百万像素目标 is clearer and consistent."
+          "span": "一次性合成画面、语音、音效和音乐",
+          "suggestion": "一次性合成语音、音效和音乐",
+          "reason": "The English lists only 'voice, sound effects, and music' as what the model synthesizes in a single pass; the translation adds 画面 (visuals), which is not stated in the source."
         }
       ]
     },
@@ -14027,70 +13367,29 @@
       ]
     },
     "f5199b5121f3": {
-      "hash": "1d61d7bb078b7d9fad1860e4db995cd9",
+      "hash": "a99b1ba06cc9c25b0afb41174fa23e7a",
       "findings": [
         {
-          "field": "description",
+          "field": "howToUse",
           "category": "accuracy",
-          "severity": "major",
-          "span": "等距 hdr 图片",
-          "suggestion": "等距柱状投影（equirectangular）HDR 图片",
-          "reason": "'等距' alone means 'equidistant' and is not the established Chinese term for 'equirectangular' (等距柱状投影/全景展开图). The abbreviated rendering is used consistently across the page, so the whole entry reads as a different, incorrect technical term."
+          "severity": "minor",
+          "span": "将等距 HDR 天空盒生成器工作流加载到 ComfyUI。",
+          "suggestion": "将等距柱状投影（Equirectangular）HDR 天空盒生成器工作流加载到 ComfyUI。",
+          "reason": "'Equirectangular' is a specific projection (等距柱状投影/等矩形全景); '等距' alone means 'equidistant' and is ambiguous/incomplete in Chinese. Same issue recurs throughout."
         },
         {
           "field": "suggestedUseCases",
-          "category": "accuracy",
+          "category": "fluency",
           "severity": "minor",
-          "span": "在游戏设计 lookdev 阶段提升纹理质量。",
-          "suggestion": "用高质量纹理提升游戏设计中的 look development 效果。",
-          "reason": "Means and ends are swapped: the English says high-quality textures enhance look development, while the translation says the lookdev stage improves texture quality."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "流程从 CLIPTextEncode 节点输入提示词开始，引导图像生成。",
-          "suggestion": "流程从 CLIPTextEncode 节点开始，该节点解析输入的提示词以引导图像生成。",
-          "reason": "The English states the node interprets the input prompt; the translation implies the user enters the prompt at the node, dropping 'interprets'."
+          "span": "在游戏设计 lookdev 阶段提升纹理质量",
+          "suggestion": "在游戏设计中通过高质量纹理提升外观开发（look development）效果",
+          "reason": "Untranslated English jargon 'lookdev' left inline; also the English says enhancing look development with high-quality textures, not 'improving texture quality'."
         }
       ]
     },
     "f4a0425aa8e9": {
-      "hash": "c9742b4f916ac6fe022df0e2b1b4f35a",
-      "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "选择打开蒙版编辑器",
-          "suggestion": "选择打开遮罩编辑器",
-          "reason": "Product-UI term 'Mask Editor' must be rendered as '遮罩编辑器' per the required ComfyUI app glossary (also 'mask/MASK → 遮罩'); '蒙版编辑器' does not match the app UI."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "蒙版输入上使用蒙版编辑器",
-          "suggestion": "遮罩输入上使用遮罩编辑器",
-          "reason": "Same UI-term mismatch as in howToUse: 'Mask Editor' must be '遮罩编辑器' and 'mask' '遮罩' to stay consistent with the ComfyUI app."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "画廊图",
-          "suggestion": "商品图库图（详情组图）",
-          "reason": "'gallery shots' in e-commerce means additional product listing/gallery photos; '画廊图' reads as an art-gallery picture and would confuse readers."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "如需产品结构一致，锁定种子。",
-          "suggestion": "如需产品外形在不同背景下保持一致，请锁定种子。",
-          "reason": "Omits 'across backgrounds', which is the point of the tip when batching multiple backdrops."
-        }
-      ]
+      "hash": "9bd3de0341cf0a7b6dffc9806b89f399",
+      "findings": []
     },
     "f56329f28659": {
       "hash": "a1cf5465af2933de820a99a1e1efd655",
@@ -14409,55 +13708,15 @@
       ]
     },
     "fa1f01a51d17": {
-      "hash": "294acf06bfba03702d1af40480152772",
+      "hash": "dae3e6c03bb91707e091e9cf903b6003",
       "findings": [
         {
           "field": "title",
           "category": "accuracy",
           "severity": "minor",
-          "span": "VOID：视频修复（去物体）",
+          "span": "（去物体）",
           "suggestion": "VOID：视频修复",
-          "reason": "Adds a parenthetical '(object removal)' that is not present in the English title 'VOID: Video Inpainting'."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "低分辨率渲染更快但细节损失",
-          "suggestion": "低分辨率渲染更快，但可能损失细节",
-          "reason": "Drops the modal 'may' from 'may lose fine detail', stating detail loss as certain; the clause also reads truncated in Chinese."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "时序一致性窗口",
-          "suggestion": "时序一致性/窗口设置",
-          "reason": "English has two separate items 'temporal consistency/window settings'; the translation merges them into one setting name."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "执行流程。",
-          "suggestion": "执行工作流。",
-          "reason": "'workflow' must be rendered 工作流 (as used earlier in the same instructions); '流程' is inconsistent with the required product term."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "如残影仍在",
-          "suggestion": "如仍有残留",
-          "reason": "'remnants' of the removed object is rendered as 残影 (ghosting/afterimage), a different phenomenon."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "将原音轨复合到渲染视频",
-          "suggestion": "将原音轨重新混流到渲染后的视频中",
-          "reason": "'复合' is not the standard Chinese rendering of 'remux'; native usage would be 混流/重新封装."
+          "reason": "The parenthetical '(object removal)' is an addition not present in the English title 'VOID: Video Inpainting'; titles should not add explanatory content."
         }
       ]
     },

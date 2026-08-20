@@ -44,31 +44,15 @@
       ]
     },
     "017694778c62": {
-      "hash": "02f71acc2d876d0ed0d680346a686d6b",
+      "hash": "49909f69573ef8b36e63b9b2210565e2",
       "findings": [
         {
-          "field": "faqItems",
+          "field": "extendedDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "今後のアップデートでカスタマイズ可能になる予定です。",
-          "suggestion": "今後のアップデートでカスタマイズできるようになる可能性があります。",
-          "reason": "The English hedges with 'may allow customization'; the translation asserts it is planned/scheduled, which is a stronger commitment than the source."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
           "severity": "minor",
-          "span": "「実行」をクリックして",
-          "suggestion": "「実行する」をクリックして",
-          "reason": "UI button label 'Run' has the required app translation 実行する."
-        },
-        {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "複数のシーンアングル",
-          "suggestion": "複数のシーン視点（または全体で「アングル」に統一）",
-          "reason": "Inconsistent rendering of 'angles/views' across the page: title and extendedDescription use 視点 while metaDescription, use cases and FAQ use アングル."
+          "span": "視覚的なバリエーションを提供します",
+          "suggestion": "多様な視点で視覚的な表現を豊かにします",
+          "reason": "EN 'enriching the visual narrative with diverse viewpoints' refers to enriching the visual narrative; the translation flattens this to 'provides visual variation', losing the 'narrative' notion."
         }
       ]
     },
@@ -411,31 +395,23 @@
       ]
     },
     "0812b435d117": {
-      "hash": "3b2e9f7429ce3fa6913e152504e53f7b",
+      "hash": "6341c0628ac5af1b5986f276fe0d2bd8",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "context",
-          "severity": "major",
-          "span": "高解像度ディスプレイ向けのアートワークのアップスケール。",
-          "suggestion": "高解像度ディスプレイ向けのアートワークの高解像度化。",
-          "reason": "Inconsistent rendering of 'upscale' within the same list: the first item uses 高解像度化 while this item uses アップスケール. One term should be used consistently."
-        },
-        {
-          "field": "description",
+          "field": "title",
           "category": "context",
           "severity": "minor",
-          "span": "イラストをアップロードしてTopazでアップスケールします",
-          "suggestion": "イラストをアップロードしてTopazで高解像度化します",
-          "reason": "'Upscale' is rendered 高解像度化 in the title, extendedDescription and howToUse but アップスケール here; pick one term across the page."
+          "span": "Topaz：イラスト高解像度化",
+          "suggestion": "Topaz：イラストのアップスケール",
+          "reason": "\"Upscale\" is rendered as 高解像度化 in the title, extendedDescription, howToUse and FAQ, but as アップスケール in the description and metaDescription. The same key term should be consistent across the whole page (and アップスケール/アップスケーリング matches the app's terminology)."
         },
         {
           "field": "metaDescription",
           "category": "fluency",
           "severity": "minor",
           "span": "滑らかなスタイルと正確な色を得ます",
-          "suggestion": "滑らかでスタイライズされた画像と正確な色を得られます",
-          "reason": "The English 'smooth, stylized images' modifies images; the translation drops '画像' and reads awkwardly as 'obtain a smooth style'."
+          "suggestion": "滑らかでスタイルを保った画像と正確な色を得られます",
+          "reason": "\"smooth, stylized images\" is compressed into 滑らかなスタイル ('smooth style'), which reads awkwardly and loses the reference to the resulting images."
         }
       ]
     },
@@ -2522,33 +2498,8 @@
       ]
     },
     "39d6048bf91e": {
-      "hash": "32de565db096f5e027f9d8673f8a07d7",
-      "findings": [
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "major",
-          "span": "「キャラクターポートレート用アウトフィット適用」",
-          "suggestion": "「キャラクターポートレート向け衣装適用」",
-          "reason": "The template name cited here does not match the translated title ('キャラクターポートレート向け衣装適用'); 'outfit' is rendered as 衣装 elsewhere but transliterated as アウトフィット here, so a user cannot find the template."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Nano Banana ProやNano Banana 2の高価なツールの手頃な代替となり",
-          "suggestion": "Nano Banana ProやNano Banana 2のような高価なツールの手頃な代替となり",
-          "reason": "Missing 'ような' makes the noun chain read as if the tools belong to Nano Banana Pro/2 rather than being examples of expensive tools; awkward to a native reader."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "バーチャル試着や効率的なワードローブ管理が必要な方に最適です",
-          "suggestion": "バーチャル試着向けに効率的でコスト効率の高いソリューションを必要とする方に最適です",
-          "reason": "Adds '効率的なワードローブ管理', which is not in the English, and drops 'cost-effective'."
-        }
-      ]
+      "hash": "4bd2af07f9fa8df541d552876ed74de1",
+      "findings": []
     },
     "3c9ffca52a5e": {
       "hash": "fab4833b9f07dae7e75c0b1e4094c7b1",
@@ -2731,63 +2682,31 @@
       ]
     },
     "3eb92c1b2380": {
-      "hash": "611bc1ecb139189cc3c6739f708b0b44",
+      "hash": "91820b27ea9bb5ce5476fa32ee18694c",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "一貫性や動きの強度を上げたり",
-          "suggestion": "一貫性を上げたり",
-          "reason": "The English only advises increasing consistency; the translation adds 'motion strength' as something to increase, which is not in the source and is counterproductive advice for reducing flicker/drift."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "major",
-          "span": "動画ノードでmotion/consistency strengthを上げ、noise strengthを下げ、画像ステージでseedを固定してみてください。",
-          "suggestion": "動画ノードで動き・一貫性の強度を上げ、ノイズ強度を下げ、画像ステージでシードを固定してみてください。",
-          "reason": "Parameter names are left in English in the FAQ although the same parameters are translated in howToUse (動き・一貫性パラメータ, ノイズ強度, シード). Inconsistent and untranslated within the same page."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "のstepsを減らし",
-          "suggestion": "のステップ数を減らし",
-          "reason": "'steps' is left in English here while howToUse translates it as ステップ数; also 'fps' vs フレームレート elsewhere. Inconsistent terminology across the page."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "エンドツーエンドはtext-to-videoですが",
-          "suggestion": "エンドツーエンドはテキストからビデオですが",
-          "reason": "text-to-video / image-to-video are left in English in the FAQ while the title, description and extendedDescription render them as テキストからビデオ / 画像からビデオ, creating page-level inconsistency."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "画像/動画合成ノード",
-          "suggestion": "画像/ビデオ合成ノード",
-          "reason": "The page uses ビデオ throughout the title area, description, extendedDescription and howToUse, but the FAQ switches to 動画 (動画ノード, 動画ステージ). One rendering should be used consistently."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "画像生成ノード（e9d2dda8-…）",
           "suggestion": "画像生成ノード（e9d2dda8-2509-4d8d-9702-a9bf00c26650）",
-          "reason": "The English gives the full node ID in this sentence; the translation truncates it, removing information the user needs to locate the node."
+          "reason": "The full node ID from the source was truncated with an ellipsis, omitting information present in the English."
         },
         {
-          "field": "suggestedUseCases",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "教育用スニペット：簡潔なテキスト説明を短いビジュアルビデオに変換",
-          "suggestion": "教育用スニペット：簡潔なテキスト説明を、講座や投稿向けの短い解説ビデオに変換",
-          "reason": "Omits 'for courses or posts' from the English source."
+          "span": "ビデオノード（99c27236-…）",
+          "suggestion": "ビデオノード（99c27236-513e-427c-9ed4-49406365f0d3）",
+          "reason": "The full node ID from the source was truncated with an ellipsis, omitting information present in the English."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "SaveImageとSaveVideoで各段階の出力を保存可能。",
+          "suggestion": "SaveImageとSaveVideoにより、各段階でクリーンかつ再現性のある書き出しが可能です。",
+          "reason": "Omits 'clean, reproducible' qualifier from the English."
         }
       ]
     },
@@ -3064,15 +2983,23 @@
       ]
     },
     "46a303cbccf9": {
-      "hash": "b3763438191fea077f576c43b1132841",
+      "hash": "6b2910be2c38d6f5dd3683f972e78b3a",
       "findings": [
         {
           "field": "title",
           "category": "context",
           "severity": "minor",
+          "span": "ビデオ生成",
+          "suggestion": "動画生成",
+          "reason": "The title renders 'Video' as ビデオ while the description consistently uses 動画 for the same term; the page should use one rendering (the app glossary maps Video → 動画)."
+        },
+        {
+          "field": "title",
+          "category": "accuracy",
+          "severity": "minor",
           "span": "リファレンス画像・動画からビデオ生成",
-          "suggestion": "リファレンスから動画生成",
-          "reason": "The title renders 'Video' as ビデオ while the description consistently uses 動画 for the same term, creating an inconsistency within the same page; it also adds '画像・動画' specifics not present in the English title."
+          "suggestion": "MiniMax H3：リファレンスから動画生成",
+          "reason": "The English title says only 'Reference to Video'; specifying 画像・動画 (images and videos) adds detail not present in the title and omits the audio references also supported, so the expansion is both additive and incomplete."
         }
       ]
     },
@@ -3222,55 +3149,39 @@
       ]
     },
     "4638e59ae7d2": {
-      "hash": "f1449152b1bf9533657c0e2f6bb1247e",
+      "hash": "482406e0372c9b1cc520e7a30e92a388",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Queue Promptをクリックして実行",
-          "suggestion": "「キューのプロンプト」をクリックして実行",
-          "reason": "Product-UI term 'Queue Prompt' has a required Japanese rendering (キューのプロンプト) but was left in English, so it will not match the ComfyUI app UI."
-        },
-        {
           "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "テキストto画像/動画ノード",
-          "suggestion": "テキストから画像/動画を生成するノード",
-          "reason": "Mixing the English preposition 'to' into a Japanese compound is not natural Japanese orthography; a native speaker would write テキストから画像/動画へ or keep text-to-image in full English."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
+          "category": "context",
           "severity": "minor",
-          "span": "公園で夕焼けのゴールデンレトリバーのポートレート",
-          "suggestion": "夕暮れの公園にいるゴールデンレトリバーのポートレート",
-          "reason": "Awkward modifier order/particle use; '公園で夕焼けの…' reads unnaturally for 'in a park at sunset'."
+          "span": "プロンプト強化",
+          "suggestion": "プロンプト拡張",
+          "reason": "Inconsistent rendering of 'prompt enhancement': the title and description use プロンプト拡張, while the FAQ uses プロンプト強化 (and エンハンサー elsewhere). The same concept should be rendered consistently across the page."
         },
         {
           "field": "extendedDescription",
           "category": "fluency",
           "severity": "minor",
-          "span": "技術的キュー",
-          "suggestion": "技術的な指示要素（撮影・画質に関する指定など）",
-          "reason": "'キュー' is ambiguous in Japanese (queue vs cue) and reads unnaturally as a translation of 'technical cues'."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "除外事項を初期入力や拡張テキストから直接追加・編集してください",
-          "suggestion": "除外事項を入力に直接追加するか、拡張されたテキストから不要な部分を削除してください",
-          "reason": "The English distinguishes two actions (add exclusions to your input / trim unwanted parts from the enhanced text); the merged rendering with 'から…追加' is grammatically incoherent and loses the 'trim' instruction."
+          "span": "洗練プロンプト",
+          "suggestion": "洗練されたプロンプト",
+          "reason": "Ungrammatical noun compound; a native speaker would write 洗練されたプロンプト for 'polished prompt'."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "プリビジュアライゼーションや撮影前チームで",
-          "suggestion": "撮影現場やプリプロダクションのチームによるプリビジュアライゼーションやショット構想",
-          "reason": "'on-set' is omitted and 'shot ideation' is dropped, narrowing the stated use case."
+          "span": "プリビジュアライゼーションや撮影前チームで、シネマティックかつカメラ意識のプロンプト言語を素早く作成。",
+          "suggestion": "撮影現場やプリプロダクションのチーム向けに、シネマティックでカメラを意識したプロンプト言語を用いたプリビジュアライゼーションやショットのアイデア出し。",
+          "reason": "Omits 'shot ideation' and 'on-set' from the English source, and misparses the sentence (previsualization/shot ideation are the use cases; on-set/pre-production teams are the audience)."
+        },
+        {
+          "field": "description",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "より詳細で使いやすいプロンプトに自動変換",
+          "suggestion": "より豊かで詳細な、すぐに使えるプロンプトが返ってきます",
+          "reason": "Adds '自動' (automatically), which the English does not state, and drops 'richer' (richer, more detailed)."
         }
       ]
     },
@@ -4883,23 +4794,15 @@
       "findings": []
     },
     "655893ad7990": {
-      "hash": "554d8b0ff10bd050a45235792d87d51a",
+      "hash": "53bee516ff61ca9f78c0fc3406834026",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "CLIPTextEncodeノードで画像サイズやテキストプロンプトを設定し、生成をガイドします。",
-          "suggestion": "希望の画像サイズを設定し、CLIPTextEncodeノードでテキストプロンプトを入力して画像生成をガイドします。",
-          "reason": "The English attaches 'using the CLIPTextEncode node' only to entering the text prompt; the translation wrongly states that the image size is also set in the CLIPTextEncode node, which is factually wrong for this workflow."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "SaveImageノードで保存します。",
-          "suggestion": "SaveImageノードで保存され、そのまま使える画像がユーザーの制作ニーズに応えます。",
-          "reason": "Omits the final English clause 'providing users with a ready-to-use image that meets their creative needs.'"
+          "suggestion": "SaveImageノードで保存し、クリエイティブなニーズに合ったすぐに使える画像がユーザーに提供されます。",
+          "reason": "The English clause 'providing users with a ready-to-use image that meets their creative needs' is omitted from the translation."
         },
         {
           "field": "extendedDescription",
@@ -4907,15 +4810,7 @@
           "severity": "minor",
           "span": "色やスタイルなど希望の特徴を指定可能。",
           "suggestion": "色やスタイルなど希望の特徴を指定できます。",
-          "reason": "Register inconsistency: noun/plain-form sentence ending inside a paragraph otherwise written in です/ます style."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "'sd3.5_large_controlnet_blur.safetensors'など必要なモデルを読み込みます",
-          "suggestion": "'sd3.5_large_controlnet_blur.safetensors' の必要なモデルが読み込まれていることを確認します",
-          "reason": "Adds 'など' (etc.), implying additional unspecified models, and turns 'Ensure ... are loaded' into a plain instruction to load them."
+          "reason": "Register inconsistency: this sentence uses a noun-ending (体言止め) style while the surrounding prose consistently uses polite です/ます form."
         }
       ]
     },
@@ -6357,39 +6252,47 @@
       "findings": []
     },
     "7dca0438edf4": {
-      "hash": "8d20003d5502c8c7889534f414aa6dec",
+      "hash": "cb2cde633e54942ed8b7658af3eecdab",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "プロンプトを頻繁に変えるとアイデンティティが変わるため",
-          "suggestion": "わずかなプロンプトの変更でも人物の同一性が変わることがあるため",
-          "reason": "English says 'Small prompt changes can shift identity' (magnitude of change), but the translation says 'changing the prompt frequently' (frequency), altering the advice."
+          "field": "title",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "アジャストメントフレームワークフロー",
+          "suggestion": "調整フレーム ワークフロー（または「アジャストメント・フレーム ワークフロー」）",
+          "reason": "The unbroken katakana string parses ambiguously as 'アジャストメント + フレームワーク + フロー' (framework flow) rather than 'Adjustment Frame + Workflow'. A separator or partial translation avoids the garden-path reading in the most visible field."
         },
         {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "ノードで一貫したカメラバリエーションを生成できます",
-          "suggestion": "ノードは一貫したカメラを意識したバリエーションを生成し、動画生成前にプレビューできます",
-          "reason": "Omits 'you can preview before video generation' from the English answer."
+          "span": "必要に応じてノードを切り替え・調整",
+          "suggestion": "必要に応じてノードを切り替え・調整し、モデルごとに繰り返します",
+          "reason": "The English 'and repeat per model' is omitted, dropping an instruction step."
+        },
+        {
+          "field": "howToUse",
+          "category": "context",
+          "severity": "minor",
+          "span": "ビデオバックエンド",
+          "suggestion": "動画バックエンド",
+          "reason": "Inconsistent terminology within the page: metaDescription and suggestedUseCases use 動画 for video, while howToUse switches to ビデオ."
+        },
+        {
+          "field": "howToUse",
+          "category": "context",
+          "severity": "minor",
+          "span": "全体実行はまだ行いません。",
+          "suggestion": "まだグラフ全体を実行しないでください。",
+          "reason": "The English is a prohibition addressed to the user ('Do not press Play...'), but the translation renders it as a declarative statement about what happens, weakening the instruction."
         },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
           "span": "静止画を生成",
-          "suggestion": "リファレンスフレーム（参照用の静止画）を生成",
-          "reason": "The English specifies creating a 'reference frame'; the translation drops the reference-frame notion."
-        },
-        {
-          "field": "title",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "アジャストメントフレームワークフロー",
-          "suggestion": "アジャストメントフレーム ワークフロー",
-          "reason": "Unbroken katakana string reads ambiguously as 'フレームワーク + フロー' (framework + flow); a space or interpunct is needed for a natural title."
+          "suggestion": "参照用フレーム（リファレンスフレーム）を生成",
+          "reason": "'reference frame' is reduced to plain 'still image', losing the reference purpose stated in the English."
         }
       ]
     },
@@ -6594,39 +6497,15 @@
       ]
     },
     "840b6e4c3983": {
-      "hash": "140f4ff36f42c7523671b7fa7cba11cd",
+      "hash": "804b41231f7d0d8bb39d65f61cbda0f6",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "人物に特化しているため、顔や体の特徴が高精度で再現され",
-          "suggestion": "このワークフローは、動画コンテンツで高品質なキャラクターアニメーションを制作したいクリエイターに特に有用で、AI技術をシームレスに統合して動画制作の可能性を広げます。人物に特化しているため、顔や体の特徴が高精度で再現され",
-          "reason": "The English sentence 'This workflow is particularly useful for creators looking to produce high-quality character animations in video content, offering a seamless integration of AI-driven techniques to enhance video production capabilities.' is entirely omitted from the translation."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "最終的なアニメ動画",
-          "suggestion": "最終的なアニメーション動画",
-          "reason": "'アニメ' in Japanese strongly connotes anime-style content; 'animated video' here means an animation output of realistic human footage, so 'アニメーション動画' is more accurate."
-        },
         {
           "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
-          "span": "置換後のアニメ動画",
-          "suggestion": "置換後のアニメーション動画",
-          "reason": "Same issue: 'アニメ' implies anime style rather than a generic animated video."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "プロセスは、Nano Banana 2モデルで動画の最初のフレームからリファレンス画像を生成し、それをもとに全動画シーケンスのキャラクターを置換します。",
-          "suggestion": "まず、Nano Banana 2モデルで動画の最初のフレームからリファレンス画像を生成し、それをもとに動画全体のキャラクターを置換します。",
-          "reason": "Subject/predicate mismatch: 'プロセスは…置換します' reads unnaturally, since a process does not perform the replacement in this construction."
+          "span": "置換後のアニメ動画を書き出します",
+          "suggestion": "SaveVideoノードで、キャラクターを置換した最終的なアニメーション動画を書き出します",
+          "reason": "'アニメ動画' reads as 'anime video' (a stylistic genre) rather than 'animated video'; 'アニメーション動画' is clearer. The qualifier 'final' is also dropped."
         }
       ]
     },
@@ -7531,23 +7410,15 @@
       ]
     },
     "94ed41b87579": {
-      "hash": "6f8eabab4ba17081842e81dc13664f46",
+      "hash": "837426e069ef20227c3e0e728bb93266",
       "findings": [
         {
-          "field": "title",
-          "category": "terminology",
-          "severity": "major",
-          "span": "テキストから画像＋アップスケール",
-          "suggestion": "t2i + アップスケール",
-          "reason": "'t2i' (T2I) is on the protected-term list and must stay in English; it is also part of the workflow's proper name. Note the extendedDescription keeps the full English title 'AI on the Lot 2026 - Z-Image Turbo - t2i + Upscale', so the translated title is inconsistent with the body text."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
+          "field": "description",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "Queue Prompt（またはrun）をクリックして",
-          "suggestion": "キューのプロンプト（または実行）をクリックして",
-          "reason": "'Queue Prompt' and 'Run' are ComfyUI UI labels with required Japanese renderings (キューのプロンプト / 実行する); leaving bare lowercase English 'run' also reads poorly."
+          "span": "ComfyUI 101ワークショップ参加者が開いて手順を追えるように設計。",
+          "suggestion": "ComfyUI 101ワークショップの参加者が希望すれば開いて手順を追えるように公開されています。",
+          "reason": "'made available ... if they choose' is rendered as '設計' (designed), which asserts design intent not in the source, and 'if they choose' is dropped."
         },
         {
           "field": "extendedDescription",
@@ -7555,7 +7426,23 @@
           "severity": "minor",
           "span": "カスタムテキストから画像ノード",
           "suggestion": "カスタムのテキストから画像を生成するノード",
-          "reason": "'テキストから画像ノード' is an awkward noun pile-up; a native speaker would insert a verb or particle to make the modification clear."
+          "reason": "Noun pile-up is hard to parse; 'text-to-image node' needs a connecting particle or rewording in Japanese."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "手動配線を最小限に抑えて反復作業を効率化。",
+          "suggestion": "手動配線を最小限に抑えて反復作業を効率化します。",
+          "reason": "Register is inconsistent: this paragraph mixes clipped noun-stop sentences ('効率化。', '調整。') with polite です/ます forms ('設定します。')."
+        },
+        {
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "Queue Prompt（またはrun）をクリック",
+          "suggestion": "キューのプロンプト（または実行）をクリック",
+          "reason": "Product-UI terms 'Queue Prompt' and 'Run' have mandated Japanese renderings (キューのプロンプト / 実行) so the hub matches the ComfyUI app; here they are left in English."
         },
         {
           "field": "howToUse",
@@ -7563,7 +7450,15 @@
           "severity": "minor",
           "span": "編集してもOK。",
           "suggestion": "編集することもできます。",
-          "reason": "Casual 'OK' clashes with the register of the rest of the documentation and with the polite forms used earlier in the same list."
+          "reason": "'OK' is a casual register that clashes with the rest of the instructional text and with the source's neutral 'Optionally edit'."
+        },
+        {
+          "field": "faqItems",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "このワークフローで使われるテキストから画像モデルは？",
+          "suggestion": "このワークフローがテキストから画像生成に使うモデルは？",
+          "reason": "'テキストから画像モデル' is ungrammatical as a noun phrase; the text-to-image modifier needs a proper connector."
         }
       ]
     },
@@ -7647,47 +7542,31 @@
       ]
     },
     "9394f9968da3": {
-      "hash": "8460622a0bd2ff4a8ed6b8a80960ed14",
+      "hash": "757ba8ed38548ca74f1297b4bb29a002",
       "findings": [
         {
-          "field": "faqItems",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "major",
-          "span": "キャラクターの個性を保つには？",
-          "suggestion": "キャラクターの同一性（見た目）を保つには？",
-          "reason": "'Character identity' here means visual likeness/consistency of the character's appearance, not personality. 個性 ('individuality/personality') misstates the question, which is answered by advice about reference-image quality and aspect ratio."
+          "span": "BatchImagesNodeで参照画像を動画フレーム数分複製し、各フレームに個別の参照を与えます。",
+          "suggestion": "BatchImagesNodeで参照画像を複製し、各動画フレームに対応する参照画像入力をペアで与えます。",
+          "reason": "The EN says each video frame gets its own paired identity input (the same reference duplicated). The JA '各フレームに個別の参照を与えます' suggests a distinct/different reference per frame, altering the meaning."
         },
         {
-          "field": "howToUse",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "キャラクターの個性が変わらないよう注意",
-          "suggestion": "キャラクターの見た目（同一性）が損なわれないよう注意",
-          "reason": "Same mistranslation of 'identity-safe' as 個性 (personality); should refer to preserving the reference character's appearance. Also keeps wording consistent with the FAQ."
+          "span": "（ループ対応は今後追加予定）",
+          "suggestion": "（ネイティブのループ対応は上流で対応待ちです）",
+          "reason": "EN says 'native looping support is pending upstream'; the translation drops 'native' and 'upstream' and asserts it is planned to be added, which is a stronger claim than 'pending'."
         },
         {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "ドライバー動画",
-          "suggestion": "ドライビング動画",
-          "reason": "The 'driving video' is rendered ドライビング動画 everywhere else in the page; ドライバー動画 here is inconsistent terminology within the same entry."
-        },
-        {
-          "field": "faqItems",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "ループ対応は現在開発中です",
-          "suggestion": "ネイティブのループ対応はまだ検討中です",
-          "reason": "EN says native loop support is 'still under review', not that it is currently under development; the translation asserts more than the source. It also conflicts with the extendedDescription rendering 今後追加予定."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "必要な分だけ分割して全体を処理してください",
-          "suggestion": "必要な数だけ複製（コピー＆ペースト）して、ドライビング動画全体をカバーしてください",
-          "reason": "EN instructs the user to copy-paste enough duplicated segments to cover the whole video; 分割して ('split it') describes a different operation and loses the copy-paste duplication meaning."
+          "span": "によるエンドツーエンドのモーション転写を実現します",
+          "suggestion": "によるエンドツーエンドのモーション転写を紹介するワークフローです",
+          "reason": "EN 'demonstrates' is rendered as '実現します' (achieves/realizes), a slight overstatement of the original."
         }
       ]
     },
@@ -7847,31 +7726,31 @@
       ]
     },
     "99820d00487b": {
-      "hash": "fe7b89337ecf3568157f8553647ad140",
+      "hash": "2c2757615682e32282bd425129b0f1ae",
       "findings": [
-        {
-          "field": "description",
-          "category": "terminology",
-          "severity": "major",
-          "span": "爆発図",
-          "suggestion": "分解図",
-          "reason": "'Exploded view' is rendered as 爆発図 ('explosion diagram'), a literal calque (likely via Chinese 爆炸图). The established Japanese technical term is 分解図 / 分解組立図; 爆発図 reads as an explosion illustration and would confuse Japanese users. Same issue recurs in metaDescription and howToUse, so the fix should be applied consistently."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "CreateVideoノードでシームレスな動画ループを作成します。",
-          "suggestion": "ワークフローを実行し、CreateVideoノードでシームレスな動画ループを作成します。",
-          "reason": "Omits the main action of the English step, 'Run the workflow'. In a how-to step list the imperative to execute the workflow is the essential instruction."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "内部構造の参照画像ノードを有効にすると、より正確な内部表現が可能です。",
           "suggestion": "内部構造の参照画像ノードを有効にすると精度が向上します。特に正確な内部構造が重要な場合に有効です。",
-          "reason": "Drops the English qualifier 'especially when precise internal structure is important', losing guidance on when to enable the node."
+          "reason": "Omits the English clause 'especially when precise internal structure is important.'"
+        },
+        {
+          "field": "metaDescription",
+          "category": "context",
+          "severity": "minor",
+          "span": "爆発図動画",
+          "suggestion": "爆発図アニメーション",
+          "reason": "English says 'exploded view animations'; rendering it as 動画 (video) here while using アニメーション for the workflow name in the same sentence is inconsistent."
+        },
+        {
+          "field": "faqItems",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "SaveImageノードで個別フレームを保存し、動画にまとめる前に利用できます。",
+          "suggestion": "はい、動画にまとめる前にSaveImageノードで個別フレームを保存できます。",
+          "reason": "Clause order makes the sentence confusing; the English means frames can be saved before compiling them into a video."
         }
       ]
     },
@@ -8623,47 +8502,23 @@
       ]
     },
     "a39b591d8c3b": {
-      "hash": "5b424e4c2782b3ae47934bac4a7c92f9",
+      "hash": "9a75aef22a0643d0df506886e656d8b7",
       "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "ノードリポジトリのREADMEに従い、必要なモデルウェイトを指定パス（通常はComfyUI/modelsやノード作成のサブフォルダ）に配置してください。",
-          "suggestion": "READMEの指示に従ってノードリポジトリをインストールし、必要なモデルウェイトを指定されたパス（通常はComfyUI/models、またはノードが作成するサブフォルダ）に配置してください。",
-          "reason": "The English instructs the user to install the node repository as instructed by its README; the translation drops the 'install the node repo' step entirely and only mentions placing weights."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "ノード作成のサブフォルダ",
-          "suggestion": "ノードが作成するサブフォルダ",
-          "reason": "'ノード作成のサブフォルダ' is ungrammatical/ambiguous in Japanese; the English means 'a subfolder the node creates'."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "CFGを3.5～4.0程度にすると高速化できます。最終出力時は1024pxやステップ増に戻してください。",
-          "suggestion": "CFGを3.5～4.0程度に保ちます。これらの変更は品質の低下を抑えつつ実行時間を大幅に短縮できます。最終出力時は1024pxに戻し、ステップ数を少し増やしてください。",
-          "reason": "The sentence 'These changes noticeably cut runtime with modest quality tradeoffs.' is omitted from the translation."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "必要に応じて合成ソフトでマスクを微調整してください",
-          "suggestion": "必要に応じて、合成ソフトでマスクを軽くぼかす（フェザー）または収縮させて最終仕上げを行ってください",
-          "reason": "The specific operations 'lightly feather or contract the mask' are generalized to vague 'マスクを微調整' , losing actionable detail."
-        },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "コンセプトアートからオブジェクトを抽出し、ゲームや映像のアセットライブラリを構築。",
-          "suggestion": "コンセプトアートからオブジェクトを抽出し、ゲームや映画のプリビズ向けに再利用可能なアセットライブラリを構築。",
-          "reason": "'reusable' and 'previz' from the English are both omitted."
+          "span": "ゲームや映像のアセットライブラリを構築",
+          "suggestion": "ゲームや映像のプリビズ向けに再利用可能なアセットライブラリを構築",
+          "reason": "Omits both 'reusable' and 'previz' from the English source; the target use (previsualization) and the reusability of the libraries are dropped."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "キャラや小物",
+          "suggestion": "キャラクターや小物",
+          "reason": "'キャラ' is a colloquial abbreviation; the full form 'キャラクター' is more appropriate for SEO/marketing copy."
         }
       ]
     },
@@ -9723,55 +9578,23 @@
       ]
     },
     "b6e55869de51": {
-      "hash": "4351734f133c31ac0a4a31cd78f8ccb6",
+      "hash": "c796eab6e6dd98ee5e19bd4d865f84bf",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "テキストto画像",
-          "suggestion": "テキストから画像生成",
-          "reason": "Mixing the English preposition 'to' into a Japanese noun phrase is not natural Japanese; a native writer would use 「テキストから画像生成」 or keep 'text-to-image' fully in English."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "ラテント",
-          "suggestion": "潜在",
-          "reason": "The ComfyUI app translates 'latent' as 潜在; the transliteration ラテント is inconsistent with the app UI terminology."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "映画的・ムーディー・スタイライズドなシーンに最適",
-          "suggestion": "映画的・ムーディー・スタイライズドなシーンの優れた出発点になります",
-          "reason": "English says it is 'a strong starting point'; 最適 ('optimal/best suited') overstates the claim."
-        },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
           "span": "CLIPTextEncodeが正しく動作するようにします",
-          "suggestion": "4つのエンコーダーがすべて正しく解決され、CLIPTextEncodeがポジティブとネガティブの両方のプロンプトを処理できるようにします",
-          "reason": "Omits 'both positive and negative prompts' from the source sentence."
+          "suggestion": "4つのエンコーダすべてが正しく解決され、CLIPTextEncodeがポジティブ・ネガティブ両方のプロンプトを処理できるようにします",
+          "reason": "Omits 'both positive and negative prompts' from the English source."
         },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
           "span": "ModelSamplingSD3でshift=3.0を確認。",
-          "suggestion": "ModelSamplingSD3を開き、HiDream Full公式推奨設定であるshift=3.0を確認します。",
-          "reason": "Drops 'official HiDream Full settings', losing the information that the value is the officially recommended one."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "変更は理解した場合のみ。",
-          "suggestion": "トレードオフを理解している場合のみ変更してください。",
-          "reason": "Clipped noun-ending phrasing is inconsistent with the polite ます-form used elsewhere in the same list, and 'the trade-offs' is omitted, leaving 理解した with no object."
+          "suggestion": "ModelSamplingSD3を開き、HiDream Full公式設定のshift=3.0を確認します。",
+          "reason": "Omits 'Open' and 'official HiDream Full settings' framing from the source."
         },
         {
           "field": "suggestedUseCases",
@@ -9779,7 +9602,7 @@
           "severity": "minor",
           "span": "ドラマチックなライティング・色彩の風景画",
           "suggestion": "ドラマチックなライティングと色彩の雰囲気ある風景",
-          "reason": "'Atmospheric' is omitted, and 風景画 ('landscape painting') narrows the source's more general 'landscapes'."
+          "reason": "'Atmospheric' is omitted, and '風景画' (landscape painting) narrows 'landscapes'."
         }
       ]
     },
@@ -10050,15 +9873,15 @@
       ]
     },
     "bea767ed39db": {
-      "hash": "ab55524f58cd36460b1592763bd8ac7f",
+      "hash": "bf2133e914a11c0724b008f67c9798e1",
       "findings": [
         {
-          "field": "faqItems",
+          "field": "metaDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "Mediumはディテール増強とノイズ除去のバランス型。",
-          "suggestion": "Mediumはディテールの増強とエッジのシャープ化をバランスよく行います。",
-          "reason": "The English says Medium 'aims for a balanced increase in detail and sharper edges'; the translation replaces 'sharper edges' with 'noise reduction' (ノイズ除去), stating something not in the source and omitting the edge-sharpening claim."
+          "severity": "minor",
+          "span": "A/B比較し",
+          "suggestion": "並べて比較し",
+          "reason": "'side-by-side' is rendered as 'A/B comparison', which implies only two options, while the sentence compares three strengths (Low/Medium/High)."
         },
         {
           "field": "howToUse",
@@ -10066,23 +9889,15 @@
           "severity": "minor",
           "span": "Wonder 3.5モデルを選択",
           "suggestion": "Wonder 3.5モデルが選択されていることを確認し",
-          "reason": "English instructs the user to 'confirm the Wonder 3.5 model is selected'; the translation turns verification into an action of selecting it, losing the 'confirm' nuance."
+          "reason": "English says to 'confirm the Wonder 3.5 model is selected'; the translation instructs the user to select it, changing a verification step into an action step."
         },
         {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "A/B比較し",
-          "suggestion": "並べて比較し",
-          "reason": "'side-by-side' is rendered as 'A/B比較', which implies an A/B test; the source only describes viewing the strengths side by side."
-        },
-        {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
-          "span": "ビューワーで並べて比較してください",
-          "suggestion": "ビューアで並べて比較してください",
-          "reason": "Product wording elsewhere in the ComfyUI glossary uses ビューア for 'viewer' (e.g. HDRビューア); ビューワー is inconsistent spelling."
+          "span": "TopazImageEnhanceV2を開き、Wonder 3.5モデルを選択。強度（Low/Medium/High）を指定します。",
+          "suggestion": "TopazImageEnhanceV2を開き、Wonder 3.5モデルが選択されていることを確認して、強度（Low/Medium/High）を指定します。",
+          "reason": "Mixes clipped noun-ending style with polite 〜します within the same step, making the instruction list stylistically inconsistent."
         }
       ]
     },
@@ -10446,31 +10261,15 @@
       ]
     },
     "c2aae816fe63": {
-      "hash": "fbedf782d7cb6d6f2826bfcb3855317e",
+      "hash": "021003a2e79f45d7d79a1243aa3602e1",
       "findings": [
         {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "シンプルな入力写真から確実な顔入れ替えを行いたい場合に最適です。",
-          "suggestion": "大規模で複雑なグラフを組まずに、しっかりした（良質な）入力写真から確実な顔入れ替えを行いたい場合に特に有用です。",
-          "reason": "'solid input photos' means good-quality/reliable source photos, not 'simple' photos (シンプルな). The clause 'without building a large, complex graph' is also dropped."
-        },
-        {
-          "field": "extendedDescription",
+          "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
-          "span": "シンプルかつ高品質な顔入れ替えを高速に実現します",
-          "suggestion": "最小構成で調整しやすいグラフを用いて、写真の高品質な顔入れ替えを高速に実現します",
-          "reason": "Omits 'on photos' and 'using a minimal, easy-to-tune graph'; シンプル is attached to the swap result instead of the graph."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "顔整列やアイデンティティ転送の概念を制御画像で解説",
-          "suggestion": "顔整列やアイデンティティ転送の概念を、管理された同意済みの画像で解説",
-          "reason": "'controlled, consented images' — the 'consented' element is omitted, and 制御画像 is an unclear rendering of 'controlled images'."
+          "span": "元画像は上書きされますか？",
+          "suggestion": "元画像は変更されますか？",
+          "reason": "English asks whether the original image is 'modified'; the translation narrows this to 'overwritten' (上書き), a slightly different claim than the source."
         }
       ]
     },
@@ -10863,31 +10662,47 @@
       ]
     },
     "cd0c4f9f61a4": {
-      "hash": "84fec585e8996057702944f10bb2d9f5",
+      "hash": "c06c36b9f72f97b4b6b1ecaa19e28eb7",
       "findings": [
         {
-          "field": "extendedDescription",
+          "field": "suggestedUseCases",
           "category": "fluency",
-          "severity": "major",
-          "span": "Seedance 2.5: リファレンスto動画",
-          "suggestion": "Seedance 2.5: リファレンスから動画生成（Reference to Video）",
-          "reason": "Mixing the English preposition \"to\" into a Japanese noun phrase (\"リファレンスto動画\") is not idiomatic Japanese; either keep the English title intact or render it fully in Japanese."
+          "severity": "minor",
+          "span": "自然な口パク付き",
+          "suggestion": "自然な口の動き付き",
+          "reason": "'口パク' is colloquial and usually implies miming/faking lip movements, whereas the English 'natural mouth movements' is neutral and descriptive. Use 口の動き."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "リファレンスは何枚から始めるのが良いですか？",
+          "suggestion": "リファレンスはいくつから始めるのが良いですか？",
+          "reason": "'何枚' counts flat images only, but the question and its answer cover images, video clips and audio tracks. A generic counter (いくつ) matches 'how many references'."
         },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "画像（個性・スタイル）",
-          "suggestion": "画像（キャラクターの同一性・スタイル）",
-          "reason": "\"identity\" here means character identity/consistency, not 個性 (personality/individuality); same issue in the FAQ (\"個性ショット\")."
+          "span": "解像度、シード値）を指定",
+          "suggestion": "解像度、再現性のための固定シード値）を指定",
+          "reason": "English specifies 'a fixed seed for repeatability'; the translation drops both 'fixed' and the repeatability rationale, and is inconsistent with the FAQ which says シード値を固定して."
         },
         {
-          "field": "faqItems",
-          "category": "context",
+          "field": "howToUse",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "リファレンスは何枚から始めるのが良いですか？",
-          "suggestion": "リファレンスはいくつから始めるのが良いですか？",
-          "reason": "The counter 枚 applies to flat sheets/images only, but the answer covers images, video clips and audio tracks; a generic counter fits the English \"How many references\"."
+          "span": "競合が多い場合は重みを下げるかリファレンスを減らしてください。",
+          "suggestion": "競合を減らすには、干渉しているリファレンスの影響度を下げるか、外れ値となるリファレンスを削除してください。",
+          "reason": "English says to lower the influence of 'competing references' or remove 'outliers'; the translation generalizes to simply reducing the number of references, losing the outlier instruction."
+        },
+        {
+          "field": "description",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "Seedance 2.5で最大20枚の画像・6本の動画・6本の音声を組み合わせ",
+          "suggestion": "Seedance 2.5に最大20枚の画像・6本の動画・6本の音声を与え、リファレンス駆動の動画を生成",
+          "reason": "The English 'reference-driven videos' concept is dropped from the description (it appears only in the metaDescription), weakening consistency across the page."
         }
       ]
     },
@@ -12449,39 +12264,15 @@
       ]
     },
     "e8099b642c9f": {
-      "hash": "d8d75f7ab4e1d3e58e3303c70fadfb83",
+      "hash": "2668cba26174dcb61d10928e6cf291f1",
       "findings": [
         {
-          "field": "faqItems",
+          "field": "description",
           "category": "accuracy",
           "severity": "minor",
-          "span": "「ウィッシュ効果音」",
-          "suggestion": "「ウーシュ（whoosh）のトランジション音」",
-          "reason": "\"whoosh transition\" is mis-transliterated as \"ウィッシュ\" (wish) and \"transition\" is dropped, changing the example's meaning."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "現代的なGPU推奨",
-          "suggestion": "最新のGPUを推奨",
-          "reason": "\"現代的なGPU\" is unnatural Japanese for \"a modern GPU\"; native usage would be 最新の / 比較的新しいGPU."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "ResolutionSelectorで32の倍数の安定した解像度を選び",
-          "suggestion": "ResolutionSelectorで、安定したデコードのために32の倍数となる幅・高さの組み合わせを選び",
-          "reason": "English says the multiples of 32 are chosen for stable decoding; the translation attributes stability to the resolution itself and drops the decoding reference."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "ナレーションと映像が同期したSNS用クリップやティーザー",
-          "suggestion": "手動編集なしでナレーションと映像が同期するSNS用クリップやティーザー",
-          "reason": "Omits \"without manual editing\", which is a key selling point of this use case in the English source."
+          "span": "コンセプト可視化",
+          "suggestion": "迅速なコンセプト可視化",
+          "reason": "The qualifier 'rapid' in 'rapid concept visualization' is omitted from the translation."
         }
       ]
     },
@@ -12754,23 +12545,31 @@
       ]
     },
     "ed1c4eade3a3": {
-      "hash": "dfbd73d28258a94b589cb1d78c95f040",
+      "hash": "a5287a44a2a3530e99a1f2a0f95be2f7",
       "findings": [
         {
-          "field": "description",
-          "category": "fluency",
-          "severity": "major",
-          "span": "現実的人物制限を回避。",
-          "suggestion": "リアルな人物画像の入力制限を回避します。",
-          "reason": "'現実的人物制限' is an unnatural, opaque compound that a native reader cannot parse; the English refers to a ban/limitation on realistic human image input."
-        },
-        {
-          "field": "description",
+          "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "動きの説明を入力して生成をクリック",
-          "suggestion": "必要に応じて動きの説明を入力し、生成をクリック",
-          "reason": "The English marks the motion description as optional ('optionally describe'); the translation presents it as a required step."
+          "span": "シネマグラフを1枚画像から作成",
+          "suggestion": "1枚の画像からシームレスなシネマグラフを作成",
+          "reason": "Omits 'seamless', a key selling point of the English source; also '1枚画像から' reads awkwardly without the particle の."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "事前配線済みで、ワンクリック実行に必要な前後処理を自動化します",
+          "suggestion": "ワークフローに必要な前後処理を担うためにグラフに含まれています。事前配線済みで、ワンクリック実行のために手動での変更は不要です",
+          "reason": "Drops 'require no manual changes' and reframes 'support the pre/post steps' as 'automates', stating something slightly different from the source."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "静止画の一部だけが動くクリーンなループ動画です",
+          "suggestion": "クリーンでシームレスなループで、シーン全体を作り直すことなく、正確に制御されたモーションを実現します",
+          "reason": "The closing English clause 'precise, controlled motion without rebuilding the entire scene' and 'seamless' are replaced with a different statement."
         },
         {
           "field": "extendedDescription",
@@ -12778,7 +12577,23 @@
           "severity": "minor",
           "span": "キャラリビール",
           "suggestion": "キャラクターリビール",
-          "reason": "Clipped colloquial abbreviation of 'character reveal'; inconsistent with the fuller wording used elsewhere in the entry."
+          "reason": "Over-abbreviated colloquial form; inconsistent with the fuller register used elsewhere in the entry."
+        },
+        {
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "Queue Prompt/Generateをクリック",
+          "suggestion": "「キューのプロンプト/生成」をクリック",
+          "reason": "Product-UI terms 'Queue Prompt' and 'Generate' have required Japanese renderings (キューのプロンプト / 生成) to match the ComfyUI app."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "商品ヒーローショットにハイライトや背景要素のループ動作を加え、注目を集める。",
+          "suggestion": "商品ヒーローショットに、控えめなハイライトや背景要素のループを加え、邪魔にならずに注目を集める。",
+          "reason": "Omits 'gentle' and 'without distraction' from the English source."
         }
       ]
     },
@@ -12915,39 +12730,23 @@
       ]
     },
     "ef543bd4a773": {
-      "hash": "44a42f09b180839bec16b551b2dc63b4",
+      "hash": "1a65aeaa3025e775a154d5b43ee15636",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "スタイライズドプリビズやアニマティクス：ブロックアウトをアートディレクション済みのクリップに高速変換。",
-          "suggestion": "スタイライズドプリビズやアニマティクス：フルのオフラインレンダリングなしで、ブロックアウトを見せられるアートディレクション済みのクリップに仕上げます。",
-          "reason": "Omits 'without a full offline render' (a key selling point) and 'presentable', while adding '高速' (fast), which is not in the English."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "LOAD PLAYBLASTグループでVHS_LoadVideo（またはLoadVideo）を使い、クリップをインポートします。",
-          "suggestion": "プレイブラストを読み込む：LOAD PLAYBLASTグループでVHS_LoadVideo（またはLoadVideo）を使い、クリップをインポートします。",
-          "reason": "The English step label ('Load your playblast:') is dropped here and in steps 2, 3, 4 and 6, while step 5 keeps its label ('Seedanceでレンダリング：'), making the step list structurally inconsistent."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "VHS_VideoInfoでFPSやフレーム数、長さを確認。",
-          "suggestion": "VHS_VideoInfoでFPSやフレーム数、長さを確認します。",
-          "reason": "Register is inconsistent within the same instruction: the first sentence uses polite です/ます form while following clauses are cut off as noun-stops, which reads unpolished for user-facing instructions."
-        },
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "アセットの見た目や一貫性を向上させます",
-          "suggestion": "アセットのルックを定義し、一貫性を高めます",
-          "reason": "English says the references 'define asset look and improve consistency'; the translation collapses 'define' into 'improve', weakening the stated function."
+          "suggestion": "アセットのルックを定義し、一貫性を向上させます",
+          "reason": "English says the references 'define asset look and improve consistency'; the translation collapses 'define' into 'improve', losing the sense that the references establish the look."
+        },
+        {
+          "field": "howToUse",
+          "category": "context",
+          "severity": "minor",
+          "span": "LOAD PLAYBLASTグループでVHS_LoadVideo（またはLoadVideo）を使い",
+          "suggestion": "プレイブラストを読み込む：LOAD PLAYBLASTグループでVHS_LoadVideo（またはLoadVideo）を使い",
+          "reason": "The leading step labels ('Load your playblast:', 'Optionally create style frames:', 'Author the prompt:', 'Attach references and motion:', 'Export the result:') are dropped in most steps, yet step 5 keeps its label ('Seedanceでレンダリング：'), making the list internally inconsistent and omitting source content."
         },
         {
           "field": "faqItems",
@@ -12955,7 +12754,15 @@
           "severity": "minor",
           "span": "重要なのは明確で多角度の参照を用意することです。",
           "suggestion": "重要なのは、アセットの同一性を安定させるために明確で多角度の参照を用意することです。",
-          "reason": "Omits 'for stable asset identity', which explains why diverse references matter."
+          "reason": "Omits 'for stable asset identity' from the English answer, dropping the stated purpose of the references."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "シードを固定して反復性を高める",
+          "suggestion": "シードを固定して反復作業でも再現性のある結果を得る",
+          "reason": "English is 'fix the random seed ... for repeatable results when iterating'; '反復性を高める' shifts the meaning to increasing repetition rather than obtaining reproducible results across iterations."
         }
       ]
     },
@@ -13666,31 +13473,15 @@
       ]
     },
     "fd76422c14ea": {
-      "hash": "2e4af1e352ae81f21636d2baec739932",
+      "hash": "b622ed1b3b2c33b816afe45d38655936",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "新規プロンプト画像に適用",
-          "suggestion": "新しいプロンプトから生成する画像に適用",
-          "reason": "'新規プロンプト画像' is an invented, unnatural compound; the English means applying the reference aesthetic to an image generated from a new prompt, not to a 'prompt image'."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "LoadImageから複数画像を",
-          "suggestion": "LoadImageから1枚以上の画像を",
-          "reason": "English says 'one or more images'; the translation states 'multiple images', dropping the single-image case."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "ComfyUIの認証手順に従う",
-          "suggestion": "ComfyUI内のノードの認証情報の指示に従う",
-          "reason": "English refers to the node's credential instructions in ComfyUI; the translation attributes the instructions to ComfyUI itself, omitting 'node's'."
+          "span": "LoadImageから複数画像をKrea2StyleReferenceNodeに渡し",
+          "suggestion": "LoadImageから1枚以上の画像をKrea2StyleReferenceNodeに渡し",
+          "reason": "English says 'one or more images'; translation says 'multiple images', dropping the single-image case."
         }
       ]
     },
@@ -13749,31 +13540,15 @@
       ]
     },
     "fedbcfb05b08": {
-      "hash": "e7005767d834513b640c1390d62ed766",
+      "hash": "99eb68f37219b43e1efa754d6b9b46b1",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "自社制作のダイリーやスクリーンナー",
-          "suggestion": "自社制作のデイリー（ラッシュ）映像やスクリーナー",
-          "reason": "Incorrect transliterations: 'dailies' should be デイリー/ラッシュ (ダイリー reads as 代理 and is not used in JA video production), and 'screeners' is normally スクリーナー, not スクリーンナー."
-        },
-        {
-          "field": "faqItems",
+          "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "動くウォーターマークやアニメーションロゴにも対応しますか？",
-          "suggestion": "動くウォーターマークやアニメーションのウォーターマークにも対応しますか？",
-          "reason": "EN asks about 'moving or animated watermarks'; the translation narrows 'animated watermarks' to 'animated logos', adding information not in the source."
-        },
-        {
-          "field": "metaDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "インペインティング",
-          "suggestion": "インペイント",
-          "reason": "Glossary requires 'Inpainting' → インペイント to match the ComfyUI app; インペインティング is used here and in howToUse/faqItems."
+          "span": "フレームごとに処理し、一貫したクリーンな映像を出力。",
+          "suggestion": "読み込み・処理・保存を行い、フレーム間の一貫性を保ったクリーンな映像を出力。",
+          "reason": "The English lists three steps (Load, process, and save) which are collapsed into just 'process'; 'frame-wise consistency' is also rendered loosely."
         }
       ]
     },
@@ -13836,39 +13611,23 @@
       ]
     },
     "2e37304a2fbd": {
-      "hash": "b867e5e3725f4cd77f92a203da40df3c",
+      "hash": "1bbf94c23e7db17bb41de78ae1fbce28",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "ポートレート写真を背景をアウトペイントしてデスクトップ壁紙化。",
-          "suggestion": "ポートレート写真の背景をアウトペイントし、統一感のある背景でデスクトップ壁紙化。",
-          "reason": "Ungrammatical double 'を' particle in one clause ('写真を背景を'); a native speaker would write 'ポートレート写真の背景を…'. Also drops 'cohesive' from 'cohesive background scenery'."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "元画像が変更・ぼやけたりしますか？",
-          "suggestion": "元画像が変更されたり、ぼやけたりしますか？",
-          "reason": "Broken coordination: the noun 変更 cannot be joined with the verb form ぼやけたり using ・; needs 変更されたり、ぼやけたり."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "画像位置をX％/Y％で指定（0%/0%は左上、100%/100%は右下）",
-          "suggestion": "画像位置をX%/Y%で指定（0%/0%は左上、100%/100%は右下）",
-          "reason": "Inconsistent orthography: full-width ％ and half-width % are mixed within the same sentence."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "SNS・Web・印刷用など多様な用途に最適です。",
-          "suggestion": "重要な被写体を失うことなく、SNS・Web・印刷用に画像を再利用できる実用的なツールです。",
-          "reason": "Omits 'without losing key content' and renders 'a practical tool' as a stronger marketing claim ('最適です')."
+          "span": "多様な用途に最適です",
+          "suggestion": "重要な内容を失うことなく、SNS・Web・印刷用に画像を再利用できる実用的なツールです",
+          "reason": "Omits 'without losing key content' and 'practical tool for repurposing images' nuance from the English source."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "GPUに適したサイズ（8の倍数推奨）にします",
+          "suggestion": "GPUに適したサイズにし、拡散処理の安定のため8の倍数にします",
+          "reason": "English states multiples of 8 are for diffusion stability; the reason clause is omitted and 'multiples of 8' is softened to a mere recommendation."
         }
       ]
     }

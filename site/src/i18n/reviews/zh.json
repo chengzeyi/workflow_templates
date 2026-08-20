@@ -3753,10 +3753,11 @@
   },
   "e1e03cafda18": {
     "reviewer": "zhixiong-lin",
-    "reviewedAt": "2026-08-18",
+    "reviewedAt": "2026-08-20",
     "reviewedContentHash": "11cc7048ff73",
-    "reviewedArtifactChecksum": "3d8644687f0a",
-    "approvedScope": "ai-flagged items (native review sheet 2026-08-14); unflagged text machine-translated and AI-review clean"
+    "reviewedArtifactChecksum": "96f81755ec97",
+    "approvedScope": "ai-flagged items (native review sheet 2026-08-14); unflagged text machine-translated and AI-review clean; auto-refresh 2026-08-20: content changed after sign-off, current text is AI-review clean",
+    "automated": true
   },
   "e2716c39cb46": {
     "reviewer": "zhixiong-lin",
@@ -3886,10 +3887,11 @@
   },
   "e81f8eb0ee5f": {
     "reviewer": "zhixiong-lin",
-    "reviewedAt": "2026-08-18",
+    "reviewedAt": "2026-08-20",
     "reviewedContentHash": "fee8d86b0c31",
-    "reviewedArtifactChecksum": "e2672f3c0016",
-    "approvedScope": "ai-flagged items (native review sheet 2026-08-14); unflagged text machine-translated and AI-review clean"
+    "reviewedArtifactChecksum": "3652a215b90f",
+    "approvedScope": "ai-flagged items (native review sheet 2026-08-14); unflagged text machine-translated and AI-review clean; auto-refresh 2026-08-20: content changed after sign-off, current text is AI-review clean",
+    "automated": true
   },
   "e8694205d953": {
     "reviewer": "zhixiong-lin",

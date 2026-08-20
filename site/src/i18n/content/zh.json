@@ -380,24 +380,6 @@
   "0314e3bcf260": {
     "description": "使用 Flux.1 Fill Inpainting 填补图像缺失区域。",
     "extendedDescription": "Flux.1 Inpaint 工作流用于通过先进的 Flux.1 Fill Inpainting 模型，自然地补全图像中缺失或受损的部分。该工作流利用 Flux 模型分析缺失区域周围的上下文，生成与现有画面自然融合的合理内容。流程从 LoadImage 加载图像开始，随后交由修复模型处理；结果通过 SaveImage 保存，确保输出质量并可直接使用。它适用于老照片修复、受损数字图像修补，或通过移除不需要的物体来进行创意改图。",
-    "faqItems": [
-      {
-        "answer": "缺失区域周围有清晰上下文的图片效果最佳，模型能生成更合理的填充内容。",
-        "question": "哪些图片最适合用Flux.1补画工作流？"
-      },
-      {
-        "answer": "模型可处理较大区域，但面积越大补画质量可能下降。建议分小块处理以获得最佳效果。",
-        "question": "该工作流能处理大面积缺失吗？"
-      },
-      {
-        "answer": "可以。可在Flux.1模型内调整参数，微调补画过程以获得理想结果。",
-        "question": "可以调整补画参数以优化效果吗？"
-      },
-      {
-        "answer": "建议使用带有较好GPU的标准台式机，尤其处理高分辨率图片时效果更佳。",
-        "question": "运行该工作流需要特殊硬件吗？"
-      }
-    ],
     "title": "Flux.1 Inpaint"
   },
   "035aa9dc92ad": {
@@ -1453,24 +1435,6 @@
   },
   "11657ed32877": {
     "description": "使用 Krea 2 根据文本提示词生成图像。该基础模型更偏向审美质量与创作控制，擅长表达性与艺术化风格。适用于概念设定探索、视觉头脑风暴，以及为设计项目制作风格化图像。",
-    "faqItems": [
-      {
-        "answer": "Krea-2 Turbo模型（如krea2_turbo_fp8_scaled.safetensors）放在ComfyUI/models/checkpoints，风格LoRA放在ComfyUI/models/loras。重启ComfyUI后自动识别。",
-        "question": "模型和风格LoRA文件放哪里？"
-      },
-      {
-        "answer": "在Krea-2节点选择一个或多个LoRA，提示词中包含各自触发词，调整权重。建议每个LoRA初始权重0.6左右，再根据效果微调。触发词和推荐范围详见Hugging Face仓库的风格表。",
-        "question": "如何用LoRA控制或混合风格？"
-      },
-      {
-        "answer": "用ResolutionSelector输出匹配宽高的预设，无需手动计算。按目标用途选预设，直接生成。为获得清晰效果，建议直接用目标宽高生成，而非裁剪或放大。",
-        "question": "如何安全调整分辨率或宽高比？"
-      },
-      {
-        "answer": "在Krea-2节点（如有）设置固定Seed，保持提示词、模型、风格和分辨率一致。如节点有引导或步数参数，微调可提升提示遵循度（提高引导）或平滑度（调整步数）。",
-        "question": "每次结果不同，如何复现或提升一致性？"
-      }
-    ],
     "suggestedUseCases": [
       "快速探索角色、场景、道具等概念艺术的多种风格",
       "为品牌、编辑或提案做视觉头脑风暴和情绪板",
@@ -1616,13 +1580,6 @@
         "answer": "SaveVideo 将生成片段写为单个视频文件。你可在节点中设置帧率，确保输出文件与项目交付要求一致。",
         "question": "SaveVideo 输出什么？帧率能改吗？"
       }
-    ],
-    "howToUse": [
-      "在 ComfyUI 中加载 LTX-2.5: Text to Video 工作流 JSON，并确认 LTX-2.5 节点（UUID: 8b4f085c-1bb3-4ecd-aeed-603a8d6d3970）存在且没有缺失模型警告。",
-      "在 ResolutionSelector 中选择宽高比与目标像素（MP），自动填入宽高（32 的倍数）。建议先从 0.4–0.6 MP 开始以便更快预览。",
-      "打开 LTX-2.5 节点并输入文本提示词。设置生成选项，如 seed（用于复现）、帧数或时长，以及 FPS 以控制片段长度与运动节奏。",
-      "可选：在 LTX-2.5 节点中启用空间超分以提升细节。若有相关选项，调整放大倍率或目标尺寸，并关注 VRAM 占用。",
-      "配置 SaveVideo 的 FPS 与输出路径，然后 Queue Prompt。查看保存的视频，迭代提示词或分辨率并重新运行，直到满足需求。"
     ],
     "metaDescription": "在 ComfyUI 中用 LTX-2.5 生成电影级文本转视频。选择分辨率，优化设置，可选放大，导出单一视频文件。",
     "title": "LTX-2.5：文本转视频"
@@ -3215,15 +3172,6 @@
         "question": "有关于此工作流中子工作流的文档吗？"
       }
     ],
-    "howToUse": [
-      "将 Flux.2 [Klein] 9B 精炼：图像编辑工作流加载到 ComfyUI。",
-      "通过 LoadImage 节点导入你想编辑的图像。",
-      "配置 7b34ab90-36f9-45ba-a665-71d418f0df18 节点，设置编辑参数。",
-      "运行工作流，将图像通过 Flux.2 Klein 模型处理。",
-      "使用 SaveImage 节点保存编辑后的图像。",
-      "查阅 MarkdownNote，获取优化结果的更多技巧和指引。"
-    ],
-    "metaDescription": "了解如何使用 Flux.2 [Klein] 9B 精炼工作流，在实时应用中实现快速高质量的图像编辑。",
     "suggestedUseCases": [
       "实时编辑直播视频流中的图像。",
       "需要快速图像处理的交互式设计工具。",
@@ -5490,11 +5438,6 @@
   },
   "46a303cbccf9": {
     "description": "通过向 MiniMax H3 提供一张参考图像、最多九张图片、三段视频和三段音频，以及文本提示，生成新的视频。模型会在生成过程中匹配角色身份、动作、镜头、声音或风格，并一次性输出原生立体声。输出为单个 MP4 视频，最高 2K 分辨率、24fps，时长约 15 秒。适用于角色一致性动画、风格迁移视频生成和音画同步内容创作。",
-    "extendedDescription": "",
-    "faqItems": [],
-    "howToUse": [],
-    "metaDescription": "",
-    "suggestedUseCases": [],
     "title": "MiniMax H3：参考生成视频"
   },
   "46a80518c9c6": {
@@ -8550,24 +8493,6 @@
   },
   "6c3fa01b5d73": {
     "description": "用Nano Banana根据简单提示和参考图片生成3x3图片变体网格。\n\n从网格中挑选你喜欢的帧，再以高质量单图重现，保持角色和服装一致性。\n\n适合概念探索、姿势变体、镜头角度、服装创意和快速视觉灵感，无需逐张生成。",
-    "faqItems": [
-      {
-        "answer": "Select Image分组复用你用于网格的主体/参考图片和提示，通过GeminiNanoBanana2V2生成器重现，单图与所选单元格风格和服装高度一致。",
-        "question": "如何保证重现单图时角色和服装一致？"
-      },
-      {
-        "answer": "SaveImage默认写入ComfyUI/output（或SaveImage节点设置的文件夹）。接触表和最终单图均按该配置保存。",
-        "question": "图片默认保存在哪里？"
-      },
-      {
-        "answer": "可在3x3接触表分组内调整（如CustomCombo/GeminiNanoBanana2V2节点的种子或随机参数）以增减变体。保持核心提示稳定以保证一致性，用StringReplace快速测试小幅提示变化。",
-        "question": "3x3结果太相似（或太随机）怎么办？"
-      },
-      {
-        "answer": "可以。可在LoadImage更换主体/参考图片以改变身份/服装线索。模型为GeminiNanoBanana2V2，如有兼容替代品，可在CustomCombo部分替换并测试新网格。",
-        "question": "可以更换模型或参考图片吗？"
-      }
-    ],
     "suggestedUseCases": [
       "角色快速探索：用单一参考测试姿势、角度和表情。",
       "服装与造型板：在一张网格中对比不同造型或配饰，便于最终渲染前选择。",
@@ -11763,33 +11688,7 @@
   },
   "94ed41b87579": {
     "description": "AI on the Lot 2026 发布的第二个工作流，供 ComfyUI 101 工作坊学员选择打开并跟随。与前一个文本转图像流程相同，使用 Z-Image Turbo，但增加了放大步骤以获得更高分辨率输出。",
-    "extendedDescription": "AI on the Lot 2026 - Z-Image Turbo - 文生图+超分是一个精简的 ComfyUI 工作流，可一键将文本提示转化为高分辨率成品图片。核心为自定义文生图节点（Z-Image Turbo，UUID f2fdebf6-dfaf-43b6-9eb2-7f70613cfdc1）生成初始图片，随后通过集成的超分阶段提升细节和清晰度。SaveImage 节点将输出保存到磁盘，ImageCompare 节点生成前后对比图，便于直观判断超分提升效果及是否有伪影。\n\n技术上，工作流将 T2I 生成步骤与超分步骤串联，减少手动连线，提升迭代效率。你只需在 Z-Image Turbo 节点输入提示（及可选负面提示），调整种子、步数、引导等核心参数，并设置超分目标分辨率或缩放倍数。ImageCompare 节点接收基础图和超分图，输出对比图片，SaveImage 节点用统一文件名保存各阶段结果，便于 A/B 对比。由于 T2I 节点可加载你在 ComfyUI 环境中的任意模型，无需更改流程即可搭配你喜欢的模型。",
-    "faqItems": [
-      {
-        "answer": "工作流不自带特定模型。Z-Image Turbo 节点会用你在 ComfyUI 环境加载的任意模型（由节点决定）。只需指向你喜欢的基础模型和 VAE，其余流程无需更改。",
-        "question": "此工作流用哪个模型做文生图？"
-      },
-      {
-        "answer": "用 Z-Image Turbo/超分阶段的超分倍数或强度控件。建议从2x开始，必要时再提升。如边缘过锐，可降低超分倍数、减小锐化/强度（如有），或适当增加生成步数，先获得更干净的基础图再超分。",
-        "question": "如何控制超分倍数，避免过度锐化？"
-      },
-      {
-        "answer": "ImageCompare 会生成基础图（超分前）与超分图的并排对比图。用它检查细节提升和伪影。如未见对比图，请确认两张图片都已连接到 ImageCompare 输入后再运行。",
-        "question": "ImageCompare 展示的是什么？"
-      },
-      {
-        "answer": "在 Z-Image Turbo 节点设置并记录固定种子，保持提示、步数、引导和超分参数不变。SaveImage 会用统一命名保存文件，只要模型和节点设置一致，固定种子和参数即可复现结果。",
-        "question": "如何复现某个结果？"
-      }
-    ],
-    "metaDescription": "从提示到成品：文本转图像，内置放大和并排对比，基于 ComfyUI。快速生成、对比并保存高质量结果。",
-    "suggestedUseCases": [
-      "将概念图或情绪板从快速提示超分到展示级图片。",
-      "直接用文本提示生成高分辨率产品效果图或包装图。",
-      "生成社交媒体需要的高清边缘和可读文字图片。",
-      "分镜和预演流程中，先低分辨率迭代，后超分精选帧。",
-      "缩略图和横幅制作，内置 A/B 对比，确保目标尺寸清晰。"
-    ]
+    "metaDescription": "从提示到成品：文本转图像，内置放大和并排对比，基于 ComfyUI。快速生成、对比并保存高质量结果。"
   },
   "9654558acd06": {
     "description": "使用 Kling O1，根据文本描述生成视频。用自然语言提示创作动态视频内容。",
@@ -13278,7 +13177,6 @@
       "运行主流程，生成 720p 视频。UNet 采样输出潜变量，VAEDecode（或 VAEDecodeTiled）转为帧，CreateVideo 拼接，SaveVideo 保存。",
       "可选：启用 1080P 视频超分（Ctrl-B）。LatentUpscaleModelLoader 加载超分模型，运行 HunyuanVideo15LatentUpscaleWithModel，再用 HunyuanVideo15SuperResolution 提升细节。如解码慢或显存紧张，建议用 VAEDecodeTiled。"
     ],
-    "metaDescription": "在 ComfyUI 中用 Hunyuan Video 1.5 文生视频。支持 720p 输出、可选 1080p 超分、镜头控制和超分辨率。",
     "suggestedUseCases": [
       "为影视或广告制作可控镜头运动的电影级概念预览。",
       "社交媒体或动效情绪板的风格化短片（写实、动漫或 3D 风格）。",
@@ -15240,15 +15138,7 @@
     "title": "LTX-2.3：FLF2V"
   },
   "bd874c5e02d6": {
-    "extendedDescription": "本ComfyUI教程工作流将单张图片转为短时长、口型同步的UGC风格视频，支持克隆或自选语音。流程分三步：图片生成提示词、ElevenLabs语音合成、LTX‑2.3视频生成。Create Prompt分组将LoadImage输入送入GeminiNode，自动生成两段文本：带表情标签的演讲稿和场景描述。RegexExtract解析Gemini返回，将“speech”和“scene”部分分离，便于后续节点处理。\n\n音频部分，你可用ElevenLabsVoiceSelector选预设音色，或用ElevenLabsInstantVoiceClone上传1–2分钟干净样本自定义音色，最终在ElevenLabsTextToSpeech合成旁白，并可用SaveAudioMP3保存。Create Video分组将场景描述和音频输入LTX‑2.3视频节点（UUID: 98fb87e2-23b5-4ecb-aacc-365912414a12），生成带口型同步的说话视频，PreviewAny预览，SaveVideo导出。此方案适合快速UGC、产品讲解、口播测评或社交短视频，因为它自动从图片生成脚本，并通过ElevenLabs+LTX保证语音与口型精准对齐。",
     "metaDescription": "ComfyUI工作流：图片自动生成脚本，ElevenLabs语音克隆，LTX‑2.3口型同步UGC视频。",
-    "suggestedUseCases": [
-      "UGC风格产品演示：将产品图片转为品牌语音讲解短片。",
-      "测评与口播：用客户照片和友好语音生成说话人短视频。",
-      "社交推广：用活动视觉自动生成脚本，渲染口型同步短视频。",
-      "教育片段：用插画生成带表情TTS的讲解视频。",
-      "创作者语音包：一次克隆语音，多图转视频反复复用。"
-    ],
     "title": "UGC视频生成与语音克隆"
   },
   "be07722555ff": {
@@ -17580,7 +17470,6 @@
     "title": "Runway：Gen3a Turbo 图像转视频"
   },
   "d70243b6fc64": {
-    "extendedDescription": "证件照生成器工作流支持上传自拍，选择服装和背景，生成精致专业的人像照片。流程将文本控制与图片条件化结合，保证面部还原的同时，服装和背景可自由更换。自拍通过 LoadImage 导入，送入核心生成节点（ID: d4c06663-cb1a-4a41-a36b-f09c93e55e7e），负责合成。PreviewAny 可快速预览，SaveImage 保存最终结果。\n\n服装和背景通过文本节点管理，既可用预设，也可自由输入。PrimitiveStringMultiline 存储小型 JSON 预设，JsonExtractString 提取 outfit 和 backdrop 字段。ComfySwitchNode 可切换预设文本和自定义输入路径。StringConcatenate 组装最终指令文本（如基础证件照提示+所选服装和背景）。CustomCombo 节点封装流程细节，便于快速迭代，隐藏模型加载和采样器细节，仅暴露关键输入。",
     "faqItems": [
       {
         "answer": "打开 PrimitiveStringMultiline，编辑 JSON，包含 JsonExtractString 节点所需的 key（如 outfit、backdrop）。示例：{\"outfit\": \"藏青西装、白衬衫\", \"backdrop\": \"柔灰色影棚背景\"}。运行流程即可生效。",
@@ -17598,21 +17487,6 @@
         "answer": "PreviewAny 用于快速预览，SaveImage 保存最终渲染。如 CustomCombo 或核心生成器节点暴露参数（如分辨率、步数、引导），可在节点中调整。如未暴露，可展开 CustomCombo 查看内部设置。",
         "question": "如何控制质量或分辨率？"
       }
-    ],
-    "howToUse": [
-      "在 ComfyUI 加载工作流 JSON，定位关键节点：LoadImage（自拍）、PrimitiveStringMultiline（预设）、ComfySwitchNode（提示来源）、核心生成器（d4c06663-cb1a-4a41-a36b-f09c93e55e7e 或其 CustomCombo 封装）、PreviewAny、SaveImage。",
-      "点击 LoadImage，选择清晰、正面、光线充足的自拍（面部居中、表情自然、无遮挡）。",
-      "选择服装和背景描述方式：可编辑 PrimitiveStringMultiline 中的 JSON（包含 outfit 和 backdrop），或切换 ComfySwitchNode 到自定义输入，直接输入文本描述。",
-      "运行流程。文本输入由 StringConcatenate 组合，预设字段由 JsonExtractString 解析，自拍和指令流入生成节点。用 PreviewAny 快速预览，按需调整文本或切换设置。",
-      "满意后，触发 SaveImage 导出最终证件照。如 CustomCombo 或核心生成器节点暴露参数（如引导/步数/强度），可在多次运行间微调以提升清晰度或面部还原度。"
-    ],
-    "metaDescription": "用自拍生成专业证件照。可通过预设或自定义文本选择服装和背景。ComfyUI 流程清晰，支持预览和保存。",
-    "suggestedUseCases": [
-      "生成符合特定着装和背景要求的专业 LinkedIn 或简历证件照。",
-      "为公司官网批量生成团队成员统一风格照片，标准化 outfit/backdrop 预设。",
-      "主题化头像（如会议胸卡、节日背景），同时保持面部准确性。",
-      "电商、社交平台创作者/卖家头像，匹配品牌色和背景。",
-      "快速 A/B 测试服装和背景，确定最终风格后再拍摄实体照片。"
     ]
   },
   "d7677ac50371": {
@@ -18606,14 +18480,6 @@
         "question": "输出视频包含音频吗？"
       }
     ],
-    "howToUse": [
-      "在ComfyUI中加载工作流，确保所需模型和API可用：Seedance 2.0（用于ByteDance2ReferenceNode）和OpenAIGPTImageNodeV2的API密钥。",
-      "在LoadVideo中选择源视频并设置分辨率/FPS等参数。工作流会自动提取帧并计算深度图。",
-      "在PrimitiveStringMultiline中输入最多4条风格提示（每行一条），以启用批量生成。如需可复现输出，可设置种子。",
-      "在OpenAIGPTImageNodeV2中添加API密钥，并根据需要调整生成参数（如强度或引导）。该节点会将首帧风格化为参考图片。",
-      "在ByteDance2ReferenceNode中检查风格/深度/一致性控制项（如有）。提高深度影响通常能更好保留运动和结构，增强风格影响则提升风格化程度。",
-      "点击队列运行。处理完成后，工作流用CreateVideo组装每个变体，并通过SaveVideo保存。输出文件夹中可找到风格化视频和参考帧。"
-    ],
     "metaDescription": "在ComfyUI中，使用Seedance 2.0和GPT-Image-2进行深度引导的视频风格迁移。支持首帧参考，批量生成最多4种风格，运动稳定。",
     "title": "风格迁移视频到视频 - GPT Image 2 + Seedance 2.0"
   },
@@ -19230,40 +19096,6 @@
   },
   "e8099b642c9f": {
     "description": "用 MiniMax H3 直接从文本提示生成带原生立体声的视频。该全模态模型可一次性合成画面、语音、音效和音乐。输出最高 2K 分辨率、24fps，时长约 15 秒，无需文件输入——只需文本提示即可生成视频。适合快速概念可视化、社交媒体内容创作和音画同步故事片段。",
-    "extendedDescription": "本 ComfyUI 工作流用 MiniMax H3（全模态生成模型）将单条文本提示转为完整短视频，含原生立体声。核心生成由 H3 节点（4c314f31-ecda-4b08-ae98-faaba1bf613f）完成，一次推理同时合成画面、语音、音效和音乐。ResolutionSelector 选择有效宽高（32 倍数）以保证解码稳定，SaveVideo 输出带嵌入音频的最终视频。画布上的 MarkdownNote 提供快速提示和模型链接。典型输出为 24fps、约 15 秒、最高 2K 分辨率，适合无需文件输入的快速概念可视化和音画同步故事片段。\n\n底层实现中，工作流用 MiniMax 配套 VAE 解码两种模态：视频 VAE（minimax_h3_video_vae_fp16.safetensors）用于画面，音频 VAE（minimax_h3_audio_vae_fp32.safetensors）用于立体声。H3 节点统一输出直接传给 SaveVideo，得到单个 MP4（或自选容器），音画已同步，无需手动混音。模型同时生成画面和音频，提示语可同时引导两者：描述场景、节奏和音效（如“柔和钢琴乐”，“壁炉噼啪声”，“旁白：……”），一次性决定时序和氛围。",
-    "faqItems": [
-      {
-        "answer": "在提示语中明确描述声音。用“旁白：……”引导配音，指定乐器或风格（如“温柔钢琴琶音”），描述环境或音效（如“城市街道环境音”，“转场呼啸声”）。MiniMax H3 同步生成音画，这些提示有助于时序和重点同步。",
-        "question": "如何用文本提示控制音频（语音、音乐、音效）？"
-      },
-      {
-        "answer": "选择与你目标平台匹配的宽高比（如 16:9 横屏），像素预算平衡质量与速度。ResolutionSelector 输出 32 倍数的宽高，模型和 VAE 需如此。草稿建议 0.7–0.9 MP，高质量可选 1.5–2.0 MP。分辨率越高渲染越慢。",
-        "question": "ResolutionSelector 应该选什么分辨率？"
-      },
-      {
-        "answer": "基础流程默认约 15 秒、24fps，符合模型典型设置。如 H3 节点支持时长或帧率调整，可自行修改，但更长时长或非原生帧率会增加生成时间，且可能降低时序一致性。长片建议分段生成后期拼接。",
-        "question": "可以生成超过 15 秒或更改帧率吗？"
-      },
-      {
-        "answer": "需确保 MiniMax H3 VAE 可用：minimax_h3_video_vae_fp16.safetensors 和 minimax_h3_audio_vae_fp32.safetensors（见画布说明链接）。如未自动下载，请放入 ComfyUI/models/vae。建议使用现代 GPU 以获得合理渲染速度，CPU 渲染可行但会慢很多。",
-        "question": "除了工作流还需安装什么？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 中加载 MiniMax H3：文本转视频工作流，确认所有节点为绿色。如有提示，按画布说明下载 VAE 并放入 ComfyUI/models/vae。",
-      "打开 ResolutionSelector，选择宽高比和像素预算。输出宽高为 32 倍数，保证解码稳定。",
-      "打开 H3 生成节点（4c314f31-ecda-4b08-ae98-faaba1bf613f），输入提示语。可同时描述画面和音效，如“日出时分无人机俯拍薄雾山脉；柔和钢琴与远处鸟鸣；旁白：‘新的一天开始了。’”",
-      "可选调整暴露参数（如时长、种子等）。大多数场景建议保持 24fps，以匹配模型原生节奏。",
-      "将 H3 节点输出连接到 SaveVideo（模板已连好），点击队列/执行。分辨率越高生成越慢，建议先用低分辨率预览。",
-      "在 ComfyUI/output（或自定义保存路径）找到渲染文件。结果为单个带嵌入立体声的视频，可直接预览或分享。"
-    ],
-    "metaDescription": "在 ComfyUI 用 MiniMax H3 通过文本提示生成 15 秒、24fps、原生立体声视频。一次生成，最高 2K，无需输入文件——直接文本转视频。",
-    "suggestedUseCases": [
-      "用于提案或预演的快速概念短片，音乐与音效与画面同步。",
-      "社交媒体短视频或预告片，画面与配音、音效无需手动剪辑即可同步。",
-      "产品演示片段，结合画面动作、合成旁白和 UI 音效。",
-      "短片故事分镜草稿，用环境音和转场音效引导节奏。"
-    ],
     "title": "MiniMax H3：文本转视频"
   },
   "e8182e8f88c4": {
@@ -20204,32 +20036,7 @@
   },
   "f4a0425aa8e9": {
     "description": "",
-    "faqItems": [
-      {
-        "answer": "需要。OpenAIGPTImage1 调用 OpenAI 的 gpt-image-1 进行生成和修复。请在节点或环境中添加 API 密钥以完成认证。",
-        "question": "运行此工作流需要 OpenAI 账号吗？"
-      },
-      {
-        "answer": "在 OpenAIGPTImage1 的蒙版输入上使用蒙版编辑器。只涂抹需要更改的区域，节点会遵循蒙版，仅修改被遮罩部分。",
-        "question": "如何只编辑产品图片的特定区域？"
-      },
-      {
-        "answer": "ByteDance2FirstLastFrameNode 以首帧和末帧合成中间帧，实现平滑过渡。SaveVideo 将序列编码为视频文件。建议两帧尺寸和比例一致以获得最佳效果。",
-        "question": "视频片段是如何由静帧生成的？"
-      },
-      {
-        "answer": "在提示词中明确品牌、型号、材质，蒙版只覆盖需更改区域，批量变体时锁定种子。避免极端提示导致产品形状变化。",
-        "question": "如何保证 logo 和产品结构一致？"
-      }
-    ],
     "metaDescription": "ComfyUI 工作流，结合 OpenAI gpt-image-1 编辑和字节跳动首末帧插值，适用于产品照片和短促销视频。",
-    "suggestedUseCases": [
-      "电商主图和画廊图，光线一致、背景干净。",
-      "快速更换背景以满足平台要求（纯白/中性），无需重拍。",
-      "包装更新效果图，预览新标签、配色或工艺。",
-      "短社交推广视频，平滑切换两种产品外观。",
-      "大规模 A/B 测试多种美术风格（表面、光线、角度）。"
-    ],
     "title": "Comfy 用于广告 - 产品摄影"
   },
   "f4e29143100c": {
@@ -20284,7 +20091,6 @@
     "title": "Recraft：色彩控制图像生成"
   },
   "f5199b5121f3": {
-    "extendedDescription": "等距 HDR 天空盒生成器工作流专为创建高动态范围（HDR）等距图片设计，适合用作天空盒或游戏环境 lookdev。本工作流结合了 Qwen-Image 和 SeedVR2 等先进 AI 模型，以及 comfyui_essentials 和 seedvr2_videoupscaler 等自定义节点，生成高质量、真实感强的纹理。流程从 CLIPTextEncode 节点输入提示词开始，引导图像生成。随后用 ModelSamplingAuraFlow 节点采样图像数据，并由 KSampler 和 UNETLoader 节点进一步优化。VAELoader 和 VAEDecode 节点负责图像数据的编码与解码，确保最终输出高分辨率且视觉准确。最后，SaveImage 和 StringConcatenate 节点管理输出和文件命名，便于无缝集成到游戏开发流程。",
     "faqItems": [
       {
         "answer": "等距图片是一种全景图像格式，能表示360度视角，常用于 VR 和游戏开发中的沉浸式环境。",
@@ -20311,7 +20117,6 @@
       "用 seedvr2_videoupscaler 节点将图片升至 4K 分辨率。",
       "用 SaveImage 节点保存最终 HDR 图片，用于你的游戏开发项目。"
     ],
-    "metaDescription": "用 ComfyUI 工作流结合 Qwen-Image 和 SeedVR2 模型，生成高质量 HDR 等距天空盒，适用于游戏开发。",
     "suggestedUseCases": [
       "为开放世界游戏创建真实天空盒。",
       "为虚拟现实体验开发沉浸式环境。",

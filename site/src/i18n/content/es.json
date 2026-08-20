@@ -5608,11 +5608,6 @@
   },
   "46a303cbccf9": {
     "description": "Genera un nuevo video alimentando a MiniMax H3 con una imagen de referencia, hasta nueve imágenes, tres videos y tres clips de audio junto con un prompt de texto, permitiendo que el modelo iguale la identidad del personaje, movimiento, cámara, voz o estilo de esas fuentes mientras produce audio estéreo nativo en una sola pasada. La salida es un solo video MP4 de hasta 2K de resolución y 24fps durante aproximadamente 15 segundos. Ideal para animación consistente de personajes, generación de video con transferencia de estilo y creación de contenido sincronizado con audio.",
-    "extendedDescription": "",
-    "faqItems": [],
-    "howToUse": [],
-    "metaDescription": "",
-    "suggestedUseCases": [],
     "title": "MiniMax H3: Referencia a Video"
   },
   "46a80518c9c6": {
@@ -9517,14 +9512,6 @@
         "answer": "Carga tu fuente con LoadVideo, pásala por GetVideoComponents para preservar fps y orden de fotogramas, y genera un mapa de bordes limpio con Canny. Aumenta la fuerza de control en Wan22FunControlToVideo si está disponible y baja CFG para reducir alucinaciones. Usar una semilla fija ayuda a la reproducibilidad.",
         "question": "¿Cómo obtengo movimiento más consistente desde un video de referencia?"
       }
-    ],
-    "howToUse": [
-      "Carga el flujo y los modelos: En Paso 1 - Cargar modelos, apunta UNETLoader a wan2.2_fun_control_5B_bf16.safetensors, VAELoader a wan2.2_vae.safetensors e inicializa CLIPLoader. Asegúrate de que ModelSamplingSD3 esté conectado a KSampler.",
-      "Elige tu modo de entrada: Para text-to-video, deja Imagen inicial y LoadVideo desconectados. Para image-to-video, añade un fotograma fuente con LoadImage (Paso 2 - Imagen inicial). Para generación controlada por video, importa un clip con LoadVideo y divide fps/fotogramas usando GetVideoComponents.",
-      "Configura la guía de control: En Paso 3 - Control de video y preprocesamiento, ajusta los umbrales del nodo Canny (bajo/alto) para obtener bordes limpios y dirige su salida a Wan22FunControlToVideo. Si no quieres guía de bordes, omite/desconecta la entrada Canny.",
-      "Redacta tus prompts: En Paso 3 - Prompt, introduce un prompt positivo descriptivo con indicaciones de movimiento y estilo, y un prompt negativo robusto para suprimir artefactos (por ejemplo, baja calidad, artefactos jpeg, dedos extra). Las salidas de CLIPTextEncode alimentan Wan22FunControlToVideo.",
-      "Configura muestreo y tiempo: En KSampler, ajusta steps y CFG (empieza con 20–30 steps, CFG 3–6) y fija una semilla para reproducibilidad. En CreateVideo (o dentro de Wan22FunControlToVideo si está disponible), establece fps (24 es típico) y el número de fotogramas/duración deseada.",
-      "Ejecuta y exporta: Ejecuta el grafo. Inspecciona PreviewImage para algunos fotogramas; si los bordes son demasiado rígidos o sueltos, ajusta los umbrales de Canny o la fuerza de control en Wan22FunControlToVideo. Cuando estés satisfecho, CreateVideo y SaveVideo escribirán tu clip final."
     ],
     "metaDescription": "Tutorial: Usa Wan 2.2 5B Fun Control en ComfyUI para text-to-video guiado por bordes e image/video-to-video con KSampler, ModelSamplingSD3 y control Canny.",
     "title": "Wan 2.2 5B Fun Control"
@@ -19595,39 +19582,6 @@
   },
   "e8099b642c9f": {
     "description": "Genera video con audio estéreo nativo directamente desde un prompt de texto usando MiniMax H3, un modelo omni-modal que sintetiza voz, efectos de sonido y música en una sola pasada. La salida es de hasta 2K de resolución, 24fps y aproximadamente 15 segundos de duración, sin necesidad de archivos de entrada — solo un prompt para una salida de video. Ideal para visualización rápida de conceptos, creación de contenido para redes sociales y narrativas sincronizadas con audio.",
-    "faqItems": [
-      {
-        "answer": "Describe el sonido explícitamente en tu prompt. Usa cues como “narrador: …” para voz en off, nombra instrumentos o géneros para música (ejemplo: “arpegios de piano suave”) y especifica ambiente o efectos (“ambiente de calle”, “transición de whoosh”). Como MiniMax H3 genera audio y visuales juntos, estos cues ayudan a mantener la sincronización y el énfasis.",
-        "question": "¿Cómo controlo el audio (voz, música, SFX) desde un prompt de texto?"
-      },
-      {
-        "answer": "Elige un aspecto que coincida con tu plataforma objetivo (ejemplo: 16:9 para horizontal) y un nivel de megapíxeles que equilibre calidad y velocidad. ResolutionSelector da dimensiones en múltiplos de 32, que el modelo y los VAEs esperan. Para borradores, prueba ~0.7–0.9 MP; para mayor calidad, sube a 1.5–2.0 MP. Resoluciones más altas tardan más en renderizar.",
-        "question": "¿Qué resolución debo elegir en ResolutionSelector?"
-      },
-      {
-        "answer": "El grafo base apunta a unos 15 segundos a 24 fps, que es lo típico del modelo. Si el nodo H3 expone duración o fps, puedes ajustarlos—pero clips más largos o frame rates no nativos pueden aumentar el tiempo de generación y reducir la consistencia temporal. Para historias largas, genera varios clips y edítalos juntos después.",
-        "question": "¿Puedo superar los ~15 segundos o cambiar el frame rate?"
-      },
-      {
-        "answer": "Asegúrate de tener los VAEs de MiniMax H3: minimax_h3_video_vae_fp16.safetensors y minimax_h3_audio_vae_fp32.safetensors (ver enlaces en la nota del canvas). Colócalos en ComfyUI/models/vae si el flujo de trabajo no los descarga automáticamente. Se recomienda una GPU moderna para tiempos de render razonables; el renderizado por CPU es posible pero mucho más lento.",
-        "question": "¿Debo instalar algo más además del flujo de trabajo?"
-      }
-    ],
-    "howToUse": [
-      "Carga el flujo de trabajo MiniMax H3: Texto a Video en ComfyUI y confirma que todos los nodos estén en verde. Si se solicita, descarga los VAEs desde los enlaces en la nota del canvas y colócalos en ComfyUI/models/vae.",
-      "Abre ResolutionSelector y elige una relación de aspecto y un objetivo de megapíxeles. Da como salida un par de ancho/alto en múltiplos de 32 para decodificación estable.",
-      "Abre el nodo generador H3 (4c314f31-ecda-4b08-ae98-faaba1bf613f) e introduce tu prompt. Incluye tanto visuales como cues de audio, por ejemplo: “Toma de dron sobre montañas con niebla al amanecer; piano suave y pájaros a lo lejos; narrador: ‘Comienza un nuevo día.’”",
-      "Opcionalmente ajusta cualquier parámetro expuesto (ejemplo: duración si está disponible, o semilla para repetibilidad). Mantén 24 fps en la mayoría de los casos para coincidir con el timing nativo del modelo.",
-      "Conecta la salida del nodo H3 a SaveVideo (ya cableado en la plantilla) y haz clic en Queue/Execute. El tiempo de generación depende de la resolución; comienza con resoluciones bajas para previsualizaciones rápidas.",
-      "Encuentra el archivo renderizado en ComfyUI/output (o tu ruta personalizada). El resultado es un solo video con audio estéreo embebido, listo para revisión o compartir."
-    ],
-    "metaDescription": "Genera un video de 15s y 24fps con audio estéreo nativo a partir de un prompt de texto en ComfyUI usando MiniMax H3. Una pasada, hasta 2K, sin entradas—solo prompt a video.",
-    "suggestedUseCases": [
-      "Reels rápidos de concepto para presentaciones o previsualización, con música y SFX alineados a la escena.",
-      "Clips y teasers para redes sociales donde la voz en off y los visuales deben coincidir sin edición manual.",
-      "Snippets explicativos de producto que combinan acción en pantalla con narración sintetizada y cues de sonido de interfaz.",
-      "Borradores de storybeats para cortometrajes, guiando el ritmo con audio ambiental y efectos de transición."
-    ],
     "title": "MiniMax H3: Texto a Video"
   },
   "e8182e8f88c4": {

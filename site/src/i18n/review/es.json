@@ -131,57 +131,8 @@
       ]
     },
     "0250a153895c": {
-      "hash": "8aea6775e56ab210ac807a9ef436ee4f",
-      "findings": [
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "major",
-          "span": "solicitud de texto",
-          "suggestion": "prompt de texto",
-          "reason": "'prompt' is rendered as 'solicitud' here but kept as 'prompt' in the metaDescription of the same entry; the ComfyUI app also keeps 'prompt' untranslated. Inconsistent terminology across the page."
-        },
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "una imagen visual de alta calidad",
-          "suggestion": "un resultado visual de alta calidad",
-          "reason": "'imagen visual' is redundant in Spanish ('visual image'); the English says 'visual output'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "transformar solicitudes de texto",
-          "suggestion": "transformar prompts de texto",
-          "reason": "Same 'prompt' rendering inconsistency as in metaDescription, which uses 'prompts'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "para su uso o compartición posterior",
-          "suggestion": "para usarla o compartirla posteriormente",
-          "reason": "'compartición' is an awkward, rarely used noun in Spanish; a verbal construction reads more naturally."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "major",
-          "span": "Introduce tu solicitud de texto descriptiva",
-          "suggestion": "Introduce tu prompt de texto descriptivo",
-          "reason": "'prompt' rendered as 'solicitud', inconsistent with the metaDescription's 'prompts' on the same page."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "major",
-          "span": "¿Qué tipo de solicitudes de texto funcionan mejor con Kling 3.0?",
-          "suggestion": "¿Qué tipo de prompts de texto funcionan mejor con Kling 3.0?",
-          "reason": "'prompt' rendered as 'solicitudes' in the FAQ while the metaDescription keeps 'prompts'; inconsistent terminology within the same entry."
-        }
-      ]
+      "hash": "6b35d3fc9a9c5f9ad7437f175ab929a1",
+      "findings": []
     },
     "0136284ecc19": {
       "hash": "a8606488c3b5afa41c440d055acf5772",
@@ -234,31 +185,31 @@
       ]
     },
     "02b3722db38c": {
-      "hash": "15b88cbcd03569071fdc971ae7b61087",
+      "hash": "c5d701a3851624a85b836f35c24fd56e",
       "findings": [
         {
-          "field": "extendedDescription",
+          "field": "howToUse",
+          "category": "context",
+          "severity": "minor",
+          "span": "produce los latents del video",
+          "suggestion": "produce los latents del vídeo",
+          "reason": "Inconsistent spelling of the media term within the entry: the title and description use \"Vídeo\"/\"vídeos\" while howToUse and FAQ use \"video\"/\"videos\". Should be unified (glossary uses Vídeo)."
+        },
+        {
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "extraerán el conditioning del audio",
+          "suggestion": "extraerán el acondicionamiento del audio",
+          "reason": "\"conditioning\" is left untranslated; the established Spanish rendering for this ComfyUI term is \"acondicionamiento\"."
+        },
+        {
+          "field": "faqItems",
           "category": "fluency",
-          "severity": "major",
-          "span": "el ritmo y la fraseo del audio",
-          "suggestion": "el ritmo y el fraseo del audio",
-          "reason": "Gender agreement error: 'fraseo' is masculine, so it must be 'el fraseo', not 'la fraseo'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
           "severity": "minor",
-          "span": "convierte una imagen de referencia y una pista de audio en un video sincronizado",
-          "suggestion": "convierte una imagen de referencia y una pista de audio en un vídeo sincronizado",
-          "reason": "Inconsistent spelling across the page: title/description/metaDescription use 'vídeo' while extendedDescription, howToUse and FAQ use 'video'. One form should be used throughout ('Vídeo' per the product glossary)."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "en el frame 0",
-          "suggestion": "en el fotograma 0",
-          "reason": "'frame' is left in English here while 'fotograma' is used elsewhere in the same paragraph, creating inconsistent terminology."
+          "span": "“sobrehornean”",
+          "suggestion": "sobreexponen / queman en exceso",
+          "reason": "\"sobrehornear\" is a coined non-word in Spanish; a native reader would expect a standard rendering of \"overbake\" in this imaging context."
         }
       ]
     },
@@ -1231,41 +1182,8 @@
       ]
     },
     "12c2481d04b4": {
-      "hash": "096ee50cf88937f3732d29b1a65d53ba",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "¿Qué influyen los ajustes de canny?",
-          "suggestion": "¿En qué influyen los ajustes de canny?",
-          "reason": "Ungrammatical question in Spanish; the verb 'influir' requires the preposition 'en' ('¿En qué influyen...?'). A native speaker would not write this."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "método de conditioning de propósito general",
-          "suggestion": "método de acondicionamiento de propósito general",
-          "reason": "'conditioning' is a listed term that must be rendered as 'acondicionamiento'; it was left untranslated."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "Los umbrales de Canny",
-          "suggestion": "Los umbrales canny",
-          "reason": "Inconsistent casing/form for 'canny' within the same entry (lowercase 'canny' elsewhere in howToUse, extendedDescription and in the same FAQ question)."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Si el cambio es demasiado fuerte o sutil",
-          "suggestion": "Si el cambio es demasiado fuerte o demasiado sutil",
-          "reason": "Omitting the second 'demasiado' weakens the parallel of 'too strong or too subtle' and reads as 'strong or subtle'."
-        }
-      ]
+      "hash": "ad373514033577f16c38f16a9059339b",
+      "findings": []
     },
     "13ba3af78782": {
       "hash": "c9a49b8ce47b03c3f5612c0a506ced6f",
@@ -1735,15 +1653,23 @@
       "findings": []
     },
     "18f288d70060": {
-      "hash": "fd670841baba52e1f15a2de7eb954e6d",
+      "hash": "3a360fe6877bccb325664a1dc0bfe0b9",
       "findings": [
         {
-          "field": "title",
-          "category": "context",
-          "severity": "major",
-          "span": "HY 3D: Topología inteligente",
-          "suggestion": "HY 3D: Smart Topology",
-          "reason": "The workflow name is translated in the title but kept in English in metaDescription and extendedDescription ('HY 3D: Smart Topology'), so the page is internally inconsistent; the workflow name should stay in English throughout."
+          "field": "extendedDescription",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "El núcleo del flujo",
+          "suggestion": "El núcleo del flujo de trabajo",
+          "reason": "'Workflow' must render as 'flujo de trabajo'; the page opens with 'El flujo de trabajo HY 3D' but later shortens it to 'flujo', creating inconsistency within the same entry."
+        },
+        {
+          "field": "description",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "Genera un modelo 3D optimizado con menos polígonos",
+          "suggestion": "Genera un modelo 3D con menos polígonos y topológicamente optimizado",
+          "reason": "The English specifies 'topologically optimized'; the translation drops the topology qualifier, which is the core feature of this workflow."
         },
         {
           "field": "suggestedUseCases",
@@ -1751,15 +1677,7 @@
           "severity": "minor",
           "span": "assets 3D",
           "suggestion": "recursos 3D",
-          "reason": "'Assets' should be rendered as 'recursos' per the required product terminology; leaving it in English is inconsistent with the rest of the localized content."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "El núcleo del flujo es el nodo TencentSmartTopologyNode",
-          "suggestion": "El núcleo del flujo de trabajo es el nodo TencentSmartTopologyNode",
-          "reason": "'Workflow' must be 'flujo de trabajo'; the text alternates between the full term and the shortened 'el flujo' (also in howToUse and faqItems), which is inconsistent."
+          "reason": "'Assets' is glossed as 'Recursos' in the product UI; leaving the English word here is inconsistent with the rest of the localized hub."
         },
         {
           "field": "faqItems",
@@ -1767,7 +1685,7 @@
           "severity": "minor",
           "span": "El flujo soporta archivos .glb y .obj",
           "suggestion": "El flujo de trabajo admite archivos .glb y .obj",
-          "reason": "'soporta' in the sense of 'supports (formats)' is an anglicism; 'admite' is the natural Spanish verb."
+          "reason": "'soportar' in the sense of 'support formats' is an anglicism; native Spanish technical writing uses 'admitir' or 'ser compatible con'."
         }
       ]
     },
@@ -2030,55 +1948,23 @@
       ]
     },
     "1f594885b9cb": {
-      "hash": "1f025ab70bc8a5ae700fc24ddebbb2b1",
+      "hash": "48134c149811718e1ef36fd0e1f007e8",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "si quieres conditioning por imagen",
-          "suggestion": "si quieres acondicionamiento por imagen",
-          "reason": "The English term 'conditioning' was left untranslated inside Spanish prose; the required translation for 'conditioning' is 'acondicionamiento'."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "aleatoriedad/seed",
-          "suggestion": "aleatoriedad/semilla",
-          "reason": "'seed' is left in English here while the FAQ translates it as 'semilla', creating inconsistent terminology across the page."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "reutiliza el mismo seed",
-          "suggestion": "reutiliza la misma semilla",
-          "reason": "Same inconsistency: 'seed' untranslated here but rendered as 'semilla' in the FAQ answer."
-        },
-        {
           "field": "description",
-          "category": "context",
+          "category": "terminology",
           "severity": "minor",
-          "span": "instrucciones de texto",
-          "suggestion": "prompts de texto",
-          "reason": "'prompt' is rendered three different ways across the page ('instrucciones', 'instrucción', 'prompt'); a single consistent term should be used, and the app uses 'prompt'."
+          "span": "Introduce instrucciones de texto",
+          "suggestion": "Introduce prompts de texto",
+          "reason": "'prompt' is kept as 'prompt' in the Spanish ComfyUI UI (e.g. 'El prompt está vacío', 'La validación del prompt falló'); rendering it as 'instrucciones' is inconsistent with the app terminology and is used throughout this entry."
         },
         {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "Grok: Video generation",
-          "suggestion": "Grok: Generación de Video",
-          "reason": "The workflow title is left in English here although the page title was translated, so the reader is told to look for a name that does not match the displayed title."
-        },
-        {
-          "field": "extendedDescription",
+          "field": "suggestedUseCases",
           "category": "fluency",
           "severity": "minor",
-          "span": "combina los visuales con el audio",
-          "suggestion": "combina los elementos visuales con el audio",
-          "reason": "'los visuales' is an anglicism; Spanish normally uses 'los elementos visuales' or 'la imagen'."
+          "span": "bloqueos de escena",
+          "suggestion": "planificación de escena",
+          "reason": "Literal rendering of 'scene blocking'; 'bloqueos de escena' is not the term used in Spanish filmmaking vocabulary."
         }
       ]
     },
@@ -2344,79 +2230,39 @@
       ]
     },
     "231992fee1a6": {
-      "hash": "28d1a39d30c4724556e415754aba4feb",
+      "hash": "9a0d4a46f66d3397273630e541b29cee",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "captions de alta calidad",
-          "suggestion": "subtítulos de alta calidad",
-          "reason": "Common noun 'captions' left untranslated; the same concept is rendered as 'subtítulo' in howToUse and FAQ, so the page is internally inconsistent."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "para generar captions o respuestas según tu instrucción",
-          "suggestion": "para generar subtítulos o respuestas según tu instrucción",
-          "reason": "'captions' left in English here while translated as 'subtítulo' in howToUse/FAQ; inconsistent terminology across the entry."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
+          "field": "howToUse",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "ideal para crear captions consistentes",
-          "suggestion": "ideal para crear subtítulos consistentes",
-          "reason": "Same untranslated term 'captions' repeated, inconsistent with the Spanish term used elsewhere on the page."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "desgloses detallados de escena, tags o incluso transcripciones tipo OCR",
-          "suggestion": "desgloses detallados de escena, etiquetas o incluso transcripciones tipo OCR",
-          "reason": "'tags' left in English although suggestedUseCases translates it as 'etiquetas'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "(como temperature o longitud máxima de salida",
-          "suggestion": "(como la temperatura o la longitud máxima de salida",
-          "reason": "Parameter name left in English while howToUse and FAQ use 'temperatura'; inconsistent within the entry."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "\"Describe this scene in one sentence\" o \"List objects with counts\"",
-          "suggestion": "\"Describe esta escena en una frase\" o \"Enumera los objetos con sus cantidades\"",
-          "reason": "Example prompts left untranslated here, while comparable example prompts in howToUse and FAQ were translated into Spanish — inconsistent treatment."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "renderiza la salida de string",
-          "suggestion": "renderiza la salida de texto (cadena)",
-          "reason": "'string' left in English; Spanish technical writing would use 'cadena' or 'texto'."
+          "span": "Proporciona un subtítulo conciso",
+          "suggestion": "Proporciona una descripción concisa",
+          "reason": "\"caption\" here means an image description/caption, not a subtitle; \"subtítulo\" suggests film subtitles."
         },
         {
           "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
           "span": "Cola/Ejecuta el flujo de trabajo",
-          "suggestion": "Pon en cola/Ejecuta el flujo de trabajo",
-          "reason": "'Cola' is a noun and does not read as an imperative verb parallel to 'Ejecuta'; the mixed pair is ungrammatical."
+          "suggestion": "Encola/Ejecuta el flujo de trabajo",
+          "reason": "\"Cola\" is a noun used where a verb is required; reads ungrammatically as an imperative."
         },
         {
-          "field": "faqItems",
+          "field": "suggestedUseCases",
           "category": "fluency",
-          "severity": "major",
-          "span": "Muchos setups cargan pesos de modelo locales",
-          "suggestion": "Muchas configuraciones cargan pesos de modelo locales",
-          "reason": "'setups' is an untranslated English noun that a native Spanish speaker would not write in this context."
+          "severity": "minor",
+          "span": "captions SEO",
+          "suggestion": "descripciones de imagen optimizadas para SEO",
+          "reason": "Untranslated English \"captions\" left in Spanish text; inconsistent with the rest of the entry."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "Inicios de captions para redes sociales",
+          "suggestion": "Ideas iniciales de textos para redes sociales",
+          "reason": "Anglicism \"captions\" retained without need; awkward phrasing in Spanish."
         }
       ]
     },
@@ -2601,39 +2447,23 @@
       ]
     },
     "268307c5793e": {
-      "hash": "4b382ea2a3a96e0de63a33bfddef2bff",
+      "hash": "1d21bc5ffa0f6be5815349686a968c41",
       "findings": [
         {
-          "field": "title",
-          "category": "fluency",
-          "severity": "major",
-          "span": "GIMM Interpolación de fotogramas",
-          "suggestion": "Interpolación de fotogramas GIMM",
-          "reason": "Spanish word order requires the proper-noun modifier after the noun phrase; the current form reads like untranslated English syntax in a page title."
+          "field": "extendedDescription",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "Este flujo realiza interpolación de fotogramas",
+          "suggestion": "Este flujo de trabajo realiza interpolación de fotogramas",
+          "reason": "'Workflow' must be rendered as 'flujo de trabajo'; the howToUse section uses 'flujo de trabajo' while extendedDescription and the FAQ use the shortened 'flujo', creating inconsistency across the page."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "VHS_LoadVideo ingresa tu clip fuente",
-          "suggestion": "VHS_LoadVideo carga tu clip fuente",
-          "reason": "'ingresa' means 'enters/deposits', not 'ingests'; 'carga' conveys the source-loading action correctly."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "resalta la regla clave de tiempo",
-          "suggestion": "detalla la regla clave de tiempo",
-          "reason": "English 'spells out' means states explicitly; 'resalta' (highlights) shifts the meaning."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "context",
-          "severity": "minor",
-          "span": "Este flujo realiza",
-          "suggestion": "Este flujo de trabajo realiza",
-          "reason": "Inconsistent with the required rendering 'Workflow → Flujo de trabajo' used in howToUse in the same entry."
+          "suggestion": "VHS_LoadVideo carga (ingesta) tu clip fuente",
+          "reason": "'ingests' means loads/takes in the clip; 'ingresa' in Spanish means 'enters', which reverses the direction of the action and reads oddly."
         },
         {
           "field": "howToUse",
@@ -2641,7 +2471,7 @@
           "severity": "minor",
           "span": "Inspecciona el video de salida por suavidad y artefactos",
           "suggestion": "Inspecciona el video de salida en busca de suavidad y artefactos",
-          "reason": "Literal calque of English 'inspect for'; 'por' is not idiomatic here."
+          "reason": "Anglicism: 'inspeccionar por' is not idiomatic Spanish for 'inspect for'."
         },
         {
           "field": "faqItems",
@@ -2649,7 +2479,7 @@
           "severity": "minor",
           "span": "soporta paso de audio",
           "suggestion": "admite passthrough de audio",
-          "reason": "Same concept is rendered 'passthrough de audio' in howToUse; the entry should use one consistent term."
+          "reason": "'audio passthrough' is translated as 'passthrough de audio' in howToUse but as 'paso de audio' here; inconsistent terminology within the same page."
         }
       ]
     },
@@ -2716,31 +2546,15 @@
       ]
     },
     "29633c85694f": {
-      "hash": "7a6d422dbed19c18afbc7fc9bc37f959",
+      "hash": "6794059988ed4fd86d55a69d6d9d3bf6",
       "findings": [
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "major",
-          "span": "superpone texto",
-          "suggestion": "superpón texto",
-          "reason": "Verb mood mismatch: the sentence starts with the imperative 'Sube' but 'superpone' is indicative third person; the imperative form is 'superpón'."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "de manera sencilla",
-          "suggestion": "de manera fluida / sin costuras",
-          "reason": "'seamlessly' refers to a smooth, seamless result, not to being 'easy/simple' ('sencilla')."
-        },
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "cartel publicitario",
-          "suggestion": "cartelera",
-          "reason": "'billboard' is rendered as 'cartel publicitario' here but as 'cartelera' in metaDescription, extendedDescription, howToUse and FAQ; inconsistent terminology across the same page."
+          "span": "superponer texto de manera sencilla",
+          "suggestion": "superponer texto de forma fluida/integrada",
+          "reason": "'seamlessly' means without visible seams/smoothly, not 'easily' (de manera sencilla)."
         }
       ]
     },
@@ -4289,47 +4103,31 @@
       ]
     },
     "44d156cf2723": {
-      "hash": "6f33eef8a6eb7d8515d39a9f945ea929",
+      "hash": "921ae9fad3b47b6cf1762edfe41c5a7f",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "reluminar escenas",
-          "suggestion": "reiluminar escenas",
-          "reason": "'reluminar' is not a Spanish word; the correct verb for 'relight' is 'reiluminar'."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "Reluminar una escena",
-          "suggestion": "Reiluminar una escena",
-          "reason": "'Reluminar' is not a valid Spanish verb; should be 'Reiluminar' (relight)."
-        },
         {
           "field": "description",
           "category": "fluency",
           "severity": "minor",
-          "span": "un alfa mate",
-          "suggestion": "un mate alfa",
-          "reason": "English word order calque; in Spanish the adjective/qualifier follows the noun ('mate alfa')."
+          "span": "un alfa mate para composición",
+          "suggestion": "un mate alfa para composición",
+          "reason": "'alfa mate' uses English adjective-noun order; Spanish requires 'mate alfa' (or 'matte alfa'). Same issue recurs in howToUse and faqItems."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "igualar el aspecto del video suele dar resultados más coherentes",
+          "suggestion": "igualar la relación de aspecto del video suele dar resultados más coherentes",
+          "reason": "'aspect ratio' rendered as 'el aspecto', which reads as 'the look/appearance' rather than the numeric aspect ratio."
         },
         {
           "field": "faqItems",
           "category": "context",
           "severity": "minor",
-          "span": "la máscara interna",
-          "suggestion": "el mate interno",
-          "reason": "Inconsistent terminology: 'matte' is rendered as 'mate' elsewhere in the entry but as 'máscara' here, which also conflicts with 'masked/unmasked regions' (enmascaradas)."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "mantenerte bajo el límite recomendado",
-          "suggestion": "mantenerte por debajo del límite recomendado",
-          "reason": "'bajo el límite' is a calque of 'under the limit'; natural Spanish is 'por debajo del límite'."
+          "span": "para que la máscara interna enfoque las regiones correctas",
+          "suggestion": "para que el mate interno se enfoque en las regiones correctas",
+          "reason": "'internal matte' is rendered as 'máscara' (mask) here while 'matte' is translated as 'mate' everywhere else in the page; inconsistent terminology for the same concept."
         },
         {
           "field": "howToUse",
@@ -4337,15 +4135,7 @@
           "severity": "minor",
           "span": "Carga el JSON del flujo en ComfyUI",
           "suggestion": "Carga el JSON del flujo de trabajo en ComfyUI",
-          "reason": "'Workflow' must render as 'flujo de trabajo' per the required product terminology; the shortened 'flujo' is used repeatedly."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Si tu clip es muy largo",
-          "suggestion": "Si tu clip es demasiado largo",
-          "reason": "'too long' expresses excess ('demasiado'), not just a high degree ('muy')."
+          "reason": "Product-UI term 'Workflow' must be 'flujo de trabajo'; shortened to 'flujo' here and in 'Ejecuta el flujo' / 'El flujo está ajustado'."
         }
       ]
     },
@@ -4421,7 +4211,7 @@
       ]
     },
     "46a303cbccf9": {
-      "hash": "06dd399248aa9cda5048b2ac60022971",
+      "hash": "665dbf6674ada73850a4b8ba642927e3",
       "findings": []
     },
     "45c0ce6bcf2e": {
@@ -5296,71 +5086,15 @@
       ]
     },
     "50199f76fe74": {
-      "hash": "85d4d49f427d582cb2fc83aa8c9c6d0f",
+      "hash": "8e9a5b0c9af3437af5f8ed62971632bb",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "un Subgraph",
-          "suggestion": "un subgrafo",
-          "reason": "'Subgraph' is a ComfyUI UI term that must be translated as 'subgrafo' in Spanish per the required glossary; it is not a protected proper noun."
-        },
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "con ilustración + reiluminación LoRAs",
-          "suggestion": "con LoRAs de ilustración + reiluminación",
-          "reason": "English-style pre-modifier order; Spanish requires the noun 'LoRAs' first with a 'de' complement. A native speaker would not write this."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "cambiar el conditioning",
-          "suggestion": "cambiar el acondicionamiento",
-          "reason": "'conditioning' is a required product-UI term that must be rendered as 'acondicionamiento'."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "usa una ilustración LoRA",
-          "suggestion": "usa un LoRA de ilustración",
-          "reason": "Incorrect Spanish noun-modifier order and gender agreement; should be 'un LoRA de ilustración'."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "reduce la intensidad de ilustración LoRA",
-          "suggestion": "reduce la intensidad del LoRA de ilustración",
-          "reason": "English word order carried over; the phrase currently reads as 'illustration strength LoRA' and is ungrammatical in Spanish."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "Baja la intensidad de reiluminación LoRA",
-          "suggestion": "Baja la intensidad del LoRA de reiluminación",
-          "reason": "Same reversed modifier order; ungrammatical in Spanish."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "confía más en la reiluminación",
-          "suggestion": "confía más en la intensidad de reiluminación",
-          "reason": "Omits 'strength' from 'rely more on relight strength', losing the reference to the LoRA weight parameter."
-        },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "crea frames de personaje correctamente iluminados antes de animar",
-          "suggestion": "crea fotogramas de personaje fieles al modelo y correctamente iluminados antes de pasar a la animación",
-          "reason": "Omits 'on-model' from the English source, and leaves 'frames' untranslated where 'fotogramas' is the established Spanish term."
+          "suggestion": "crea fotogramas de personaje fieles al diseño y correctamente iluminados antes de pasar a la animación",
+          "reason": "The qualifier 'on-model' (character faithful to the original design) is omitted from the translation."
         }
       ]
     },
@@ -5531,55 +5265,23 @@
       ]
     },
     "558cc012978d": {
-      "hash": "205d415c021301201c6acfa10b7bb52b",
+      "hash": "a06bf3c5d206ed7cf19c206561b17aa6",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "usando un LTX 2.3 Video-a-Video LoRA",
-          "suggestion": "usando un LoRA de LTX 2.3 Video-a-Video",
-          "reason": "English noun-phrase order retained; Spanish requires the head noun first ('un LoRA de ...'). Reads as unidiomatic calque."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "major",
-          "span": "selecciona el LTX 2.3 LoRA",
-          "suggestion": "selecciona el LoRA de LTX 2.3",
-          "reason": "Same English modifier-before-noun calque; a native speaker would write 'el LoRA de LTX 2.3'."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Carga el flujo en ComfyUI",
-          "suggestion": "Carga el flujo de trabajo en ComfyUI",
-          "reason": "'Workflow' must be rendered 'flujo de trabajo' (as done in extendedDescription); shortening to 'flujo' is inconsistent with the rest of the page and the required UI term."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "¿Este flujo mantiene el audio original?",
-          "suggestion": "¿Este flujo de trabajo mantiene el audio original?",
-          "reason": "'workflow' should be 'flujo de trabajo' consistently across the page."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "una cadena repetible y precisa",
-          "suggestion": "una cadena repetible y precisa a nivel de fotograma",
-          "reason": "'frame-accurate' is reduced to a generic 'precisa', losing the specific technical claim."
-        },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "donde la compresión oculta detalles",
-          "suggestion": "donde los artefactos de compresión ocultan detalles",
-          "reason": "Omits 'artifacts' from 'compression artifacts obscure detail'."
+          "span": "Pre-restauración antes de la corrección de color para obtener una base más limpia.",
+          "suggestion": "Pasada de pre-restauración antes de la corrección de color para ofrecer una base más limpia para el acabado final.",
+          "reason": "Omits 'pass' and the qualifier 'for finishing' (final post-production stage) present in the English source."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "mezcla el audio original con ffmpeg o tu editor de video",
+          "suggestion": "multiplexa (mux) el audio original de nuevo con ffmpeg o tu editor no lineal (NLE)",
+          "reason": "'mux' means to multiplex/remux the audio track back into the container, not to 'mix' (mezclar) audio; also 'back in' is lost."
         }
       ]
     },
@@ -5720,41 +5422,8 @@
       ]
     },
     "585c7006af9f": {
-      "hash": "a654e3a84ca238b14e4617cfe6d55e62",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "el flujo Wan ATI Motion Control",
-          "suggestion": "el flujo de trabajo Wan ATI Motion Control",
-          "reason": "The product-UI term 'Workflow' must be rendered as 'Flujo de trabajo'; 'flujo' alone deviates from the required ComfyUI app terminology."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "El flujo 'Wan ATI Motion Control' en ComfyUI",
-          "suggestion": "El flujo de trabajo 'Wan ATI Motion Control' en ComfyUI",
-          "reason": "'Workflow' must be translated as 'Flujo de trabajo' per glossary; the shortened 'flujo' is used throughout this field (also 'Este flujo aprovecha', 'El flujo integra', 'este flujo utiliza', 'El flujo es especialmente útil', 'este flujo garantiza')."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Carga el flujo Wan ATI Motion Control en ComfyUI.",
-          "suggestion": "Carga el flujo de trabajo Wan ATI Motion Control en ComfyUI.",
-          "reason": "Required glossary term 'Workflow → Flujo de trabajo' not used; also 'Ejecuta el flujo' later in the same list."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "el flujo Wan ATI Motion Control es apto para edición profesional",
-          "suggestion": "el flujo de trabajo Wan ATI Motion Control es apto para edición profesional",
-          "reason": "Glossary requires 'Flujo de trabajo' for 'workflow'; the question in the same item also uses 'este flujo'."
-        }
-      ]
+      "hash": "605dcb3b7185c5aa9e2706748dfdc4e3",
+      "findings": []
     },
     "5652fbe7f479": {
       "hash": "a70d596bdcdf54fd9ae8136754b19c12",
@@ -5798,47 +5467,31 @@
       "findings": []
     },
     "5931e9bdf9db": {
-      "hash": "95b80a543a5acde583f1a259ec7601e0",
+      "hash": "12ffbef0ea6bf2e5b067b1085527f0d2",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "el flujo Video Restyle de ComfyUI",
-          "suggestion": "el flujo de trabajo Video Restyle de ComfyUI",
-          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the required product-UI terminology; the shortened 'flujo' is used here (and in several other fields), while extendedDescription opens with the correct 'flujo de trabajo', creating inconsistency across the page."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "El flujo incorpora varios nodos personalizados",
-          "suggestion": "El flujo de trabajo incorpora varios nodos personalizados",
-          "reason": "Same shortened rendering of 'workflow'; should consistently be 'flujo de trabajo' as in the first sentence."
-        },
-        {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "Video Restyle",
-          "suggestion": "Use one consistent rendering of the workflow name across all fields (e.g. keep 'Video Restyle' everywhere, or use the same translated name everywhere)",
-          "reason": "The workflow name is left in English here but translated as 'Restilizar Video' in extendedDescription and howToUse, so the same workflow is referred to by two different names on one page."
-        },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "usando técnicas como CannyEdgePreprocessor",
-          "suggestion": "usando técnicas de detección de bordes como CannyEdgePreprocessor",
-          "reason": "Omits 'edge detection' from the English source, losing the contrast with the depth estimation option mentioned next."
+          "span": "El video se preprocesa usando técnicas como CannyEdgePreprocessor o estimación de profundidad con DepthAnything_V2.",
+          "suggestion": "El video se preprocesa usando técnicas de detección de bordes como CannyEdgePreprocessor o estimación de profundidad con DepthAnything_V2.",
+          "reason": "The English specifies 'edge detection techniques'; the translation omits 'edge detection', losing the contrast with 'depth estimation'."
         },
         {
           "field": "extendedDescription",
           "category": "fluency",
           "severity": "minor",
-          "span": "el restyling de video",
-          "suggestion": "el reestilizado de video",
-          "reason": "Untranslated English gerund 'restyling' clashes with the translated term used elsewhere in the same entry ('Restilizar Video', 'transferencia de estilo')."
+          "span": "en el restyling de video",
+          "suggestion": "en el reestilizado de video",
+          "reason": "Untranslated English gerund 'restyling' is inconsistent with the earlier rendering 'Restilizar Video' and reads as an unnecessary anglicism."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "El flujo es especialmente útil",
+          "suggestion": "El flujo de trabajo es especialmente útil",
+          "reason": "Product-UI term 'Workflow' must be rendered 'Flujo de trabajo'; the text shortens it to 'flujo' after the first mention, inconsistent with the required term."
         }
       ]
     },
@@ -7534,47 +7187,31 @@
       ]
     },
     "7016f027bcf1": {
-      "hash": "6e1b576e0def5abdf83cb20a57fef908",
+      "hash": "ea21739170882503b89c4d3a3fb714d3",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "interpolación óptica frágil",
-          "suggestion": "flujo óptico frágil",
-          "reason": "'Optical flow' is a specific technical term rendered in Spanish as 'flujo óptico'; 'interpolación óptica' invents a different concept (interpolation) not stated in the English."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "Como referencia, 640×640 usa aproximadamente el 84% de VRAM",
-          "suggestion": "Como referencia según las notas del autor, 640×640 usa aproximadamente el 84% de VRAM",
-          "reason": "Omits 'from the author's notes', dropping the source attribution present in the English."
+          "suggestion": "Como referencia de las notas del autor, 640×640 usa aproximadamente el 84% de VRAM",
+          "reason": "Omits \"from the author's notes\", dropping the attribution present in the English source."
         },
         {
-          "field": "faqItems",
-          "category": "terminology",
+          "field": "howToUse",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "El flujo usa CLIPLoader",
-          "suggestion": "El flujo de trabajo usa CLIPLoader",
-          "reason": "'Workflow' must be rendered 'flujo de trabajo' per the product glossary; the shortened 'el flujo' is inconsistent with the rest of the page."
+          "span": "Si usas el codificador de texto UMT5 XXL FP8 scaled",
+          "suggestion": "Si usas el codificador de texto UMT5 XXL FP8 scaled proporcionado",
+          "reason": "Omits \"provided\", which specifies the encoder shipped with the workflow rather than any UMT5 encoder."
         },
         {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
-          "span": "el LoRA de 4 pasos lightning",
-          "suggestion": "el LoRA lightning de 4 pasos",
-          "reason": "Awkward word order; the modifier 'lightning' is stranded after the numeral phrase in Spanish."
-        },
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "definiendo cuadros inicial y final",
-          "suggestion": "definiendo los cuadros inicial y final",
-          "reason": "Missing definite article; a native speaker would include 'los' here."
+          "span": "En Paso 2.1 y 2.2",
+          "suggestion": "En los Pasos 2.1 y 2.2",
+          "reason": "Missing definite article; a native speaker would write \"En los Pasos 2.1 y 2.2\"."
         }
       ]
     },
@@ -7832,33 +7469,8 @@
       ]
     },
     "736ab92b893a": {
-      "hash": "30ef86158f9abe3fbff579508f583a61",
-      "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "Bloquea rápidamente movimiento de cámara y personajes desde texto",
-          "suggestion": "Esboza rápidamente el movimiento de cámara y de los personajes a partir de texto",
-          "reason": "'Block out' here means to rough out/sketch the motion; 'Bloquea' is a false friend that suggests blocking/preventing motion, reversing the intended meaning."
-        },
-        {
-          "field": "howToUse",
-          "category": "context",
-          "severity": "minor",
-          "span": "deja Imagen inicial y LoadVideo desconectados",
-          "suggestion": "deja Start_image y LoadVideo desconectados",
-          "reason": "Start_image is a literal node input name in the workflow; translating it while leaving LoadVideo/LoadImage in English is inconsistent and makes the field hard to locate in the UI."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "Mejora la calidad manteniendo escenas simples",
-          "suggestion": "Mejora la calidad percibida manteniendo escenas simples",
-          "reason": "Omits 'perceived' from 'Improve perceived quality', which softens the original claim about apparent rather than actual quality."
-        }
-      ]
+      "hash": "1ffcf784be339cfa982f57643f5402b7",
+      "findings": []
     },
     "770640dfddef": {
       "hash": "53ac5fc7bfed51146faef6d55d276f60",
@@ -8318,55 +7930,39 @@
       ]
     },
     "7dca0438edf4": {
-      "hash": "eba2b662bb4cb904f0bcda79449c0ba0",
+      "hash": "7024079a58be712d7555acbc880ab02e",
       "findings": [
         {
-          "field": "howToUse",
+          "field": "description",
           "category": "accuracy",
-          "severity": "major",
-          "span": "ángulo (bajo/alto/ojo)",
-          "suggestion": "ángulo (bajo/alto/a nivel de los ojos)",
-          "reason": "'eye-level' is rendered as the single word 'ojo' (eye), which is not a camera-angle term in Spanish and loses the meaning of the English cue."
+          "severity": "minor",
+          "span": "en los modelos principales",
+          "suggestion": "con los principales modelos",
+          "reason": "'across top models' means using several leading models; 'en los modelos principales' is ambiguous/awkward, though meaning is largely preserved."
         },
         {
           "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "pistas de distancia focal",
-          "suggestion": "indicaciones de distancia focal",
-          "reason": "'cues' rendered as 'pistas' (clues/tracks) reads oddly in a filmmaking/prompting context; 'indicaciones' is the natural term."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Estos nodos API consumen créditos",
-          "suggestion": "Estos nodos de socios de API consumen créditos",
-          "reason": "'API partner nodes' drops 'partner'; the product term is 'Nodos de socios', and the extendedDescription uses 'socios API', creating inconsistency within the page."
-        },
-        {
-          "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "prueba tono, ritmo y encuadre",
-          "suggestion": "haz pruebas A/B de tono, ritmo y encuadre",
-          "reason": "The 'A/B test' notion from the English is omitted, weakening the stated use case."
-        },
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "bloquear una toma",
-          "suggestion": "planificar la puesta en escena de una toma",
-          "reason": "'block a shot' is filmmaking jargon for staging; 'bloquear' reads as 'to obstruct/lock' in Spanish and may confuse readers."
+          "span": "múltiples videos pulidos",
+          "suggestion": "múltiples tomas de video pulidas",
+          "reason": "Omits 'takes' (tomas), which is a key concept repeated throughout the entry (director-style takes)."
         },
         {
           "field": "extendedDescription",
-          "category": "context",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "El Flujo de Fotograma de Ajuste",
-          "suggestion": "El flujo de trabajo Adjustment Frame",
-          "reason": "The workflow's proper name 'Adjustment Frame Workflow' is translated word-for-word, so users cannot match it to the template name shown in the app."
+          "span": "en diferentes modelos",
+          "suggestion": "en diferentes backends de modelos",
+          "reason": "'model backends' is rendered simply as 'modelos', dropping the backend notion used later ('backend de video elegido')."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "hasta que tu fotograma y ángulo estén listos",
+          "suggestion": "hasta que tu fotograma fijo y ángulo de cámara estén fijados",
+          "reason": "This span is in extendedDescription-like FAQ wording; 'locked' means fixed/locked in, not merely 'listos' (ready). (Appears in faqItems answer.)"
         }
       ]
     },
@@ -8529,23 +8125,15 @@
       ]
     },
     "8357db8ead93": {
-      "hash": "c394e490ea06ed507b5a1002ac4cbf4e",
+      "hash": "b5410f951b827c7e3b1965c0dacb961c",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Ejecuta el flujo para generar y guardar tu video UGC.",
-          "suggestion": "Ejecuta el flujo de trabajo para generar y guardar tu video UGC.",
-          "reason": "\"Workflow\" must be rendered as \"flujo de trabajo\"; the shortened \"flujo\" also contradicts step 1 of the same list, which correctly uses \"flujo de trabajo\"."
-        },
         {
           "field": "faqItems",
           "category": "terminology",
           "severity": "minor",
-          "span": "Sí, este flujo es versátil",
-          "suggestion": "Sí, este flujo de trabajo es versátil",
-          "reason": "\"Workflow\" is required to be \"flujo de trabajo\"; the FAQ repeatedly shortens it to \"flujo\", inconsistent with the rest of the page."
+          "span": "este flujo es versátil",
+          "suggestion": "este flujo de trabajo es versátil",
+          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the product-UI glossary; the shortened 'flujo' is used in three FAQ answers/questions ('este flujo', 'El flujo está diseñado', 'usar este flujo')."
         }
       ]
     },
@@ -10643,57 +10231,8 @@
       ]
     },
     "a084de008c94": {
-      "hash": "41bb6fc94406d21789a340b3500a53b5",
-      "findings": [
-        {
-          "field": "metaDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "el flujo Wan2.6",
-          "suggestion": "el flujo de trabajo Wan2.6",
-          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the required product-UI terminology; 'flujo' alone is incomplete and inconsistent with the app."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Carga tu imagen en el flujo usando el nodo 'LoadImage'.",
-          "suggestion": "Carga tu imagen en el flujo de trabajo usando el nodo 'LoadImage'.",
-          "reason": "'Workflow' must be translated as 'flujo de trabajo' (required UI term)."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Ejecuta el flujo para procesar la imagen y generar el video.",
-          "suggestion": "Ejecuta el flujo de trabajo para procesar la imagen y generar el video.",
-          "reason": "'Workflow' must be translated as 'flujo de trabajo' (required UI term)."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "¿Qué tipo de imágenes funcionan mejor con este flujo?",
-          "suggestion": "¿Qué tipo de imágenes funcionan mejor con este flujo de trabajo?",
-          "reason": "'Workflow' must be translated as 'flujo de trabajo' (required UI term); used inconsistently as 'flujo' throughout the entry."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "El flujo soporta salidas de video de hasta 1080P",
-          "suggestion": "El flujo de trabajo admite salidas de video de hasta 1080P",
-          "reason": "'Workflow' must be translated as 'flujo de trabajo' (required UI term)."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "imágenes de productos estáticos",
-          "suggestion": "imágenes estáticas de productos",
-          "reason": "The adjective attaches to 'productos' instead of 'imágenes'; the English means static images of products."
-        }
-      ]
+      "hash": "fa132387b9e488d80229ffc56cb3bef3",
+      "findings": []
     },
     "a0d7f0c8aa8c": {
       "hash": "210cf215e43d2948db921123dc3bb032",
@@ -11490,25 +11029,8 @@
       ]
     },
     "ad8614720882": {
-      "hash": "915c328cfcbf500b5222fc46dc5a64a7",
-      "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "major",
-          "span": "'Restilizador en Bucle'",
-          "suggestion": "'Looped Restyler'",
-          "reason": "The workflow's proper name is translated here but kept in English in metaDescription, creating an inconsistent name for the same workflow on one page; workflow template names should remain in English."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Carga el flujo de trabajo 'Restilizador en Bucle' en ComfyUI.",
-          "suggestion": "Carga el flujo de trabajo 'Looped Restyler' en ComfyUI.",
-          "reason": "Same workflow proper name translated inconsistently with metaDescription, where it stays 'Looped Restyler'."
-        }
-      ]
+      "hash": "2071aca6639ff2b241db2320c9f8fdfd",
+      "findings": []
     },
     "aeb71e383642": {
       "hash": "45eea823f38410893ac94f09bc0dd161",
@@ -11627,15 +11149,15 @@
       ]
     },
     "aeb81743ddf7": {
-      "hash": "d3dd17cf835afcc5da02af3e5d49c959",
+      "hash": "91acb7a2e28a416d96fc6060a5acdd16",
       "findings": [
         {
-          "field": "title",
+          "field": "extendedDescription",
           "category": "terminology",
-          "severity": "major",
-          "span": "Flujo de Contact Sheet",
-          "suggestion": "Flujo de trabajo de Contact Sheet",
-          "reason": "The product-UI term 'Workflow' must be rendered as 'Flujo de trabajo'; the title shortens it to 'Flujo', which is also inconsistent with 'flujo de trabajo' used in the extended description."
+          "severity": "minor",
+          "span": "tasa de fotogramas",
+          "suggestion": "frecuencia de cuadros",
+          "reason": "'Frame Rate' has a required app translation ('Frecuencia de cuadros'); using a different rendering breaks consistency with the ComfyUI UI."
         }
       ]
     },
@@ -11778,31 +11300,15 @@
       ]
     },
     "b34841f6789c": {
-      "hash": "978e97c896685de69e3468a16e210295",
+      "hash": "65c70d9b53aea488a777914d3418e2d6",
       "findings": [
         {
           "field": "metaDescription",
           "category": "fluency",
           "severity": "minor",
           "span": "Genera video de texto a video de 5–15s",
-          "suggestion": "Genera videos de 5–15 s a partir de texto",
-          "reason": "Redundant phrasing: 'video de texto a video' repeats 'video' awkwardly; the English is simply 'Generate 5–15s text-to-video'."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "movimientos de cámara y bloqueos",
-          "suggestion": "movimientos de cámara y puesta en escena",
-          "reason": "'blocking' is a filmmaking term for actor/camera staging; 'bloqueos' means 'blockages/obstructions' and conveys the wrong meaning."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Explicativos educativos",
-          "suggestion": "Videos explicativos educativos",
-          "reason": "'Explicativos' used as a standalone noun is unnatural in Spanish; a head noun such as 'videos' is needed."
+          "suggestion": "Genera video a partir de texto de 5–15 s",
+          "reason": "Redundant phrasing: 'video de texto a video' repeats 'video' awkwardly; a native speaker would not write this."
         }
       ]
     },
@@ -12563,25 +12069,8 @@
       ]
     },
     "c046d6c94bd1": {
-      "hash": "4c98bafb3db2049f2edbe45ba106dc01",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "generar subtítulos y variaciones precisas",
-          "suggestion": "generar descripciones y variaciones precisas",
-          "reason": "'captions' here refers to image descriptions/prompts generated by the model, not video subtitles; 'subtítulos' means subtitles and misleads the reader."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Este flujo está optimizado",
-          "suggestion": "Este flujo de trabajo está optimizado",
-          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the required product-UI terminology; 'flujo' alone is used repeatedly in the FAQ."
-        }
-      ]
+      "hash": "f597e2586d043d1057cc3e9d029cfdbe",
+      "findings": []
     },
     "c0a547f8fee6": {
       "hash": "cc2d0bd64a5d6ac816565eabab99f9df",
@@ -12902,15 +12391,15 @@
       "findings": []
     },
     "c2c4b45b7df5": {
-      "hash": "2d85e345feb12168b19738f8bb125f04",
+      "hash": "df1061c366bd2f1e8621e54682889913",
       "findings": [
         {
-          "field": "suggestedUseCases",
+          "field": "extendedDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "sobre el mismo bloqueo",
-          "suggestion": "sobre la misma puesta en escena",
-          "reason": "'blocking' (film/stage term for actor positioning) is mistranslated as 'bloqueo', which means 'blockage' in Spanish; the same concept was correctly rendered as 'puesta en escena' elsewhere in the entry, so this is also inconsistent."
+          "severity": "minor",
+          "span": "el modelo optimizado FP8",
+          "suggestion": "el modelo optimizado FP8 escalado (FP8-scaled)",
+          "reason": "English says \"FP8-scaled model\"; the qualifier \"scaled\" (part of the checkpoint's precision naming) is dropped."
         },
         {
           "field": "extendedDescription",
@@ -12918,23 +12407,7 @@
           "severity": "minor",
           "span": "el muestreador y el schedule",
           "suggestion": "el muestreador y la programación (schedule)",
-          "reason": "Untranslated English word 'schedule' left inline in Spanish prose; it is not a protected proper noun."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "el modelo optimizado FP8",
-          "suggestion": "el modelo optimizado con escalado FP8 (FP8-scaled)",
-          "reason": "The English 'FP8-scaled model' specifies scaling; the translation drops 'scaled', losing a technical detail that matches the checkpoint name."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "reanexando audio",
-          "suggestion": "volviendo a adjuntar el audio",
-          "reason": "'reanexando' is not idiomatic Spanish for 'reattaching' in this context."
+          "reason": "Untranslated English word \"schedule\" left in Spanish prose; inconsistent with the rest of the text which localizes technical prose terms."
         }
       ]
     },
@@ -13263,47 +12736,23 @@
       ]
     },
     "cc23c187984a": {
-      "hash": "966c521bf0a5961de97ed705ca5585d5",
+      "hash": "4f650e19a920675e14715284da85e64d",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "resultados profesionales y sin cortes",
-          "suggestion": "resultados profesionales e impecables",
-          "reason": "'sin cortes' means 'without cuts' (used for uninterrupted video/audio); it does not convey 'seamless' in the sense of flawless image compositing. A native speaker would write 'impecables', 'naturales' or 'sin costuras'."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "una composición y relighting sin cortes",
-          "suggestion": "una composición y un relighting impecables",
-          "reason": "Same mistranslation of 'seamless': 'sin cortes' = 'without cuts', wrong collocation for compositing quality."
-        },
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "relumina",
-          "suggestion": "reilumina",
-          "reason": "'relumina' (from 'relumbrar', to shine/glare) is not the verb for relighting; the correct Spanish coinage is 'reiluminar'."
-        },
         {
           "field": "extendedDescription",
           "category": "fluency",
           "severity": "minor",
-          "span": "reluminar",
-          "suggestion": "reiluminar",
-          "reason": "'reluminar' is not a Spanish verb; 'reiluminar' is the correct form."
+          "span": "reluminar inteligentemente",
+          "suggestion": "reiluminar inteligentemente",
+          "reason": "'reluminar' is not a standard Spanish verb; the correct form for 'relight' is 'reiluminar' (or 'volver a iluminar')."
         },
         {
-          "field": "title",
-          "category": "context",
+          "field": "howToUse",
+          "category": "fluency",
           "severity": "minor",
-          "span": "Relighting",
-          "suggestion": "Reiluminar / Reiluminación",
-          "reason": "The title keeps the English 'Relighting' while the body alternates between 'relighting' and 'reluminar/relumina', making the page terminologically inconsistent; one rendering should be used throughout."
+          "span": "componer y reluminar",
+          "suggestion": "componer y reiluminar",
+          "reason": "'reluminar' is not a standard Spanish verb; 'reiluminar' is the correct form, and it should match the term used elsewhere on the page."
         }
       ]
     },
@@ -13485,39 +12934,15 @@
       ]
     },
     "cd398cebf8f2": {
-      "hash": "161d6c5436714eca1b61aaa7ed216cd4",
+      "hash": "4bcf35f018bb316533dc5f28b31453fb",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "para generar el discurso",
-          "suggestion": "para generar el habla / la voz",
-          "reason": "'discurso' means an oration/speech address, not synthesized speech (TTS output). Mistranslates 'generate speech'."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "Encuentra el discurso generado guardado como archivo MP3",
-          "suggestion": "Encuentra el audio de voz generado guardado como archivo MP3",
-          "reason": "'discurso' is the wrong sense of 'speech' for TTS output; should refer to generated speech audio."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Ejecuta el flujo para procesar el audio",
-          "suggestion": "Ejecuta el flujo de trabajo para procesar el audio",
-          "reason": "'Workflow' must be rendered as 'flujo de trabajo'; shortened to 'flujo' here while the previous step uses the full term, creating inconsistency."
-        },
         {
           "field": "faqItems",
           "category": "terminology",
           "severity": "minor",
           "span": "¿Puedo usar este flujo para proyectos comerciales?",
           "suggestion": "¿Puedo usar este flujo de trabajo para proyectos comerciales?",
-          "reason": "'workflow' should be 'flujo de trabajo' consistently across the page."
+          "reason": "'workflow' must be rendered as 'flujo de trabajo' per the required UI terminology; 'flujo' alone is incomplete and inconsistent."
         },
         {
           "field": "faqItems",
@@ -13525,7 +12950,7 @@
           "severity": "minor",
           "span": "El flujo puede admitir varios idiomas",
           "suggestion": "El flujo de trabajo puede admitir varios idiomas",
-          "reason": "'workflow' should be 'flujo de trabajo' consistently across the page."
+          "reason": "'workflow' must be rendered as 'flujo de trabajo' per the required UI terminology."
         },
         {
           "field": "faqItems",
@@ -13533,7 +12958,7 @@
           "severity": "minor",
           "span": "¿Este flujo admite varios idiomas?",
           "suggestion": "¿Este flujo de trabajo admite varios idiomas?",
-          "reason": "'workflow' should be 'flujo de trabajo' consistently across the page."
+          "reason": "'workflow' must be rendered as 'flujo de trabajo' per the required UI terminology."
         }
       ]
     },
@@ -15175,63 +14600,39 @@
       ]
     },
     "e4ab88456b9b": {
-      "hash": "57106dc123e9cd6e65a359181f6e24b2",
+      "hash": "50c2f5e52030a163db97d148ae7816f0",
       "findings": [
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "cambiar el discurso de tu personaje",
-          "suggestion": "cambiar el habla de tu personaje",
-          "reason": "\"discurso\" means a speech/address; the English \"speech\" here refers to what the character says (spoken lines), so \"el habla\"/\"los diálogos\" reads more naturally."
-        },
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "video de referencia",
-          "suggestion": "video guía (\"driving video\")",
-          "reason": "Inconsistent with the extendedDescription, which keeps the English term as video \"driving\"; also collides with \"referencia de voz\" used later for the audio voice reference."
-        },
         {
           "field": "description",
           "category": "terminology",
           "severity": "minor",
-          "span": "El flujo luego clona",
-          "suggestion": "El flujo de trabajo luego clona",
-          "reason": "Product term Workflow must render as \"Flujo de trabajo\"; the shortened \"flujo\" is used throughout instead."
+          "span": "El flujo luego clona tu audio doblado",
+          "suggestion": "El flujo de trabajo luego clona tu audio doblado",
+          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the product glossary; the shortened 'flujo' is used here (and again later in the description and FAQ), creating inconsistency with the hub terminology."
         },
         {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "retimar los movimientos de boca",
-          "suggestion": "reajustar la sincronización de los movimientos de boca",
-          "reason": "\"retimar\" is not a Spanish word; it is a raw calque of \"retime\" that a native speaker would not write."
-        },
-        {
-          "field": "extendedDescription",
+          "field": "description",
           "category": "fluency",
           "severity": "minor",
-          "span": "Chatterbox voice conversion",
-          "suggestion": "la conversión de voz de Chatterbox",
-          "reason": "Only the product name Chatterbox must stay English; \"voice conversion\" is left untranslated mid-sentence."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "una pista de guía temporal",
-          "suggestion": "una pista de doblaje temporal",
-          "reason": "English says \"a temporary dub track\"; \"pista de guía\" (guide track) changes what the track is."
+          "span": "para cambiar el discurso de tu personaje",
+          "suggestion": "para cambiar el habla (los diálogos) de tu personaje",
+          "reason": "'discurso' reads as an oration/speech-giving; the English 'speech' here means what the character says / their spoken lines."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "Crear overdubs tipo meme",
-          "suggestion": "Crear overdubs limpios tipo meme",
-          "reason": "Omits \"clean\" from \"clean, meme-style overdubs\"."
+          "span": "manteniendo la identidad y timbre de voz original",
+          "suggestion": "manteniendo la identidad frente a cámara y el timbre de voz originales",
+          "reason": "Omits 'on-camera' from 'the original on-camera identity', losing the specification that the visual identity of the person on screen is preserved."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "Crear overdubs tipo meme donde los movimientos de boca coinciden con frases personalizadas.",
+          "suggestion": "Crear overdubs limpios de tipo meme donde los movimientos de la boca coinciden con remates personalizados.",
+          "reason": "Omits 'clean' from 'clean, meme-style overdubs'."
         }
       ]
     },
@@ -15257,41 +14658,8 @@
       ]
     },
     "e5c914d15241": {
-      "hash": "0aa64ff2e5f547ef489d11ceb4c6720a",
-      "findings": [
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Carga el flujo en ComfyUI",
-          "suggestion": "Carga el flujo de trabajo en ComfyUI",
-          "reason": "'Workflow' must be rendered as 'flujo de trabajo' per the required product-UI terminology; 'flujo' alone is incomplete."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "Este flujo está optimizado para imágenes fijas.",
-          "suggestion": "Este flujo de trabajo está optimizado para imágenes fijas.",
-          "reason": "'Workflow' must be translated as 'flujo de trabajo'; the shortened 'flujo' is inconsistent with the required term and with the rest of the hub."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "¿Dónde puedo aprender más sobre el uso de subgrafos en este flujo?",
-          "suggestion": "¿Cómo puedo aprender más sobre el uso de subgrafos en este flujo de trabajo?",
-          "reason": "English asks 'How can I learn more'; the translation changes it to 'Where' (Dónde) and also drops 'de trabajo' from 'workflow'."
-        },
-        {
-          "field": "title",
-          "category": "context",
-          "severity": "minor",
-          "span": "Qwen-Image-Layered Control Decomposition",
-          "suggestion": "Descomposición con Qwen-Image-Layered Control",
-          "reason": "The descriptive part of the title ('Decomposition') is left untranslated even though the body text translates it ('descomponer', 'descomposición'), leaving the page title fully English."
-        }
-      ]
+      "hash": "eeb9128dca51a815f7ae1d6dfc4ed80a",
+      "findings": []
     },
     "e5f83394283d": {
       "hash": "7d685551c82ba64cc2eceda8d190ba32",
@@ -15437,49 +14805,8 @@
       ]
     },
     "e8099b642c9f": {
-      "hash": "70d2221e2a2013c3e7719d79695c3e92",
-      "findings": [
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Incluye tanto visuales como cues de audio",
-          "suggestion": "Incluye tanto elementos visuales como indicaciones de audio",
-          "reason": "'cues' is left in English; Spanish readers would expect 'indicaciones'/'señales'. Same anglicism recurs later ('estos cues', 'cues de sonido')."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "la nota del canvas",
-          "suggestion": "la nota del lienzo",
-          "reason": "Product-UI term Canvas must be rendered as 'Lienzo' per the required glossary."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "haz clic en Queue/Execute",
-          "suggestion": "haz clic en Cola/Ejecutar",
-          "reason": "UI labels Queue and Execute have required Spanish equivalents (Cola / Ejecutar) so the page matches the localized app."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Snippets explicativos de producto",
-          "suggestion": "Fragmentos explicativos de producto",
-          "reason": "'Snippets' left untranslated where a natural Spanish word exists; similar issue with 'storybeats' in the next item."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "los visuales deben coincidir sin edición manual",
-          "suggestion": "la voz en off y los elementos visuales deben encajar al ritmo sin edición manual",
-          "reason": "Omits the 'on beat' nuance of the English 'must land on beat'."
-        }
-      ]
+      "hash": "fe4d7ee842bea0c1ddcdeab6c6babae9",
+      "findings": []
     },
     "e8694205d953": {
       "hash": "d04c818c052c1db557a847efe79137ea",
@@ -15963,31 +15290,15 @@
       ]
     },
     "ef543bd4a773": {
-      "hash": "d9c347dcc1fa3c9caf1cc4bd267bbafc",
+      "hash": "1f535d313a509e1e27b52fc4317b680a",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "major",
-          "span": "mejora blockouts en clips presentables y dirigidos artísticamente",
-          "suggestion": "convierte blockouts en clips presentables y dirigidos artísticamente",
-          "reason": "'mejora blockouts en clips' reads as 'improve blockouts inside clips' rather than 'upgrade blockouts into clips'; the transformation sense of 'upgrade X into Y' is lost and the phrasing is unidiomatic."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "manteniendo el tiempo de edición",
-          "suggestion": "manteniendo el timing proveniente de edición",
-          "reason": "English 'timing from editorial' refers to the timing coming from the editorial/edit department; 'el tiempo de edición' can be read as 'the editing time' (duration spent editing), shifting the meaning."
-        },
         {
           "field": "faqItems",
           "category": "terminology",
           "severity": "minor",
           "span": "¿Cómo preserva el flujo mi animación y cámara?",
           "suggestion": "¿Cómo preserva el flujo de trabajo mi animación y cámara?",
-          "reason": "'Workflow' must render as 'flujo de trabajo' per the required product terminology; the shortened 'el flujo' is also inconsistent with 'flujo de trabajo' used in the description."
+          "reason": "'Workflow' is rendered as the full required term 'flujo de trabajo' elsewhere in the entry but shortened to 'el flujo' here, creating an internal inconsistency with the mandated UI term."
         }
       ]
     },
@@ -16245,23 +15556,15 @@
       ]
     },
     "f4e29143100c": {
-      "hash": "be131b0c6b5c3f2c21664180764a98e4",
+      "hash": "ff7d27337fb6ea0d59d9fe6435bdbc78",
       "findings": [
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "bloquea beats y transiciones en ocho paneles",
-          "suggestion": "esboza los beats y transiciones en ocho paneles",
-          "reason": "'Block out' means to roughly lay out/sketch; 'bloquea' in Spanish reads as 'blocks/prevents', reversing the intended meaning."
-        },
         {
           "field": "extendedDescription",
           "category": "context",
           "severity": "minor",
-          "span": "grupo de Video Seedance",
-          "suggestion": "grupo Seedance Video",
-          "reason": "UI group name was reordered/partially translated, while the other group name ('Previs Storyboard Generator') was kept verbatim — inconsistent handling of in-app group labels."
+          "span": "cambia al grupo de Video Seedance",
+          "suggestion": "cambia al grupo Seedance Video",
+          "reason": "The workflow group name 'Seedance Video' is a UI element and was reordered/partly translated, while the other group name ('Previs Storyboard Generator') was correctly left in English — inconsistent handling of group names."
         },
         {
           "field": "extendedDescription",
@@ -16269,7 +15572,15 @@
           "severity": "minor",
           "span": "pasarlo limpio a Seedance 2.0",
           "suggestion": "pasarlo sin problemas a Seedance 2.0",
-          "reason": "'pasarlo limpio' is awkward Spanish; 'hand it off cleanly' should be rendered adverbially."
+          "reason": "'pasarlo limpio' is not idiomatic Spanish for 'hand it off cleanly'; a native speaker would not write this."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "aprovecha los interruptores de bypass de grupo",
+          "suggestion": "se basa en los interruptores de bypass de grupo",
+          "reason": "'relies on' means depends on; 'aprovecha' (takes advantage of) slightly weakens the stated dependency."
         }
       ]
     },

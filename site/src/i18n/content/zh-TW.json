@@ -1,7 +1,6 @@
 {
   "00d3d57a5195": {
     "description": "從起始與結束影格高效進行影片修補。5B 模型可快速迭代，適合測試工作流程。",
-    "extendedDescription": "「Wan 2.2 5B Fun 修復填補」工作流程專為高效影片修復填補設計，充分發揮 Wan2.2 模型的能力。此流程特別適合透過起始與結束影格的插值來產生影片內容，便於創意探索與影片生成技術的測試。流程中包含多個節點，例如用於取樣的 KSampler、用於文字提示編碼的 CLIPTextEncode，以及將潛變數解碼為視覺輸出的 VAEDecode。透過 Wan2.2 模型，此流程可確保高品質影片生成並快速迭代，適合實驗與正式製作場景。\n\n技術上，流程分為幾個主要步驟。首先，透過 UNETLoader 與 VAELoader 等節點載入模型，為影片生成做準備。接著，利用 CLIPTextEncode 節點建立提示詞，指引影片的視覺風格與內容。然後，透過 LoadImage 與 CreateVideo 等節點設定起始影像與影片參數（如尺寸與長度）。最後，使用 SaveVideo 節點產生並儲存影片，完成修復填補流程。這種結構化設計讓流程兼具效率與彈性，能滿足各種影片生成需求。",
     "faqItems": [
       {
         "answer": "本流程使用 Wan2.2 模型進行影片修補，並搭配 VAE 與 UNET 元件進行解碼與取樣。",
@@ -19,14 +18,6 @@
         "answer": "您可使用 LoadImage 節點輸入想要的起始影像，該影像將作為影片生成的基礎。",
         "question": "如何輸入自訂的起始影像？"
       }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 Wan 2.2 5B Fun 修復填補工作流程。",
-      "使用 UNETLoader 與 VAELoader 節點載入所需模型。",
-      "透過 CLIPTextEncode 節點輸入你想要的文字提示，指引影片內容。",
-      "利用 LoadImage 與 CreateVideo 節點設定起始影像並調整影片尺寸與長度等參數。",
-      "執行工作流程，使用修復填補技術產生影片。",
-      "用 SaveVideo 節點儲存你產生的影片。"
     ],
     "metaDescription": "使用 Wan2.2 模型的高效影片修補工作流程，適合創意影片生成與快速迭代。",
     "suggestedUseCases": [
@@ -204,7 +195,6 @@
       "生成的圖像會自動透過 SaveImage 節點儲存。",
       "檢視儲存的圖像，並根據需要調整文字提示進行再次生成。"
     ],
-    "metaDescription": "利用 Kling 3.0 模型與 ComfyUI 高效流程，根據文字提示生成高品質圖像。",
     "suggestedUseCases": [
       "為數位媒體專案創作概念美術。",
       "產生社群貼文用的視覺內容。",
@@ -230,33 +220,6 @@
   },
   "02bd87067503": {
     "description": "上傳影像並從 Canny、HED、Depth、Pose、MLSD、Scribble 或 Grayscale 選擇一種控制類型。根據所選結構條件生成新影像。",
-    "extendedDescription": "Qwen-Image 2512：Fun 結合 ControlNet 工作流程可根據多種控制類型（如 Canny、HED、Depth、Pose、MLSD、Scribble 或灰階）對影像進行結構化引導轉換。此流程運用 Qwen-Image 2512 模型，生成在保留輸入影像結構的同時，允許創意變化的新影像。流程從上傳影像並選擇控制類型開始，該類型決定新影像生成時的結構條件。\n\n技術上，此流程利用一系列節點對輸入影像進行預處理並套用所選控制類型。例如，Canny 節點用於邊緣偵測，Depth 節點則協助理解影像空間結構。ResizeImageMaskNode 與 GetImageSize 節點確保影像尺寸最佳化以利處理。PreviewImage 節點可讓使用者在最終以 SaveImage 節點儲存前預覽結果。此流程特別適合希望在保留影像結構要素下探索不同風格詮釋的藝術家與設計師。",
-    "faqItems": [
-      {
-        "answer": "具明顯結構元素的影像（如人像或建築照）最適合，能充分發揮 Canny、Depth 等控制類型的優勢。",
-        "question": "哪些影像最適合用於此流程？"
-      },
-      {
-        "answer": "目前流程僅支援一次選擇一種控制類型進行影像生成。",
-        "question": "可以同時使用多種控制類型嗎？"
-      },
-      {
-        "answer": "部分控制類型可能需 comfyui_controlnet_aux 插件才能最佳運作。",
-        "question": "此流程需要額外插件嗎？"
-      },
-      {
-        "answer": "請使用高解析度輸入影像，並選擇最能突顯結構特徵的控制類型。",
-        "question": "如何確保最佳輸出品質？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 Qwen-Image 2512：Fun 結合 ControlNet 工作流程。",
-      "使用 LoadImage 節點上傳你的影像。",
-      "從 Canny、HED 或 Depth 等選項中選擇一種控制類型。",
-      "執行工作流程，根據所選控制類型生成新影像。",
-      "使用 PreviewImage 節點預覽生成的影像。",
-      "用 SaveImage 節點儲存最終影像。"
-    ],
     "metaDescription": "運用 Qwen-Image 2512 與 ControlNet 技術（如 Canny、HED 等）進行創意結構化影像生成。",
     "suggestedUseCases": [
       "為藝術專案創作風格化照片。",
@@ -864,13 +827,6 @@
   "08d91c5f3020": {
     "description": "使用 OmniGen2 的統一 7B 多模態模型與雙路架構，從文字提示生成高品質圖像。",
     "metaDescription": "在 ComfyUI 以 OmniGen2 統一 7B 模型從文字生成高品質圖像。簡單節點設置、可重現 seed、SaveImage 輕鬆儲存。",
-    "suggestedUseCases": [
-      "早期視覺探索用概念美術與情緒板",
-      "根據簡短說明產生產品 mockup 與包裝設計",
-      "依平台長寬比製作社群橫幅與縮圖",
-      "影像或動畫分鏡、鏡頭構想",
-      "快速嘗試不同風格（光線、材質、構圖）"
-    ],
     "title": "OmniGen2：文生圖"
   },
   "094c40ffb14f": {
@@ -984,24 +940,6 @@
   },
   "0b405e2734df": {
     "description": "將靜態圖像即時轉換為高品質動畫。",
-    "faqItems": [
-      {
-        "answer": "只需 ComfyUI 並取得 Luma 模型與節點。請確保網路符合 API 要求以獲得最佳效能。",
-        "question": "需要額外軟體才能用這個流程嗎？"
-      },
-      {
-        "answer": "可以，只要遵守所用模型與節點的授權條款，即可用於商業專案。",
-        "question": "此流程可用於商業用途嗎？"
-      },
-      {
-        "answer": "可嘗試調整 LumaConceptsNode 參數，並確保輸入圖像解析度夠高。",
-        "question": "如何提升動畫品質？"
-      },
-      {
-        "answer": "目前流程一次處理一張圖像，但可多次執行流程以批次處理。",
-        "question": "可以同時動畫化多張圖像嗎？"
-      }
-    ],
     "metaDescription": "在 ComfyUI 用 Luma：圖像轉影片工作流程，將靜態圖像轉為高品質動畫。適合創作者與行銷人員。",
     "suggestedUseCases": [
       "將數位藝術轉為動畫，增強視覺敘事。",
@@ -1073,14 +1011,6 @@
         "answer": "目前流程設計為單張圖像處理，但你可在 ComfyUI 介面外以腳本自動化批次執行。",
         "question": "可以批次處理多張圖像嗎？"
       }
-    ],
-    "howToUse": [
-      "開啟 ComfyUI 介面並載入「Flux.1 Dev USO 參考圖像生成」工作流程。",
-      "使用 LoadImage 節點匯入參考圖像，確保圖像清楚呈現你想保留的主體。",
-      "在流程中選擇想要的藝術風格轉換，使用 Flux 或 Flux.1 模型。",
-      "設定 db9e0685-d161-4026-b52c-d0cd40ff7381 與 ee9a1c5a-924e-4fbb-8aaf-f3153e83bb50 節點，微調風格與主題融合效果。",
-      "執行工作流程，處理圖像並套用所選風格轉換。",
-      "使用 SaveImage 節點匯出並儲存新風格圖像，以便後續使用或分享。"
     ],
     "suggestedUseCases": [
       "為漫畫或動畫創作跨風格一致的角色設計。",
@@ -1979,7 +1909,6 @@
   },
   "1a126268f912": {
     "description": "將一段影片中的人體姿態與動作轉移到另一段影片。",
-    "extendedDescription": "「Moonvalley：動作姿態轉移」工作流程，運用 Moonvalley 模型，將一段影片中的人體姿態與動作轉移到另一段影片。特別適合影片創作者與動畫師，想要在不同角色或場景間複製特定動作或舞蹈。流程核心包含 LoadVideo 匯入來源影片、MoonvalleyVideo2VideoNode 處理並套用姿態資料，以及 SaveVideo 匯出最終影片。透過這些節點，能精確且自然地完成姿態轉移，是創意影片製作的實用工具。\n\n技術上，流程會先載入包含目標動作的參考影片，MoonvalleyVideo2VideoNode 解析並擷取姿態資料，再將其套用到目標影片。Moonvalley 模型以其強大的影片轉影片能力，確保轉移後的動作自然流暢且同步。非常適合需要精確動作複製的專案，如舞蹈影片、運動分析或電影特效。",
     "faqItems": [
       {
         "answer": "清楚捕捉人體動作的影片（如舞蹈、運動）最適合作為參考影片，可獲得更精確的姿態轉移效果。",
@@ -2006,14 +1935,7 @@
       "用 SaveVideo 節點匯出轉移後的影片。",
       "檢查輸出影片，確認姿態轉移效果，必要時調整參數再執行。"
     ],
-    "metaDescription": "在 ComfyUI 使用 Moonvalley 模型，將人體姿態從一段影片轉移到另一段，實現無縫影片轉影片動作轉換。",
-    "suggestedUseCases": [
-      "將舞蹈動作從參考影片轉移到新角色，實現動畫角色動作重現。",
-      "將專業運動員動作套用到業餘影片，製作運動訓練教材。",
-      "複製編舞動作，增強電影場景動態效果。",
-      "製作教學影片，展示複雜動作於不同情境。",
-      "社群創意影片：混搭不同來源的姿態，創造新穎內容。"
-    ]
+    "metaDescription": "在 ComfyUI 使用 Moonvalley 模型，將人體姿態從一段影片轉移到另一段，實現無縫影片轉影片動作轉換。"
   },
   "1af3df552a07": {
     "description": "用 Qwen-Image 的統一 ControlNet LoRA 精確控制圖像結構。支援 canny、深度、線稿、柔邊、法線、openpose 等多種控制，滿足多元創作需求。",
@@ -2092,16 +2014,7 @@
     ],
     "title": "Topaz：影像增強 Bloom 2"
   },
-  "1c77e82713b7": {
-    "howToUse": [
-      "在 ComfyUI 用 LoadVideo 節點上傳影片檔。",
-      "選擇 TopazVideoEnhance 節點並設定為 Topaz Starlight Precise 2.5 模型。",
-      "調整設定，將影片解析度升級至 4K。",
-      "執行流程，處理並提升影片品質。",
-      "用 SaveVideo 節點儲存升級後影片至指定位置。",
-      "與前代版本輸出比較，評估銳利度與雜訊抑制效果。"
-    ]
-  },
+  "1c77e82713b7": {},
   "1c8383fd62e5": {
     "description": "上傳人物照片與服裝圖片，生成服裝套用於人物、臉部與姿勢皆保留的虛擬試穿效果。",
     "extendedDescription": "此 ComfyUI 工作流程可將人物照片與服裝圖片合成，生成真實感虛擬試穿效果，並保留人物臉部與姿勢。核心為 FluxVTONode（FLUX 虛擬試穿模型），接收人物（LoadImage）與服裝（LoadImage）兩個輸入，輸出單一試穿結果，保留人物特徵並轉移服裝紋理與形狀。\n\n流程輔以多個實用節點：ImageCompare 可將原始人物圖與試穿結果並排對比，ImageStitch 可組合服裝、人物、結果為一張聯圖。最後，SaveImage 將合成圖儲存。內建 MarkdownNote 提供快速上手說明，讓你能快速載入圖片、執行流程並反覆調整。",
@@ -2406,7 +2319,6 @@
     "title": "Grok：影片生成"
   },
   "1fb07c3b4b99": {
-    "description": "此實驗性流程使用 IC LoRA 嘗試新增、移除、變更或轉換影片元素。例如，你可以在場景中加入狗，或改變藝術風格。",
     "extendedDescription": "LTX 2.3 - EditAnything 是一個實驗性 ComfyUI 工作流程，可對現有影片片段進行文字驅動編輯。透過 in-context（IC）LoRA，可直接在每個畫格內新增、移除、替換或重塑物件，無需手動遮罩。流程簡單：VHS_LoadVideo 將來源影片解碼為畫格，自訂 IC-LoRA 編輯節點（UUID 2e37ecc9-770a-4ac2-972c-e953901f49d3）根據文字指令編輯畫格，VHS_VideoCombine 將編輯後畫格合成影片。畫布上的 MarkdownNote 節點提供作者指引與注意事項。\n\n技術上，IC LoRA 會根據你的提示調整擴散/編輯過程，讓模型能推斷如何在畫格間套用變化。由於僅以提示驅動且屬實驗性，時間一致性會有變化；短片段、明確提示與保守編輯強度通常能更好維持動作與角色。VHS_LoadVideo 與 VHS_VideoCombine（來自 VideoHelperSuite）負責穩定的畫格 I/O 與編碼，讓你能快速調整編輯節點的提示與強度，並並排比較結果。",
     "faqItems": [
       {
@@ -2460,24 +2372,6 @@
   },
   "204bbd9ee146": {
     "description": "上傳圖像並輸入文字提示，生成 1-16 秒含同步音訊與智慧場景轉換的影片。",
-    "faqItems": [
-      {
-        "answer": "高解析度且主體明確的圖像效果最佳，能提供更多細節供影片生成。",
-        "question": "哪些圖像最適合用於此流程？"
-      },
-      {
-        "answer": "音訊會根據文字提示自動同步產生，若需自訂可於後製編輯音訊。",
-        "question": "可以自訂影片音訊嗎？"
-      },
-      {
-        "answer": "有，流程支援 1 至 16 秒影片，適合快速產製精簡內容。",
-        "question": "影片長度有限制嗎？"
-      },
-      {
-        "answer": "不需要。流程設計簡單，任何人都能輕鬆產生影片。",
-        "question": "需要影片剪輯經驗才能使用嗎？"
-      }
-    ],
     "metaDescription": "利用 Vidu Q3 將圖像轉為動態影片含音訊。生成 1-16 秒影片並具智慧場景轉換。",
     "suggestedUseCases": [
       "為社群平台製作宣傳短片。",
@@ -3229,32 +3123,6 @@
   },
   "2b3403ae14e9": {
     "description": "Switch 節點運作說明，含簡易文字切換與 LoRA 切換範例",
-    "faqItems": [
-      {
-        "answer": "由布林 switch 接腳控制：OFF（false）轉發 on_false，ON（true）轉發 on_true。兩個輸入型態需一致（如皆為字串或皆為 UNet 模型）。",
-        "question": "ComfySwitchNode 如何決定使用哪個輸入？"
-      },
-      {
-        "answer": "不會。UNETLoader 保持載入 Z-Image-Turbo，LoraLoaderModelOnly 僅於啟用路徑套用 LoRA。切換後重新排隊即可切換有/無 LoRA。",
-        "question": "切換 LoRA 時會重新載入基礎模型嗎？"
-      },
-      {
-        "answer": "可以。可串接多個 ComfySwitchNode（如先選 A/B，再與 C 比較）。請確保所有分支資料型態一致。",
-        "question": "能切換超過兩個選項嗎？"
-      },
-      {
-        "answer": "請使用相同提示詞與固定種子，只改變一個變數（提示詞或 LoRA），並用 SaveImage 輸出對比。",
-        "question": "如何確保切換時對比公平？"
-      }
-    ],
-    "howToUse": [
-      "於 ComfyUI 載入流程並安裝所需模型：將 z_image_turbo_bf16.safetensors 放於 diffusion_models，LoRA（如 zimage-90_s_anime_melancholy.safetensors）放於 loras。確認 UNETLoader 指向 Z-Image-Turbo，LoraLoaderModelOnly 指向 LoRA。",
-      "範例一－字串選擇：編輯兩組文字來源（PrimitiveString 與 PrimitiveStringMultiline）。用 PrimitiveBoolean 切換 ComfySwitchNode。PreviewAny 可預覽目前選擇的字串。",
-      "範例二－LoRA 切換：於 LoraLoaderModelOnly 設定 LoRA 強度（如 0.6–1.0）。switch OFF（on_false）路由 plain UNet，ON（on_true）路由 LoRA 修飾後的 UNet。用 PrimitiveBoolean 切換啟用/停用 LoRA。",
-      "將主提示詞（來自範例一選定字串）輸入生成節點（ID 0f79b7f9-d214-4587-b475-bc429519b976）。如需公平 A/B 測試，請於生成/取樣節點設固定種子。",
-      "點選 Queue Prompt 執行生成。用 SaveImage 輸出結果，並進行對比。切換開關後重新排隊，即可進行 A/B（文字變體或 LoRA on/off）對比。",
-      "提示：可將同一 PrimitiveBoolean 連接多個 ComfySwitchNode switch 接腳，同步切換（如同時切換提示詞與 LoRA），快速建立風格預設。"
-    ],
     "metaDescription": "學習 ComfyUI Switch 節點：切換提示詞、啟用/停用 Z-Image-Turbo 上的 LoRA，快速 A/B 測試與影像對比。",
     "suggestedUseCases": [
       "A/B 測試提示詞：快速比較簡短與詳細提示或不同風格描述。",
@@ -3466,26 +3334,7 @@
     "suggestedUseCases": []
   },
   "300efdae24f6": {
-    "description": "用 Qwen-Image-Edit，最新開源模型編輯你的圖像",
     "extendedDescription": "Qwen-Image-Edit 模型在影像編輯領域帶來重大突破，運用先進開源技術，提供前所未有的靈活性與精準度。不同於以往需多步驟與手動調整的模型，Qwen-Image-Edit 透過尖端演算法，能理解並執行複雜編輯。此模型特別擅長背景更換、物件替換與角色服裝變更，讓使用者享有流暢的編輯體驗。\n\nQwen-Image-Edit 最大特色是能在執行細緻編輯時維持高畫質。傳統模型在大幅修改時常難以保留原圖品質，但 Qwen-Image-Edit 採用精密技術，確保最終輸出仍具原始視覺完整性。這讓專業人士與愛好者都能在影像編輯專案中兼顧精準與品質。",
-    "faqItems": [
-      {
-        "answer": "Qwen-Image-Edit 採用先進演算法，精準度高且能維持畫質，讓複雜編輯更簡單有效。",
-        "question": "Qwen-Image-Edit 有何不同？"
-      },
-      {
-        "answer": "可以，Qwen-Image-Edit 設計時即考慮高解析圖像，能在大幅編輯後仍保留品質。",
-        "question": "Qwen-Image-Edit 能處理高解析圖像嗎？"
-      },
-      {
-        "answer": "完全適合。模型介面直覺、流程自動化，無論新手或專業人士都能輕鬆上手。",
-        "question": "Qwen-Image-Edit 適合新手嗎？"
-      },
-      {
-        "answer": "可進行背景更換、物件替換、服裝變更等多種編輯。",
-        "question": "Qwen-Image-Edit 能做哪些編輯？"
-      }
-    ],
     "metaDescription": "探索 Qwen-Image-Edit：影像編輯突破，精準靈活，輕鬆修改背景與物件。",
     "suggestedUseCases": [
       "行銷素材的專業照片修圖。",
@@ -4106,24 +3955,6 @@
   },
   "38a5302d2c2d": {
     "description": "套用 ltx2.3-transition LoRA，實現流暢風格與場景轉換。此流程利用專用模型融合視覺元素。",
-    "faqItems": [
-      {
-        "answer": "它會啟動模型＋LoRA 的轉場行為。建議放在提示詞結尾，讓主體、場景、鏡頭與變化描述維持主導，轉場邏輯才會正確套用。",
-        "question": "「zhuanchang」觸發詞有什麼作用？要放在哪裡？"
-      },
-      {
-        "answer": "調整畫格數與 FPS。畫格多、FPS 不變則轉場較慢且平滑；畫格少則較快。也可在提示詞中描述時序（如「前半段…然後…」），但時長主要由畫格與播放速度決定。",
-        "question": "如何控制轉場速度？"
-      },
-      {
-        "answer": "若想固定色彩、紋理或特定主題外觀，可用參考圖並連接至 pipeline 參考輸入。若只想純文字引導轉場，則可省略參考圖。",
-        "question": "什麼時候要用參考圖？"
-      },
-      {
-        "answer": "將 LoRA 強度降至 0.4–0.6，固定種子以利重現，並簡化提示詞，聚焦少量明確視覺目標。避免描述衝突，主體與鏡頭保持一致，僅描述場景或風格如何變化。",
-        "question": "轉場太強或不穩定怎麼辦？"
-      }
-    ],
     "metaDescription": "在 LTX-2.3 影片中，利用 ltx2.3-transition LoRA 實現流暢風格與場景轉換。文字引導變化、可加參考圖，並用 SaveVideo 匯出。",
     "title": "LTX-2.3 風格轉場"
   },
@@ -4168,24 +3999,6 @@
   },
   "39f7098079f8": {
     "description": "利用 Kling 產生動作、表情、鏡頭運動高度貼合提示詞的影片。",
-    "faqItems": [
-      {
-        "answer": "高解析度、主體與背景清晰的圖像效果最佳。建議圖像光線充足且對焦明確。",
-        "question": "哪些圖像最適合此流程？"
-      },
-      {
-        "answer": "可以，Kling2.0 流程適用於個人與商業專案，請遵守所用模型的授權條款。",
-        "question": "可用於商業專案嗎？"
-      },
-      {
-        "answer": "在 KlingImage2VideoNode 輸入具體且明確的提示詞，多嘗試不同描述以達到理想效果。",
-        "question": "如何讓影片更貼合提示詞？"
-      },
-      {
-        "answer": "不需要，流程可在 ComfyUI 本地運行。但請確認網路環境允許 API 存取（詳見作者說明）。",
-        "question": "此流程需要網路連線嗎？"
-      }
-    ],
     "howToUse": [
       "在 ComfyUI 載入「Kling2.0：圖像轉影片」範本。",
       "用 LoadImage 節點匯入欲轉換為影片的圖像。",
@@ -4195,13 +4008,6 @@
       "參考 MarkdownNote 節點獲取更多操作提示與疑難排解建議。"
     ],
     "metaDescription": "用 Kling2.0 將圖像轉為動態影片，動作與表情高度貼合提示詞。適合創意專案。",
-    "suggestedUseCases": [
-      "將產品圖像製作成行銷宣傳影片。",
-      "動畫分鏡腳本快速產出。",
-      "將靜態圖像轉為動態社群內容。",
-      "製作需特定視覺示範的教學影片。",
-      "強化虛擬實境體驗的動畫場景。"
-    ],
     "title": "Kling2.0：圖像轉影片"
   },
   "3b9e9f29c1dc": {
@@ -4736,24 +4542,6 @@
   },
   "4176b98e2b7e": {
     "description": "將靜態圖像轉換為動態影片。",
-    "faqItems": [
-      {
-        "answer": "主體明確、細節豐富的高品質圖像效果最佳，能提供 AI 更多參考資訊。",
-        "question": "什麼樣的圖像最適合這個流程？"
-      },
-      {
-        "answer": "文字提示非常關鍵，會引導 AI 產生影片的動態與情境。描述越詳細，輸出品質越高。",
-        "question": "文字提示在這流程中有多重要？"
-      },
-      {
-        "answer": "可以。可於 LTXVScheduler 節點調整產生的影格數，控制影片長度。",
-        "question": "可以調整影片長度嗎？"
-      },
-      {
-        "answer": "可嘗試細化提示詞、調整取樣設定，或更換輸入圖像，以獲得理想效果。",
-        "question": "如果影片結果不如預期怎麼辦？"
-      }
-    ],
     "suggestedUseCases": [
       "為社群媒體內容動畫化數位藝術。",
       "為攝影作品集製作影片預覽。",
@@ -4791,13 +4579,6 @@
       "執行流程產生影片。",
       "用 SaveVideo 節點儲存影片至指定位置。",
       "可參考 MarkdownNote 內的說明與提示。"
-    ],
-    "suggestedUseCases": [
-      "行銷活動製作宣傳影片。",
-      "線上課程產生教學內容。",
-      "創意專案製作電影感預告片。",
-      "社群媒體產生吸睛短片。",
-      "簡報增添自訂影片元素。"
     ],
     "title": "Moonvalley：文字轉影片"
   },
@@ -5218,11 +4999,6 @@
   },
   "46a303cbccf9": {
     "description": "將參考圖像（最多九張）、三段影片、三段音訊與文字提示一同輸入 MiniMax H3，模型會在單次運算中比對角色特徵、動作、鏡頭、聲音或風格，並產生原生立體聲音訊。輸出為單一 MP4 影片，最高 2K 解析度、24fps，長度約 15 秒。適合角色一致性動畫、風格轉換影片生成，以及音訊同步內容創作。",
-    "extendedDescription": "",
-    "faqItems": [],
-    "howToUse": [],
-    "metaDescription": "",
-    "suggestedUseCases": [],
     "title": "MiniMax H3：參考生成影片"
   },
   "46a80518c9c6": {
@@ -5381,24 +5157,6 @@
   },
   "47a892d81764": {
     "description": "上傳兩張角色圖像（並排），生成角色擁抱、親吻或比愛心手勢的互動畫面影片。",
-    "faqItems": [
-      {
-        "answer": "高品質、角色輪廓明確且特徵清晰的圖像，最能生成真實互動效果。",
-        "question": "哪些角色圖像最適合用此流程？"
-      },
-      {
-        "answer": "可以，KlingDualCharacterVideoEffectNode 可選擇預設互動類型，如擁抱、親吻或愛心手勢。",
-        "question": "角色間的互動可以自訂嗎？"
-      },
-      {
-        "answer": "處理時間取決於圖像解析度與互動複雜度，通常需數分鐘。",
-        "question": "生成影片需要多久？"
-      },
-      {
-        "answer": "可以，匯出後可用任何影片剪輯軟體進行後續修改。",
-        "question": "生成的影片可以再編輯嗎？"
-      }
-    ],
     "metaDescription": "用 Kling：雙角色互動特效工作流程，在 ComfyUI 製作角色互動影片。適合動畫師與內容創作者。",
     "suggestedUseCases": [
       "為角色故事或遊戲製作宣傳影片。",
@@ -5533,24 +5291,6 @@
   },
   "4ab928487496": {
     "description": "用 ACTION Qwen Image Edit 2511 LoRA，將任何圖像變成玩具風格！只需上傳圖像並輸入「action the [主題]」指令即可！",
-    "faqItems": [
-      {
-        "answer": "請下載 Qwen Image Edit 2511 擴散模型（UNET）與 Qwen 2.5 VL 文字編碼器，放於 ComfyUI/models/diffusion_models 與 ComfyUI/models/text_encoders。於 VAELoader 載入相容 VAE。ACTION LoRA 由 LoraLoaderModelOnly 載入。",
-        "question": "需要哪些模型，放哪裡？"
-      },
-      {
-        "answer": "於 LoraLoaderModelOnly 調整 ACTION LoRA 強度，CFGGuider 調整引導。LoRA 強度與 CFG 越高，玩具感越強；降低則保留原貌。步數多細節多，步數少速度快。",
-        "question": "如何調整玩具感強弱？"
-      },
-      {
-        "answer": "不需要。本流程為指令式編輯：輸入圖與文字由 QwenEditTextEncode_EditUtils 編碼，擴散從噪聲開始。強度由 LoRA、CFGGuider、取樣器與步數控制。",
-        "question": "需要 init image strength 或 img2img denoise 嗎？"
-      },
-      {
-        "answer": "建議用 DPM++ 2M Karras 或 Euler，步數 20–30。ResizeImagesByLongerEdge 與 ImageCrop+ 節點會統一畫布，解析度請依 GPU 能力調整。高解析需較多 VRAM 與時間，若遇 OOM 請降低長邊或步數。",
-        "question": "建議用哪種取樣器與解析度？"
-      }
-    ],
     "howToUse": [
       "在 ComfyUI 載入流程 JSON。於 UNETLoader 選 Qwen Image Edit 2511 模型（qwen_image_edit_2511_fp8mixed.safetensors）。LoraLoaderModelOnly 選 ACTION LoRA。QwenEditTextEncode_EditUtils 指定 Qwen 2.5 VL 文字編碼器。",
       "從作者連結下載模型檔：擴散模型放於 ComfyUI/models/diffusion_models，Qwen 文字編碼器放於 ComfyUI/models/text_encoders。於 VAELoader 載入相容 VAE。",
@@ -5857,7 +5597,6 @@
   },
   "4df9e62285aa": {
     "description": "使用 WanMove 根據軌跡產生動態影像，並以白日夢幻象效果製作影片動態特效",
-    "extendedDescription": "「WanMove：白日夢動態幻象」工作流程於 ComfyUI 中，設計用於將靜態圖像轉換為動態視覺體驗，運用動作控制技術。流程結合 Wan2.1 與 Wan 模型，根據預設軌跡產生動態影像，營造如白日夢般的效果。流程核心包含 WanMoveVisualizeTracks 與 WanMoveTracksFromCoords 節點，讓用戶可自訂並預覽動作路徑，這些路徑將用於動畫化圖像，實現靜態到動態的無縫轉換。流程亦整合 ImageScale 與 PreviewImage 節點，確保圖像尺寸適當並可預覽動畫，SaveVideo 與 CreateVideo 節點則負責將動畫影格編輯為影片。此流程特別適合希望為靜態圖像增添動態效果的藝術家與內容創作者，輕鬆提升敘事能力。",
     "howToUse": [
       "在 ComfyUI 載入「WanMove：白日夢動態幻象」工作流程。",
       "使用 LoadImage 節點匯入靜態圖像。",
@@ -6110,32 +5849,6 @@
   },
   "4f8b62bfd681": {
     "description": "用 ACE-Step v1 M2M 編輯現有歌曲，變換風格與歌詞。",
-    "faqItems": [
-      {
-        "answer": "支援標準音訊格式如 MP3、WAV。請確認檔案格式相容再載入。",
-        "question": "這個流程可編輯哪些音訊檔？"
-      },
-      {
-        "answer": "可以，保留原始檔案，將編輯後版本另存，即可隨時還原。",
-        "question": "可以還原歌曲編輯嗎？"
-      },
-      {
-        "answer": "在流程內的「調整人聲音量」群組可微調人聲比例。",
-        "question": "如何調整歌曲人聲音量？"
-      },
-      {
-        "answer": "可以，在 ComfyUI 內可用播放功能預聽編輯後音訊，再決定是否儲存。",
-        "question": "可以在儲存前預聽變更嗎？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 ACE Step v1 M2M 歌曲編輯流程。",
-      "下載並放置 ACE-Step 模型於 ComfyUI/models/checkpoints 資料夾。",
-      "用 LoadAudio 節點匯入欲編輯的歌曲。",
-      "設定 TextEncodeAceStepAudio 節點，指定欲變更的風格與歌詞。",
-      "執行流程，讓音訊經各節點處理並套用編輯。",
-      "用 SaveAudioMP3 節點儲存編輯後歌曲。"
-    ],
     "metaDescription": "在 ComfyUI 用 ACE Step v1 M2M 編輯歌曲風格與歌詞。適合創意音訊編輯。",
     "suggestedUseCases": [
       "將流行歌曲改編為爵士風格。",
@@ -6674,7 +6387,6 @@
   },
   "5652fbe7f479": {
     "description": "上傳角色照片與服裝平拍圖，生成 4 張角色穿著該服裝的時尚攝影照。可選擇其中一張進行放大與細節增強。",
-    "extendedDescription": "本工作流程建立了一套快速、參考導向的角色虛擬試穿流程。你需透過兩個 LoadImage 節點分別上傳清晰的角色照片（需包含臉部與身體）及服裝平拍圖。利用 PrimitiveStringMultiline 輸入提示詞，描述姿勢、棚燈、背景與造型細節。OpenAIGPTImageNodeV2 會批次生成四張時尚編輯風格變化，並排成 2×2 聯絡表方便快速檢視。PreviewImage 節點可預覽網格，ImageCompare 可用於並排比較細節。\n\n流程中，角色與服裝參考圖會同時用於初步生成與放大階段，以確保臉部與服裝細節一致。圖中一個工具節點（663da6e9-8b62-4291-a9d6-e4b8fd672197）負責將 2×2 網格裁切回四張約 1024×1024 的單張圖。你可用 ImageFromBatch 設定 batch_index（0–3，自左上角起）選擇要放大的圖，並送入「放大選定圖像」群組。放大階段再次用 OpenAIGPTImageNodeV2 於 2048×2048 解析度生成，並重用原始參考圖以確保一致性，最後用 SaveImage 輸出。MarkdownNote 與 Note 節點於畫布內提供提示與備忘。",
     "howToUse": [
       "在 ComfyUI 載入此工作流程，確認 OpenAIGPTImageNodeV2 已設定（API 金鑰／模型依你的環境需求）。",
       "分別於兩個 LoadImage 節點上傳：(1) 角色照片（建議淨背景），(2) 服裝平拍圖（服裝完整展開）。",
@@ -7339,14 +7051,6 @@
         "question": "該選哪種取樣器與排程？"
       }
     ],
-    "howToUse": [
-      "在 ComfyUI 載入此工作流程，打開 Step1 - 載入模型。在 UNETLoader 選擇 Hunyuan Video checkpoint，於 VAELoader 選擇對應的 VAE。若 VRAM 不足，UNETLoader 的 weight_dtype 可設為 fp8（需硬體支援）。",
-      "前往 Step2 - 影片尺寸。在 EmptyHunyuanLatentVideo 設定寬高（請用 16 的倍數）、fps，以及幀數或秒數決定片段長度。RandomNoise 設定 seed 可重現結果，或留空隨機產生多樣性。",
-      "打開 Step3 - Prompt。在 CLIPTextEncode 輸入明確的正向提示詞（如範例動畫），並加入簡潔的負向提示詞以排除不想要的元素（如模糊、細節低、抖動）。",
-      "在自訂取樣區，於 KSamplerSelect 選擇取樣器（建議先用 dpmpp_2m 或 euler），BasicScheduler 設定步數（如 20–35）。用 FluxGuidance 調整引導強度（CFG）；值越高越貼近提示詞，但可能產生雜訊。",
-      "預設使用 VAEDecodeTiled 解碼。如遇記憶體不足，降低 tile_size 並略增 overlap 以減少接縫。僅在 VRAM 充裕且需極速時改用 VAEDecode。",
-      "排隊執行流程，檢查畫面與動態。若動態不足，可增加步數或略升引導；若出現閃爍，則降低引導或步數。滿意後，CreateVideo 與 SaveVideo 會輸出最終影片。"
-    ],
     "metaDescription": "教學：在 ComfyUI 中用騰訊 Hunyuan 進行文字轉影片，採用 SD3 風格取樣、平鋪 VAE 解碼，以及 FluxGuidance，實現乾淨且連貫的動態。",
     "suggestedUseCases": [
       "快速文字提示生成角色、產品或場景的概念動畫",
@@ -7499,32 +7203,6 @@
   },
   "62cb2b168265": {
     "description": "用 Nano Banana 2 Lite（Google Gemini 系列最快影像生成模型）編輯圖片，並產生原圖與編輯後結果的並排比較。",
-    "faqItems": [
-      {
-        "answer": "流程比較原圖（LoadImage）與 GeminiNanoBanana2V2 編輯後圖片。ImageCompare 並排顯示，無數值指標。",
-        "question": "這個流程比較的是什麼？"
-      },
-      {
-        "answer": "請固定來源圖片，每次只改變一個指令或參數。保持輸出尺寸一致，檢查同一區域（如臉、邊緣、文字）是否有偏移或雜訊。",
-        "question": "如何確保比較公平且易讀？"
-      },
-      {
-        "answer": "當你需要對現有圖片進行快速、連貫的編輯（如色調微調、光線調整、小物件變動），且重視回應速度時。",
-        "question": "什麼情境適合用 Nano Banana 2 Lite 編輯？"
-      },
-      {
-        "answer": "指令不夠明確時，模型可能做出更廣泛變動。請明確說明要改什麼、保留什麼，多次疊代可減少不預期偏移。",
-        "question": "為什麼有時編輯會改到沒提到的區域？"
-      }
-    ],
-    "howToUse": [
-      "用 LoadImage 節點載入來源圖片，確認解析度/比例適合你的編輯目標。",
-      "打開 GeminiNanoBanana2V2 節點，輸入明確的編輯指令（如「讓天空更亮並加上溫暖夕陽色調」）。調整相關參數。若需 API 金鑰，請先設定。",
-      "執行流程，讓 GeminiNanoBanana2V2 產生編輯後圖片。",
-      "用 ImageCompare 節點輸出，檢視並排結果。檢查構圖/識別度、色彩一致性、邊緣與是否有不預期的雜訊。",
-      "如需調整，請細化指令（越明確越不易偏移），重跑產生新比較。",
-      "用 SaveImageAdvanced 儲存比較圖與編輯後圖片，設定輸出資料夾與檔名規則以利版本管理。"
-    ],
     "metaDescription": "用 Gemini Nano Banana 2 Lite 在 ComfyUI 比較影像編輯前後。載入、編輯、並排檢視與儲存結果。",
     "suggestedUseCases": [
       "創意審稿：快速產出前後對照板，供色調、風格或修圖決策。",
@@ -7536,64 +7214,12 @@
   },
   "6332ca621968": {
     "description": "Qwen-Image 2512 影像生成，採用 2 步驟 Turbo LoRA。輸入文字提示即可快速產生結果，速度優先但畫質略有犧牲。",
-    "faqItems": [
-      {
-        "answer": "最大優勢是速度快，能將文字提示迅速轉為圖片，適合快速打樣與概念視覺化。",
-        "question": "使用 Qwen-Image 2512 Turbo 工作流程的主要優勢是什麼？"
-      },
-      {
-        "answer": "會，為了加快速度，畫質會略有犧牲。此流程以速度優先於高畫質。",
-        "question": "這個流程會犧牲畫質嗎？"
-      },
-      {
-        "answer": "可以，流程支援用預設比例設定輸出尺寸，靈活調整。",
-        "question": "流程可以調整圖片尺寸嗎？"
-      },
-      {
-        "answer": "需要 Qwen-Image 2512 模型，以及 VAELoader、CLIPLoader、UNETLoader 與 LoraLoaderModelOnly 等組件。",
-        "question": "這個流程需要哪些模型？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 Qwen-Image 2512 Turbo 工作流程。",
-      "確認所有必要模型已下載並載入，包括 VAELoader 與 CLIPLoader。",
-      "用內建比例設定所需圖片尺寸。",
-      "在指定區域輸入文字提示。",
-      "執行流程產生圖片。",
-      "用 SaveImage 節點儲存生成圖片。"
-    ],
     "metaDescription": "用 Qwen-Image 2512 Turbo 快速將文字提示生成圖片。速度優先，畫質略降。",
     "title": "Qwen-Image 2512 Turbo"
   },
   "63cbc1ad946c": {
     "description": "用 LTX-2 精煉模型將靜態圖片轉為動態影片，支援音畫同步生成。優化生成速度並維持畫質，具備生動唇形同步、自然動作與更快速度。",
     "extendedDescription": "這個 ComfyUI 工作流程可用 Lightricks 的精煉 LTX-2 模型，將單張靜態圖轉為動態影片。動畫流程包裝於 Subgraph 節點（b7c2d337-c38d-4c04-922b-2d638449d13e），讓你專注於提示與參數設定，不必處理底層細節。來源圖用 LoadImage 載入，ResizeImageMaskNode 調整為影片安全尺寸，然後由 LTX-2 精煉 Subgraph 動畫化，產生時序連貫的動作與唇形同步。結果影片（如模型有音訊則含音訊）用 SaveVideo 輸出。畫布內有 MarkdownNote 提供操作指引與 Subgraph 文件連結，方便理解與自訂。",
-    "faqItems": [
-      {
-        "answer": "寬高請用 64 的倍數（如 1280x768、1920x1088）。幀數請用 8n+1（如 9、17、25、33）。若輸入無效，Subgraph 會自動調整為最近的有效值，結果可能與輸入略有出入。",
-        "question": "這個流程 LTX-2 支援哪些解析度與幀數？"
-      },
-      {
-        "answer": "LTX-2 精煉 Subgraph 可根據提示中的對話產生唇形同步。若模型有音訊輸出，SaveVideo 會自動合併音訊。若模型權重不含音訊，則輸出為無聲影片（可後製加音）。",
-        "question": "這個流程能根據文字生成音訊與唇形同步嗎？"
-      },
-      {
-        "answer": "建議用精煉模型預設 720p 以加快速度，提示要明確描述動作隨時間變化，幀數選 17 或 25。若升級到 1920x1088，渲染時間會變長。為穩定性，疊代時請固定 seed，避免短片內描述過於激烈的動作。",
-        "question": "如何提升動作品質又不讓渲染時間過長？"
-      },
-      {
-        "answer": "此流程設計為自動容錯：會自動調整到最近的有效寬高（64 的倍數）與 8n+1 幀數。執行後請檢查 Subgraph 實際設定，若需特定結果請調整輸入至最近的有效值。",
-        "question": "為什麼我的輸出尺寸或幀數與輸入不符？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入流程 JSON，確認 LTX-2 精煉 Subgraph 節點（b7c2d337-c38d-4c04-922b-2d638449d13e）與 SaveVideo 已存在。閱讀 MarkdownNote 取得快速提示與子圖文件。",
-      "新增或打開 LoadImage 節點，選擇來源圖片。如需調整比例與尺寸，請在 ResizeImageMaskNode 設定，寬高請用 64 的倍數（如 1280x768 或 1920x1088）。",
-      "打開 LTX-2 精煉 Subgraph 節點，撰寫提示。依 LTX-2 提示建議：描述動作隨時間變化、明確視覺細節，若需唇形同步與音訊，請在提示中加入對話或音訊文字。",
-      "在 Subgraph 設定影片參數：幀數請用 8n+1（如 9、17、25、33），選擇 FPS，並（可選）設定 seed 以重現結果。注意：若輸入無效值，流程會自動調整為最近的有效設定。",
-      "排隊執行流程。Subgraph 會產生幀（如有音訊則一併產生），SaveVideo 會將結果（如 MP4）寫入指定資料夾。",
-      "檢查結果。可反覆調整提示（動作、視覺、對話）、解析度（預設 720p，可試 1920x1088）、幀數/FPS 以平衡動態細緻度與速度。"
-    ],
     "metaDescription": "用 ComfyUI 的 LTX-2（精煉）將靜態圖像動畫化。動作自然、唇形同步、速度快。自動驗證尺寸，支援 MP4 與音訊。",
     "suggestedUseCases": [
       "用單張頭像產生生動唇形同步的說話肖像或訪談短片。",
@@ -7605,7 +7231,6 @@
   },
   "6453aedf71ef": {
     "description": "上傳影片，使用 Vidu Q2 模型將影片延長至 7 秒並提升解析度至 1080p。",
-    "extendedDescription": "Vidu：影片延長工作流程可無縫延長影片內容並提升至 1080p 解析度。流程採用專為影片延長設計的 Vidu Q2 模型，透過 ViduExtendVideoNode 與 LoadVideo 節點，讓你上傳現有影片並延長最長 7 秒。流程還包含 GetVideoComponents 與 SaveVideo 節點，能有效分解與重組影片內容。技術上，流程會將影片分解為幀，利用 Vidu 模型生成額外幀，再重組為延長影片。ImageFromBatch 與 GetImageSize 節點確保輸出維持高解析度，適合專業影片專案。",
     "faqItems": [
       {
         "answer": "不會，延長後影片不會保留原音訊。你可於後製時重新加入音訊。",
@@ -8124,40 +7749,7 @@
     "title": "大頭貼風格變化生成"
   },
   "6a2b37d44146": {
-    "description": "上傳角色、場景與產品，將所有圖像整合為時尚編輯風格照片。",
-    "faqItems": [
-      {
-        "answer": "建議用乾淨高解析度素材（長邊 1024–2048 px）。三者比例相近更易對齊。產品用透明 PNG 可獲得最佳合成效果。",
-        "question": "角色、場景、產品圖像建議尺寸？"
-      },
-      {
-        "answer": "請用清晰正面產品圖，並在簡報中明確說明（如「保留 Logo 與圖案」）。若 GeminiImage2Node 有風格/強度控制，可降低風格強度以提升細節保真。",
-        "question": "如何讓品牌細節（Logo、圖案）在合成中保真？"
-      },
-      {
-        "answer": "可在 PrimitiveStringMultiline 編寫多組簡報，或提高 GeminiImage2Node 的變化/批次參數。BatchImagesNode 會將多張圖排列成單一聯絡表，方便比較。",
-        "question": "如何在同一流程產生多種造型？"
-      },
-      {
-        "answer": "SaveImage 控制檔名前綴與格式（PNG/JPG），檔案會寫入 ComfyUI 輸出資料夾。每次執行建議設不同前綴，方便管理版本。",
-        "question": "輸出檔案儲存位置與格式？"
-      }
-    ],
-    "howToUse": [
-      "將「步驟一：聯絡表工作流程」JSON 載入 ComfyUI，確認所有節點皆為綠燈。若缺少 GeminiImage2Node 或 BatchImagesNode，請安裝對應自訂節點套件並重新載入。",
-      "開啟各 LoadImage 節點，分別選擇角色、場景/背景與產品素材（產品建議用透明 PNG）。建議使用高品質、曝光良好的圖像。",
-      "在 PrimitiveStringMultiline 節點撰寫創意簡報，如：「時尚編輯、棚燈主光＋柔和輪廓光、雜誌色調、3/4 角度、產品明顯、陰影細緻」。",
-      "在 GeminiImage2Node 選擇「Nano Banana Pro」模型。若節點有輸出尺寸或變化數等控制，可依需求設定（如正方形、直式、多變化）。其他參數建議先用預設值。",
-      "可選擇調整 BatchImagesNode，設定聯絡表版面（欄數/列數、間距、順序），將多個變化排列成單一網格。",
-      "在 SaveImage 設定檔名前綴，執行流程。於 ComfyUI 檢視器檢查聯絡表，並於輸出資料夾找到儲存檔案。"
-    ],
-    "suggestedUseCases": [
-      "時尚型錄探索：快速比較不同光線與造型的多組合成。",
-      "電商主圖與情境圖測試：同一角色搭配不同場景，評估視覺效果。",
-      "社群行銷規劃：產生多組品牌聯絡表，快速篩選最佳創意。",
-      "客戶簡報：製作多概念聯絡表，一次溝通多種提案。",
-      "情緒板開發：將不同參考（角色、場景、產品）整合為統一編輯風格。"
-    ]
+    "description": "上傳角色、場景與產品，將所有圖像整合為時尚編輯風格照片。"
   },
   "6a74b644797c": {
     "description": "使用 OpenAI Dall-E 3 API，根據文字提示生成圖像。",
@@ -8396,24 +7988,6 @@
   },
   "6c3fa01b5d73": {
     "description": "用 Nano Banana 依提示與參考圖像生成 3x3 圖像變化網格。\n\n從網格中挑選最喜歡的格子，再以高品質單張重現，保持角色與服裝一致。\n\n適合概念探索、姿勢變化、鏡頭角度、服裝發想與快速視覺靈感，不需逐張生成。",
-    "faqItems": [
-      {
-        "answer": "Select Image 分組會重用你在網格用的主體/參考圖與提示詞，並再次送入 GeminiNanoBanana2V2 生成器，單張圖像會與選定格子外觀與服裝高度一致。",
-        "question": "流程如何保持角色與服裝一致性？"
-      },
-      {
-        "answer": "預設 SaveImage 會寫入 ComfyUI/output（或 SaveImage 節點設定的資料夾）。聯絡表與單張圖像都會依此設定儲存。",
-        "question": "圖像儲存在哪裡？"
-      },
-      {
-        "answer": "請調整 3x3 聯絡表分組內的控制項（如 CustomCombo/GeminiNanoBanana2V2 節點的種子或隨機參數），以增加或減少變化。保持主提示詞穩定可維持一致性，StringReplace 可快速測試小幅提示變化。",
-        "question": "3x3 結果太像（或太亂）怎麼辦？"
-      },
-      {
-        "answer": "可以。你可在 LoadImage 換主體/參考圖，改變角色/服裝。模型預設用 GeminiNanoBanana2V2，若有相容替代品，可在 CustomCombo 區段替換，測試新網格。",
-        "question": "可以換模型或參考圖嗎？"
-      }
-    ],
     "suggestedUseCases": [
       "角色快速探索：用單一參考圖測試姿勢、鏡頭角度、表情。",
       "服裝與造型板：一次比較多種造型或配件，決定最終渲染方向。",
@@ -8463,7 +8037,6 @@
   },
   "6d0042d2f554": {
     "description": "多種 Krea 2 LoRAs 風格展示。",
-    "extendedDescription": "本 ComfyUI 工作流程為六種 Krea 2 LoRAs 的實作展示，分組清楚：Nose Invisibles LoRA、VHS Analog LoRA、RetroAnime LoRA、Commodore 64 Style LoRA、NeonDrip LoRA、PSX Low Poly LoRA。可將同一提示詞同時送入多種風格分支，方便並排比較。輸出用 SaveImageAdvanced 儲存，便於檢視、整理與記錄最佳變體。\n\n技術上，每組分支包裝一條 LoRA 應用路徑，推理時動態套用你的基礎 checkpoint，並可調整 LoRA 強度與提示詞。流程將共用輸入連到各分支，讓你保持提示一致、僅調整 LoRA 權重。自訂節點（ID：33681612-45f1-4901-b3fd-b83f0b48c9c0、376d014e-b4fd-430e-8201-70629e00857f、68a3ded7-ee8c-4dc0-8c96-128fdcdd4ef8、307cc882-db9e-4f8c-93c5-130e09e2c305、fd7b28a7-8ec8-44ef-ad93-dff7afc6086b、91c1ae42-2e94-4f8e-b10f-25415ac0b64e）分別處理各風格邏輯，SaveImageAdvanced 負責檔名、資料夾與嵌入 ComfyUI 中繼資料，方便重現。這結構適合快速 A/B 測試風格強度、提示詞與種子，不需重接流程。",
     "howToUse": [
       "在 ComfyUI 載入 Krea 2 LoRAs 風格展示流程，確認基礎模型與 VAE 路徑有效。確保各分組參考的 Krea 2 LoRA 檔案已在本機。",
       "輸入正向提示詞（可選負向提示）。如需特定風格，請加入相關觸發詞（如 retro、VHS、scanlines、low poly、neon、anime），有助於 LoRA 引導結果。",
@@ -8822,14 +8395,6 @@
         "answer": "通常是動作幅度過大或圖像結構不明確。請降低動作幅度、使用更乾淨/高解析度參考圖，並提升節點對參考圖的保留強度（如有此參數）。",
         "question": "為何主體會在影格間漂移或變形？"
       }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入流程，於 LoadImage 節點選擇你的概念美術（PNG/JPG）。建議主體清晰、置中、輪廓明確。",
-      "確認解析度與長寬比。如需，請先外部裁切，讓主體填滿畫面，有助於細節穩定。",
-      "開啟 ByteDance2ReferenceNode，調整參數。常見控制項包括片長（影格數/時長）、動作幅度與參考圖保留強度。建議先用適度動作，營造明顯定格感。",
-      "開啟 SaveVideo，設定檔名/前綴與 FPS。定格動畫建議 8–12 FPS，想要更流暢可提高。確認節點已連接產生的影格。",
-      "執行流程，檢查輸出影片，並可反覆調整動作幅度、時長或更換參考圖，直到達到理想風格。",
-      "可多次輸出不同版本：同一參考圖下變換 FPS（如 8、10、12）與動作強度，對比哪種組合最具定格動畫效果。"
     ],
     "metaDescription": "在 ComfyUI 以 LoadImage、ByteDance2ReferenceNode、SaveVideo，將概念美術轉為定格動畫風格短片。快速參考圖轉影片，風格一致。",
     "suggestedUseCases": [
@@ -9309,24 +8874,6 @@
   },
   "75fb83052003": {
     "description": "使用 Flux.1 Schnell fp8 量化版本快速生成圖像。適合低階硬體，只需 4 步驟即可產生圖像。",
-    "faqItems": [
-      {
-        "answer": "可以，Flux.1 Schnell FP8 專為低階硬體最佳化，能高效產生高品質圖像。",
-        "question": "這個流程可以在低階電腦上使用嗎？"
-      },
-      {
-        "answer": "此流程設計時 CFG 為 1.0，負面提示詞會被忽略，流程更簡單，專注於正向提示內容。",
-        "question": "沒有負面提示詞會影響圖像生成嗎？"
-      },
-      {
-        "answer": "可快速生成細緻且鮮明的圖像，非常適合概念藝術、視覺故事等創意專案。",
-        "question": "這個流程能帶來哪些創意可能？"
-      },
-      {
-        "answer": "可嘗試不同文字提示與 KSampler 節點設定，探索多樣視覺風格與構圖。",
-        "question": "如何確保生成圖像具有獨特性？"
-      }
-    ],
     "metaDescription": "在低階硬體上用 Flux.1 Schnell FP8 快速生成創意圖像，步驟簡單，適合各類創作。",
     "suggestedUseCases": [
       "為行銷素材創作鮮明且具想像力的產品視覺。",
@@ -9879,7 +9426,6 @@
     "title": "LTX-2.3：圖片轉影片"
   },
   "7cecbe192fc2": {
-    "description": "LTX 2.3 LoRA，讓輸入影片中的人物都變成 Googly Eyes。此流程使用 TheBurgstall 的 Googlyeyes LTX 2.3 LoRA。",
     "extendedDescription": "這個 ComfyUI 工作流程將 TheBurgstall 的 Googlyeyes LoRA 應用於 LTX-Video 2.3，可將任何影片片段變成趣味 Googly Eyes 效果。流程用 VHS_LoadVideo 載入影片，透過 skip_first_frames 與 frame_count 修剪時軸，然後將畫格傳入 LTX 2.3 推論群組（節點 id: 2e37ecc9-770a-4ac2-972c-e953901f49d3），於 LTX‑Video 2.3 基礎模型上載入 Googlyeyes LoRA。最後，VHS_VideoCombine 依原始幀率將處理後畫格重組為影片。\n\n技術上，這是影片轉影片流程：VHS_LoadVideo 解碼畫格，LTX 2.3 節點逐格處理，強調並變形眼部，同時保留場景結構。因為採用支援影片的模型，效果在相鄰畫格間較為一致。skip_first_frames 與 frame_count 控制簡單，方便只處理特定時段，節省 VRAM 與長片處理時間。",
     "faqItems": [
       {
@@ -9898,14 +9444,6 @@
         "answer": "本流程僅處理畫面。如 VHS_VideoCombine 版本不支援音訊混流，請用影片編輯軟體或指令列工具將音訊與處理後影片合併。",
         "question": "可以保留原始音訊嗎？"
       }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入流程，確認已安裝必要元件：Video Helper Suite（VHS_LoadVideo、VHS_VideoCombine）與 LTX‑Video 2.3 流程節點。確認 LTX‑Video 2.3 基礎模型與 TheBurgstall「Googlyeyes」LoRA 已安裝，並可於 LTX 節點/群組（id: 2e37ecc9-770a-4ac2-972c-e953901f49d3）選取。",
-      "打開 VHS_LoadVideo 節點，選擇來源影片。用 skip_first_frames 修剪開頭，frame_count 設定要處理的畫格數（如 skip_first_frames: 60、frame_count: 480，處理第 60–540 幀）。",
-      "在 LTX 2.3 節點/群組選擇 LTX‑Video 2.3 基礎模型與 TheBurgstall 的 Googlyeyes LoRA。如有 LoRA 強度控制，建議從 1.0 開始，想要更細微可降低，效果不明顯可略增。",
-      "初次測試建議其他 LTX 設定維持預設。長片或高解析度影片可先降低 frame_count 測試品質與 VRAM 用量。",
-      "確認 LTX 輸出已連接 VHS_VideoCombine。確認幀率來自 VHS_LoadVideo，並於 VHS_VideoCombine 設定輸出檔名/預設值（如有）。",
-      "點擊 Queue Prompt 開始渲染。完成後於 ComfyUI 輸出資料夾找到影片。檢查效果，必要時調整 LoRA 強度或修剪參數再重跑。"
     ],
     "metaDescription": "在 ComfyUI 用 LTX‑Video 2.3 LoRA 為任何影片加上 Googly Eyes。用 VHS 節點快速剪輯、處理與匯出，效果一致。",
     "title": "Googly Eyes"
@@ -10230,14 +9768,6 @@
         "question": "可以加超過六個 moodboard 嗎？"
       }
     ],
-    "howToUse": [
-      "在 ComfyUI 載入 Krea 2 Moodboards 工作流程，確認已安裝 Krea2ImageNode 自訂節點。依節點文件，在節點設定或環境變數加入 Krea API 金鑰。",
-      "決定要先測試哪些區塊，略過其他分支。用 MarkdownNote 標籤快速找到每組（01–06）。",
-      "每個啟用分支，設定 PrimitiveNode：貼上 moodboard_id（可用 Author Notes 範例 UUID 或自有 ID）、輸入提示詞、選擇 moodboard_strength。若 Krea2ImageNode 版本有開放，可選種子與尺寸。",
-      "打開每組 SaveImage 節點，設定明確 filename_prefix（如 mb01_ethereal_），避免不同風格輸出檔案覆蓋。",
-      "點選 Queue Prompt 產生圖像。Krea2ImageNode 會對每個啟用分支呼叫 Krea 2 API，SaveImage 寫入輸出資料夾。",
-      "反覆調整：調 moodboard_strength 平衡風格與提示詞、優化提示詞、替換 moodboard ID，或複製分支增加更多風格變體。"
-    ],
     "metaDescription": "在 ComfyUI 測試與比較 Krea 2 moodboard 風格。六組平行分支，各自提示詞、moodboard ID 與乾淨 SaveImage 輸出。",
     "title": "Krea 2 Moodboards"
   },
@@ -10283,24 +9813,6 @@
   "83ff3768d42b": {
     "description": "根據參考圖像產生風格一致的影片。適合需要風格連貫的影片生成。",
     "extendedDescription": "Wan2.1 VACE 參考圖轉影片可將單張圖片轉為短片，保留參考圖的風格與主題，並依文字提示引入動態。流程核心為 WanVaceToVideo 節點，將載入的參考圖（LoadImage）與 CLIPTextEncode 編碼的提示詞結合。擴散主體由 Wan 2.1 VACE 模型提供——在「Load models here」群組用 UNETLoader 與 VAELoader 選擇 Wan2.1-VACE-1.3B 或 Wan2.1-VACE-14B。ModelSamplingSD3 節點設定採樣器，KSampler 負責去雜訊與步數、cfg 參數。若需風格適配，可用 LoraLoader 套用同家族 LoRA。\n\n採樣後，VAEDecode 從潛變量重建影格。TrimVideoLatent 可精確設定長度，「First Frame control」群組（ImageToMask、SolidMask、MaskToImage、RepeatImageBatch）可鎖定或保護首影格部分，強化主體或構圖一致性。PreviewImage 節點方便中途檢查。最後，CreateVideo 彙整影格，可用 SaveVideo（MP4）或 SaveAnimatedWEBP 匯出輕量預覽。作者建議：預設 steps=20、cfg=6.0 效果佳；若用 CausVid LoRA，步數降至 2–4、cfg 約 1.0。解析度方面，VACE-1.3B 適合 480p，VACE-14B 支援 480p 與 720p（渲染較慢）。",
-    "faqItems": [
-      {
-        "answer": "1.3B 適合 480p 快速草稿且 VRAM 需求低。14B 細節更好、時序穩定性高、支援 720p，但渲染時間較長且需更多記憶體。",
-        "question": "該選哪個模型：VACE-1.3B 還是 VACE-14B？"
-      },
-      {
-        "answer": "在 WanVaceToVideo 設定幀數。輔助節點「Value = Length(WanVaceToVideo) - 1」可讓 CreateVideo 保持同步。FPS 與輸出設定在 CreateVideo/SaveVideo 設定。用 TrimVideoLatent 可縮短或微調時長，無需重跑整個流程。",
-        "question": "如何控制影片長度與幀率？"
-      },
-      {
-        "answer": "啟用「First Frame control」群組。用 SolidMask 或 ImageToMask 定義保護區域，再用 MaskToImage 套用。搭配中等 cfg（約 6）與固定種子（KSampler）可提升身分與構圖穩定性。",
-        "question": "如何讓主體在各幀間保持一致？"
-      },
-      {
-        "answer": "可以。請用 LoraLoader 載入與 Wan diffusion 模型家族相符的 LoRA。CausVid LoRA 請依作者建議（步數 2–4，cfg 約 1.0）。模型不相符會降低品質或無法載入。",
-        "question": "這個流程可以用 LoRA 嗎？"
-      }
-    ],
     "metaDescription": "在 ComfyUI 利用 Wan2.1 VACE，從單張圖片生成風格一致的影片。可用提示詞引導動作，匯出 MP4 或動畫 WebP。",
     "title": "Wan2.1 VACE 參考圖轉影片"
   },
@@ -10791,14 +10303,6 @@
     "title": "Flux.2 Pro"
   },
   "8a90e1694881": {
-    "howToUse": [
-      "在 ComfyUI 載入 Skin Enhancer + Upscaler 工作流程。",
-      "使用 LoadImage 節點輸入圖像。",
-      "於提示區指定臉部特徵，如雀斑、鬍鬚等。",
-      "將降噪設定調整於 0.15 至 0.35 之間，以獲得最佳臉部細緻度。",
-      "依需求選擇功能開關，自訂圖像處理方式。",
-      "執行流程，並用 SaveImage 節點儲存強化後的 4K 圖像。"
-    ],
     "suggestedUseCases": [
       "為數位藝術專案製作高解析角色肖像。",
       "強化攝影作品臉部細節，打造專業作品集。",
@@ -11836,14 +11340,6 @@
     "title": "風格轉移 - Recraft 文字轉圖像"
   },
   "94ed41b87579": {
-    "howToUse": [
-      "將流程 JSON 載入 ComfyUI（拖曳檔案到畫布或用 ComfyUI Manager 匯入）。",
-      "開啟 Z-Image Turbo 節點（UUID f2fdebf6-dfaf-43b6-9eb2-7f70613cfdc1），輸入提示詞與（如有）負面提示詞。設定種子、步數、引導等參數。如節點有模型/vae 輸入，請指向你偏好的 checkpoint。",
-      "於同一節點（或連接的放大控制）設定輸出尺寸或放大倍率。建議先用 2x，細節乾淨不易過銳化。",
-      "點選 Queue Prompt（或執行），流程會先跑 T2I 階段再進入放大階段。ImageCompare 節點會產生原圖與放大圖的並排比較。",
-      "檢查比較圖，確認細節保留與雜訊狀況。可調整提示詞、種子、步數、引導或放大倍率再重跑。",
-      "滿意後，讓 SaveImage 節點將原圖與放大圖都存檔。可在 SaveImage 編輯檔名前綴，方便版本管理。"
-    ],
     "metaDescription": "從提示到成品：文字轉圖像內建放大與並排比較，於 ComfyUI 快速產生、比較並儲存高品質成果。"
   },
   "9654558acd06": {
@@ -12046,8 +11542,7 @@
       "用封面圖製作 podcast 或直播開場動畫，讓畫面隨音樂動態變化。",
       "產生氛圍短片：環境音樂＋單張靜態圖像的風格動態鏡頭。",
       "快速概念影片：反覆調整歌詞與風格標籤，探索不同視覺與音樂方向。"
-    ],
-    "title": "圖像 → 歌曲 → 音樂互動影片"
+    ]
   },
   "97efe22684e2": {
     "description": "利用 OpenAI GPT Image 1 API，從多種輸入生成圖像。",
@@ -12605,24 +12100,6 @@
   },
   "9d588c37e728": {
     "description": "用 Seedance-ready 提示詞製作精緻動態設計影片。",
-    "faqItems": [
-      {
-        "answer": "Seedance-ready 提示詞是針對 Seedance Motion Designer 設計的結構化簡明描述。流程用 GeminiNode 或 GeminiNanoBanana2，將你的簡報與視覺參考轉為明確、強調動態意圖（鏡頭、節奏、重點元素）的提示詞，提升一致性並減少反覆嘗試。",
-        "question": "什麼是 Seedance-ready 提示詞？為什麼要用 GeminiNode？"
-      },
-      {
-        "answer": "ByteDance2ReferenceNode 是圖像轉影片引擎，根據 Seedance 提示詞、上傳的基礎圖像與風格/品牌參考產生動畫序列，並可調整解析度、動態強度、長度/幀數、種子等參數。",
-        "question": "ByteDance2ReferenceNode 在流程中負責什麼？"
-      },
-      {
-        "answer": "有網路時可用 GeminiNode（雲端 LLM，提示詞更豐富）；需離線或資源有限時用 GeminiNanoBanana2（本地輕量版）。兩者都能產生 Seedance-ready 提示詞，依連線與資源選擇。",
-        "question": "什麼時候該用 GeminiNode，什麼時候用 GeminiNanoBanana2？"
-      },
-      {
-        "answer": "用高解析度乾淨基礎圖像，加入明確的品牌/風格參考。Seedance 提示詞保持簡潔明確——指定鏡頭、重點元素、節奏、轉場。於 ByteDance2ReferenceNode 調整動態強度、長度/幀數、種子。用 Generate UI Frames 預覽構圖再渲染完整影片。",
-        "question": "如何提升效果並控制動態？"
-      }
-    ],
     "howToUse": [
       "在 ComfyUI 載入工作流程，並閱讀 MarkdownNote 內的流程提示。",
       "於 Generate UI Frames 區塊，使用 LoadImage 匯入基礎圖像（如首頁或 App 畫面）。可選：載入額外品牌/風格參考圖，連接至 ByteDance2ReferenceNode 作為視覺參考。",
@@ -12631,14 +12108,7 @@
       "切換到 Generate Video 區塊。確認 ByteDance2ReferenceNode 已接收 Seedance 提示詞與圖像/參考輸入。設定主要參數（解析度、動態強度、長度/幀數、種子等）。用 PreviewImage/PreviewAny 檢查初始幀。",
       "滿意後，渲染完整序列並用 SaveVideo 匯出。你也可將同一 Seedance 提示詞用於外部 Seedance Motion Designer 進行更多迭代。"
     ],
-    "metaDescription": "ComfyUI 教學：用 Gemini 產生 Seedance 提示詞，結合 ByteDance2ReferenceNode，將 UI 截圖轉為動態設計動畫。",
-    "suggestedUseCases": [
-      "為產品首頁製作動態簡報或作品集片段（細微平移、CTA 強調、Logo 動畫）。",
-      "品牌揭示動畫，結合產品照與風格板作為參考。",
-      "行動 App UI 微動畫原型，展示流程與轉場。",
-      "社群用動態短片，突顯重點功能或促銷。",
-      "設計探索，建立新品牌的動態語言與節奏。"
-    ]
+    "metaDescription": "ComfyUI 教學：用 Gemini 產生 Seedance 提示詞，結合 ByteDance2ReferenceNode，將 UI 截圖轉為動態設計動畫。"
   },
   "9dac2dae8bfc": {
     "description": "用 Wan 2.2 Fun Camera Control 產生帶有平移、縮放、旋轉鏡頭運動的影片。",
@@ -12674,32 +12144,6 @@
   },
   "9e033fb4e06a": {
     "description": "上傳目標圖像與參考光源圖像。將目標圖像重現參考光線效果。\n\n",
-    "faqItems": [
-      {
-        "answer": "具有明顯光影細節的人像圖像效果最佳，模型能有效調整這些元素以符合參考光線。",
-        "question": "什麼類型的圖像最適合這個流程？"
-      },
-      {
-        "answer": "可以，雖然針對人像最佳化，但任何需要調整光線的圖像都可應用。",
-        "question": "這個流程可以用於非人像圖像嗎？"
-      },
-      {
-        "answer": "不需特殊硬體，但有 GPU 可大幅加快處理速度，特別是高解析度圖像。",
-        "question": "執行這個流程需要特殊硬體嗎？"
-      },
-      {
-        "answer": "可在流程中加入額外的圖像編輯提示詞，指定保留邊緣等細節。",
-        "question": "如何保留圖像中的特定細節？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 用 LoadImage 節點載入目標圖像。",
-      "用同一 LoadImage 節點上傳帶有理想光線的參考圖像。",
-      "確認選擇 Qwen-Image-Edit 模型以進行重光處理。",
-      "如有需要，可調整其他設定或提示詞（如保留 canny 邊緣細節）。",
-      "執行流程產生重光後的圖像。",
-      "用 SaveImage 節點儲存新的人像圖像。"
-    ],
     "metaDescription": "用 Portrait Relight 工作流程，根據參考光線調整圖像，提升與統一視覺效果。",
     "suggestedUseCases": [
       "為人像攝影加上類似棚拍的光影效果。",
@@ -13057,25 +12501,6 @@
   },
   "a0d7f0c8aa8c": {
     "description": "上傳圖像即可偵測人體姿態。支援單人與多人的場景偵測。",
-    "extendedDescription": "這個 ComfyUI 教學工作流程運行 SDPose-OOD，能在靜態圖像中偵測人物及其全身姿態，內建支援多人場景。核心偵測器包裝於子圖（節點類型 id 01b6a731-fb78-4070-9a38-c87146da9604），讓主畫布保持簡潔，同時獲得快速、精確的偵測。流程從 LoadImage 開始，可選擇用 ResizeImageMaskNode 標準化尺寸，然後將圖像送入 SDPose 子圖。偵測到的人物會用 DrawBBoxes 視覺化，並以 ImageBlend 疊加於原圖，方便閱讀且不破壞原圖。可用 PreviewImage 即時檢查結果，並用 SaveImage 匯出。\n\n此預設的優點是能快速從原始照片得到清楚的多人姿態偵測，幾乎無需設定。PrimitiveInt 節點可調整 max_detections，控制回傳人數——適合人多的場景。流程預設需 sdpose_wholebody_fp16.safetensors checkpoint（見模型連結），也可搭配流程中註明的 RT-DETR 變體，提升人物定位穩定性。若需更進階的輸出（如原始關鍵點、信心分數、自訂閾值），可右鍵子圖選「Unpack Subgraph」將內部輸出接出。",
-    "faqItems": [
-      {
-        "answer": "支援。請用 PrimitiveInt 節點設定 max_detections，場景人多時可提高數值讓偵測器回傳更多人。",
-        "question": "這個流程支援同一張圖多個人嗎？"
-      },
-      {
-        "answer": "請下載 sdpose_wholebody_fp16.safetensors 至 ComfyUI/models/checkpoints。流程也會用到 RT-DETR 變體，請依流程內模型連結下載至指定資料夾。新增模型後請重啟 ComfyUI。",
-        "question": "需要哪些模型？要放在哪裡？"
-      },
-      {
-        "answer": "預設以 DrawBBoxes 與 ImageBlend 疊加圖像為主。若要匯出原始關鍵點或分數，請右鍵 SDPose 子圖選「Unpack Subgraph」，將相關輸出接出並連到適合的儲存節點。",
-        "question": "可以匯出姿態關鍵點還是只能疊加圖？"
-      },
-      {
-        "answer": "可提高 max_detections，提供更高解析度輸入（善用 ResizeImageMaskNode），並確認模型檔案正確載入。建議使用 GPU 以獲得更快、更穩定的結果。",
-        "question": "如何提升大圖或人多場景的偵測品質？"
-      }
-    ],
     "metaDescription": "使用 SDPose-OOD 在 ComfyUI 偵測並預覽圖像中的多人姿態。可調整最大偵測數，乾淨疊加，輕鬆匯出。",
     "suggestedUseCases": [
       "批次審查團體照，快速定位與計算人數，便於後續編輯。",
@@ -13089,24 +12514,6 @@
   "a0e9a3b16f63": {
     "description": "用簡單提示詞精確編輯你的輸入影片。",
     "extendedDescription": "此工作流程讓你能用單一結構化提示詞，透過 Google 的 Gemini Omni Video（GeminiVideoOmni 節點）精確編輯輸入影片。流程從 LoadVideo 載入來源影片，將影格與指令送至 GeminiVideoOmni 執行影片轉影片轉換。內含名為 Prompt Constructor 的小型子圖（子圖 id: 331103d2-d660-4a88-abf0-1117dc46b2df），協助你組合適合模型的提示詞，並包含 Gemini Omni Video 兩個必要參數：時長與長寬比。輸出可即時用 PreviewAny 預覽，最後用 SaveVideo 匯出。\n\n技術上，流程將時間（如 duration: 5s）與空間（如 aspect ratio: 16:9）限制直接嵌入提示詞，有助於產生穩定、時序一致的編輯。流程內的 MarkdownNote 節點提供操作指引與範例，方便快速反覆調整。這些節點組合成一個緊湊的提示詞驅動視覺特效、色彩/風格變換或局部修改流程，無需手動關鍵影格或複雜合成。",
-    "faqItems": [
-      {
-        "answer": "Gemini Omni Video 模型需這兩個欄位以確定時間與空間限制。明確提供可避免時序漂移、裁切或黑邊，提升整體一致性。請用 Prompt Constructor 子圖正確加入。",
-        "question": "為什麼提示詞要包含時長與長寬比？"
-      },
-      {
-        "answer": "可能會出現截斷、重複或時序錯誤。建議將提示詞時長設為 LoadVideo 來源片長（秒），確保編輯逐格對齊。",
-        "question": "如果提示詞時長與來源片長不符會怎樣？"
-      },
-      {
-        "answer": "請將提示詞的長寬比設為來源影片一致。例如輸入為 1920x1080，請用 aspect ratio: 16:9。長寬比不符會產生黑邊或裁切。",
-        "question": "如何避免輸出拉伸或裁切？"
-      },
-      {
-        "answer": "本流程僅針對視覺編輯。若需音訊，請將編輯後影片與原音軌於影片編輯器或指令工具合併。",
-        "question": "這個流程會處理音訊嗎？"
-      }
-    ],
     "metaDescription": "在 ComfyUI 使用 Gemini Omni Video 進行提示詞導向影片編輯。載入影片、設定時長與長寬比、預覽並快速匯出乾淨成品。",
     "suggestedUseCases": [
       "風格開發與色彩重製：用明確時長與長寬比控制，為短片套用一致色調或電影風格。",
@@ -13329,24 +12736,6 @@
   },
   "a3e50e79cb89": {
     "description": "用文字提示生成高品質 720p 影片，支援電影級鏡頭控制、情感表現與物理模擬。多種風格（寫實、動畫、3D）與文字渲染。",
-    "faqItems": [
-      {
-        "answer": "草稿建議 20 步。正式輸出可調高至 30–40 步，維持 720p 基礎解析度，並啟用 HunyuanVideo15SuperResolution。若需 1080p，請用潛變量升級路徑，但運算時間會增加。",
-        "question": "如何提升品質又不拖慢渲染？"
-      },
-      {
-        "answer": "降低寬高或幀數，weight_dtype 設 fp8_e4n3fn，改用 VAEDecodeTiled，關閉 1080p 升級群組。關閉其他 GPU 應用，必要時降低 CFG 或步數。",
-        "question": "遇到 OOM 或黑畫面怎麼辦？"
-      },
-      {
-        "answer": "在提示詞明確描述鏡頭（如「手持特寫、慢推進、拉焦、情感微笑」），可加上鏡頭與光線描述（如「35mm、黃昏、體積光」）。語句簡潔，避免衝突指令。",
-        "question": "如何控制影片鏡頭運動與情感？"
-      },
-      {
-        "answer": "EasyCache 會快取中間編碼，加速小幅提示詞調整時的運算（僅小改動時適用）。會略降畫質，建議開發階段用，正式輸出時關閉。",
-        "question": "EasyCache 有什麼作用？什麼時候用？"
-      }
-    ],
     "suggestedUseCases": [
       "電影、廣告概念預覽，支援鏡頭運動控制。",
       "社群短片、風格化（寫實、動畫、3D）動態情境板。",
@@ -13796,34 +13185,7 @@
     ],
     "title": "Flux.2 Klein 9B：圖像擴展"
   },
-  "a8ef15a4ae2c": {
-    "faqItems": [
-      {
-        "answer": "流程支援標準格式如 JPEG、PNG。請確保圖像 5MB 以下、解析度 2048×2048 以內。",
-        "question": "支援哪些圖像格式？"
-      },
-      {
-        "answer": "可以，RecraftCrispUpscaleNode 可依需求調整增強參數。",
-        "question": "可以調整細節增強程度嗎？"
-      },
-      {
-        "answer": "請用 ImageCompare 節點，並排檢視原圖與升級圖像。",
-        "question": "如何比對原圖與增強後圖像？"
-      },
-      {
-        "answer": "可以，請用 MarkdownNote 節點記錄流程調整或備註。",
-        "question": "流程中可以記錄調整內容嗎？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 Recraft：銳利升級圖像修復工作流程。",
-      "用 LoadImage 節點上傳低解析或雜訊圖像（建議 5MB 以下、2048×2048 以內）。",
-      "設定 RecraftCrispUpscaleNode，調整所需增強參數。",
-      "執行流程，利用 Recraft 模型升級圖像。",
-      "用 ImageCompare 節點比對原圖與增強後圖像。",
-      "用 SaveImage 節點儲存高解析輸出。"
-    ]
-  },
+  "a8ef15a4ae2c": {},
   "a8f813117159": {
     "description": "一鍵 SCAIL 姿態控制，根據參考圖像構圖自動對齊。",
     "faqItems": [
@@ -13882,17 +13244,9 @@
       "行銷與社群素材：快速 A/B 測試不同平台或活動的頭像光線。",
       "概念藝術光線研究（無需重繪或重雕），同時保留核心特徵。",
       "故事板與提案簡報，快速產生固定角色的多種電影感肖像。"
-    ],
-    "title": "角色肖像重光"
-  },
-  "a9294d9380a6": {
-    "suggestedUseCases": [
-      "快速放大圖像用於簡報或報告，重視處理速度。",
-      "升級網頁用圖像，對細節變化容忍度高。",
-      "用傳統方法放大圖像供列印，維持自然外觀。",
-      "將數位藝術作品放大展示，避免 AI 產生異常細節。"
     ]
   },
+  "a9294d9380a6": {},
   "a9f66528e0d7": {
     "description": "上傳參考圖像或指定起訖影格。產生語意精確控制、片長更長、敘事連貫的影片。",
     "extendedDescription": "Kling O3：FLF2V 工作流程專為產生語意精確控制、敘事連貫的影片而設計。流程採用 Kling O3 模型，能在維持影格一致性的同時，細緻控制影片故事線。透過 SaveVideo、LoadImage、BatchImagesNode 等節點，使用者可上傳參考圖像引導影片內容，或指定起訖影格以結構化敘事。KlingOmniProFirstLastFrameNode 是流程關鍵，能無縫銜接影格，確保敘事流暢不中斷。特別適合需長片段且主題一致的影片創作。",
@@ -13964,33 +13318,6 @@
     "title": "影片轉線稿／Canny 邊緣"
   },
   "aac8b0d80e73": {
-    "extendedDescription": "SeedVR2：影片升級工作流程旨在提升影片解析度，使其適用於高畫質顯示。此流程採用專為影片升級任務設計的 SeedVR2 模型。流程從 LoadVideo 節點載入影片，透過 GetVideoComponents 節點分解出每一幀，再利用 SeedVR2_VideoUpscaler 自訂節點進行升級，運用先進演算法提升解析度並維持畫質。升級後的幀會以 CreateVideo 節點重新組合成影片，最後用 SaveVideo 節點儲存。這對於提升舊影片或低解析度影片的品質特別有用，讓畫面更清晰細緻。\n\n技術上，流程會逐幀處理影片，讓升級過程更精確可控。ImageScale 節點可調整解析度設定，依輸出影片高度自動調整，確保長寬比不變，觀賞體驗順暢。SeedVR2 模型以細節增強且不產生明顯雜訊著稱，非常適合影片升級。透過此流程，您可將標準畫質影片轉換為現代高畫質內容，適用於各種平台。",
-    "faqItems": [
-      {
-        "answer": "SeedVR2_VideoUpscaler 節點的解析度設定以輸出影片高度為主。請選擇符合需求的格式，例如 1080p 或 4K。",
-        "question": "最佳效果應使用哪些解析度設定？"
-      },
-      {
-        "answer": "目前此流程設計為一次處理一部影片。您可依序載入並升級多部影片。",
-        "question": "可以同時處理多部影片嗎？"
-      },
-      {
-        "answer": "SeedVR2 模型設計上會盡量減少雜訊並增強細節，但最終效果仍取決於原始影片品質。",
-        "question": "升級過程會產生雜訊或偽影嗎？"
-      },
-      {
-        "answer": "處理時間取決於影片長度與選擇的解析度。解析度越高、影片越長，所需時間越久。",
-        "question": "升級處理需要多久？"
-      }
-    ],
-    "howToUse": [
-      "使用 LoadVideo 節點將影片載入工作流程。",
-      "用 GetVideoComponents 節點分解影片幀。",
-      "套用 SeedVR2_VideoUpscaler 節點，將每一幀升級至所需解析度。",
-      "用 CreateVideo 節點將升級後的幀重新組合成影片。",
-      "用 SaveVideo 節點儲存最終高畫質影片。"
-    ],
-    "metaDescription": "使用 SeedVR2：影片升級工作流程，將低解析度影片轉換為高畫質，採用先進升級技術。",
     "suggestedUseCases": [
       "將舊家庭影片升級為現代高畫質格式。",
       "提升低解析度影片內容，適合串流平台播放。",
@@ -14010,24 +13337,6 @@
   },
   "ac37ba4d362c": {
     "description": "Klein 家族中最快速的變體。適合互動應用、即時預覽與對延遲要求高的生產場景。",
-    "faqItems": [
-      {
-        "answer": "Flux.2 Klein 模型針對速度與效能最佳化，特別適合需低延遲的應用場景，如即時預覽與互動編輯。",
-        "question": "Flux.2 Klein 模型為何適合即時應用？"
-      },
-      {
-        "answer": "雖然本流程以單張即時編輯為主，但可透過 LoadImage 節點重複操作，實現多張圖像的批次處理。",
-        "question": "此流程可用於批次處理多張圖像嗎？"
-      },
-      {
-        "answer": "可在 7b34ab90-36f9-45ba-a665-71d418f0df18 節點內調整參數，依需求自訂圖像編輯效果。",
-        "question": "如何調整圖像編輯參數？"
-      },
-      {
-        "answer": "有，請參考 [Subgraph docs](https://docs.comfy.org/interface/features/subgraph) 以深入了解子圖在流程中的運作方式。",
-        "question": "有關此流程子圖的說明文件嗎？"
-      }
-    ],
     "howToUse": [
       "將「Flux.2 [Klein] 4B Distilled：圖像編輯」工作流程載入 ComfyUI。",
       "使用 LoadImage 節點匯入您的圖像檔案。",
@@ -14161,8 +13470,6 @@
     "title": "合成產品重光"
   },
   "aeb71e383642": {
-    "description": "使用 Qwen3.5 模型分析輸入圖像，自動產生描述性文字提示。此流程可進行圖像標註與反向提示工程。",
-    "extendedDescription": "本流程示範如何在 ComfyUI 內用 Qwen3.5 分析圖像並產生可直接用於生成的描述性提示。它同時具備圖像標註與反向提示工程功能：您提供圖像（LoadImage），TextGenerate 節點（由 Qwen3.5 驅動）會回傳結構化描述或可用於生成的提示語，可直接貼入圖像生成流程。\n\n技術上，CLIPLoader 節點指向存放於 models/text_encoders/ 下的 Qwen3.5 權重（qwen3.5_4b_bf16.safetensors）。該模型輸入 TextGenerate 節點，接受載入的圖像與指令提示（如「產生 3 組簡潔、適合擴散模型的提示」）。節點執行推論後回傳文字，您可用 PreviewAny 檢視。流程內的 MarkdownNote 節點提供即時指引與提示範例，方便調整指令、溫度、token 長度等參數以優化結果。",
     "faqItems": [
       {
         "answer": "除了基本描述外，您可在 TextGenerate 指令中指定格式，讓流程產生結構化、適合擴散模型的提示（主題、媒材、鏡頭、光線、風格與負面）。",
@@ -14193,7 +13500,6 @@
   },
   "aeb81743ddf7": {
     "description": "上傳 8 張圖像（依順序），作為 7 段 Kling 3.0 FFLF 影片的關鍵幀。",
-    "extendedDescription": "本 ComfyUI 教學帶您用分鏡表工作流程，將 8 張有順序的圖像轉為結構化分鏡表與 7 組相鄰關鍵幀對，供 Kling 3.0 FFLF 影片生成。流程以 LoadImage 與 BatchImagesNode 載入檔案，嚴格依左至右時序排列。多個自訂／工具節點（ID：f7abaa3a-5e87-4354-bab6-f43320cd490f、02da9128-7c15-4c46-96bc-1dd68e5bc490、3426003b-7b3a-4d37-8a2f-e0f8adb05712、c61d617f-c72d-4f4c-8659-bd6f884d1a1e、4b301c11-bc16-4096-9441-e0648a04aa4d、2ab1ef49-3518-4f71-b703-f8ef12f32214、b3fe4254-e196-429e-9f45-96c92113e406）負責版面、成對分割（1-2、2-3…7-8）與下游影片節點包裝。PrimitiveNode 提供 1080p 解析度、幀率、每段時長與可選留白等核心參數，Reroute 節點則維持流程圖整潔。SaveVideo 可快速輸出 1080p 預覽，方便確認順序與構圖再進行正式生成。\n\nFFLF（首／末幀引導）生成時，每對相鄰圖像會送入 Kling 3.0 節點，合成受首尾幀約束的動態片段，適合 7 段連貫、可控的轉場。若啟用 Gemini-3.1-flsih-lite 輔助節點，可自動摘要每對間的鏡頭意圖，協助提示一致（僅為元資料，非必要）。此流程能快速驗證連貫性，並批次產生七段 1920×1080 高畫質影片。",
     "faqItems": [
       {
         "answer": "設計上要產生 7 組 FFLF 影片，每對相鄰幀為一組（1–2、2–3…7–8）。如需更多或更少段落，可自行複製／刪除分割路徑。",
@@ -14212,22 +13518,7 @@
         "question": "Kling 3.0 執行失敗或逾時，該怎麼辦？"
       }
     ],
-    "howToUse": [
-      "在 ComfyUI 載入「步驟三：分鏡表工作流程」JSON，確認所有節點皆為綠燈（LoadImage、BatchImagesNode、PrimitiveNode、SaveVideo、Kling 3.0 及輔助節點）。",
-      "依故事順序匯入 8 張圖像。可用 BatchImagesNode 一次多檔載入（確保檔名排序正確），或分別設定各 LoadImage 節點。建議圖像皆為 16:9，避免 1080p 輸出時裁切。",
-      "於 PrimitiveNode 設定 1920×1080 解析度（1080p）、FPS 與每段時長。這些參數同時影響預覽節奏與 Kling 3.0 請求時序。",
-      "如需自動產生鏡頭摘要，可啟用 Gemini-3.1-flsih-lite 節點。這些說明可作為 Kling 3.0 提示的輔助（僅為元資料，非必要）。",
-      "執行流程，SaveVideo 會產生 1080p 分鏡表預覽。請確認幀順序、比例與節奏無誤再進行 FFLF 生成。",
-      "執行 Kling 3.0 FFLF 節點，產生 7 段影片（1–2、2–3…7–8）。請於 output/video 目錄檢查儲存的片段。如有問題，可於 PrimitiveNode 調整順序／時長後重跑。"
-    ],
-    "metaDescription": "用 ComfyUI 與 Kling 3.0，將 8 張關鍵幀製作成 1080p 分鏡表與 7 段 FFLF 影片。批次圖像、確認順序、產生平滑可控轉場。",
-    "suggestedUseCases": [
-      "分鏡到動態：驗證視覺敘事，再將每段轉場製作成引導影片。",
-      "產品特寫展示：多角度特寫間平滑轉場，提升產品影片質感。",
-      "角色旋轉展示：多姿勢關鍵幀間插值，製作風格化動態研究。",
-      "前後對照：清楚穩定地展示設計變化或狀態轉換。",
-      "場景切換：跨場景轉場時維持構圖一致性。"
-    ]
+    "metaDescription": "用 ComfyUI 與 Kling 3.0，將 8 張關鍵幀製作成 1080p 分鏡表與 7 段 FFLF 影片。批次圖像、確認順序、產生平滑可控轉場。"
   },
   "aeda3ae212cd": {
     "description": "上傳一張圖示參考圖，於提示欄輸入品牌資訊，生成 9 款獨特且符合品牌風格的圖示資產。",
@@ -15230,32 +14521,6 @@
     "title": "LTX-2.3：FLF2V"
   },
   "bd874c5e02d6": {
-    "faqItems": [
-      {
-        "answer": "需要。GeminiNode 需 Gemini API 金鑰產生提示詞，ElevenLabs 節點需 ElevenLabs API 金鑰選語音/克隆語音與 TTS。若無 Gemini，可手動撰寫 speech 與 scene 提示詞跳過該步驟。",
-        "question": "執行此流程需要 API 金鑰嗎？"
-      },
-      {
-        "answer": "ElevenLabsTextToSpeech 產生的旁白會直接送入 LTX‑2.3 影片節點，該節點會根據音訊對齊嘴型。確保最終 TTS 檔即為影片音訊來源，即可精準唇形同步。",
-        "question": "流程如何確保唇形與語音同步？"
-      },
-      {
-        "answer": "可以。用 LoadAudio 載入你的旁白，並連接到 Create Video 群組原本 TTS 音訊的位置即可。此時可跳過 ElevenLabsTextToSpeech 步驟。",
-        "question": "可以用自錄旁白取代 TTS 嗎？"
-      },
-      {
-        "answer": "GeminiNode 會回傳 speech 與 scene 兩段文字。RegexExtract 會將回應解析為乾淨的 speech 提示（給 ElevenLabsTextToSpeech）與 scene 提示（給 LTX‑2.3 影片節點），確保流程穩定。",
-        "question": "RegexExtract 在流程中有什麼作用？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入流程，開啟 MarkdownNote 取得畫布提示。確認已於 GeminiNode 與 ElevenLabs 節點設定 API 金鑰。",
-      "於 Load Image 上傳參考圖片。執行 Create Prompt 群組，讓 GeminiNode 產生帶表情標籤的演講稿與場景描述。RegexExtract 會自動分離兩段輸出。",
-      "選擇語音：可用 ElevenLabsVoiceSelector 選預設語音，或用 ElevenLabsInstantVoiceClone 上傳 1–2 分鐘乾淨樣本自建語音。將選定語音輸出連至 ElevenLabsTextToSpeech。",
-      "生成旁白：將 speech 提示詞貼上或傳遞給 ElevenLabsTextToSpeech 並執行。用 PreviewAny 試聽音訊，必要時用 SaveAudioMP3 儲存。",
-      "製作影片：將場景描述與生成音訊送入 Create Video 群組內的 LTX‑2.3 影片節點（UUID: 98fb87e2-23b5-4ecb-aacc-365912414a12）。可依需求調整時長或其他參數。",
-      "執行最終節點圖。於 PreviewAny 檢查結果，SaveVideo 匯出。若本機運算且需更銳利畫質，請於 latent_upscale_models 資料夾放置 LTX 放大模型（ltx-2.3-spatial-upscaler-x2-1.1.safetensors）再渲染。"
-    ],
     "metaDescription": "ComfyUI 工作流程：從圖片自動生成腳本，用 ElevenLabs 克隆語音，並用 LTX‑2.3 製作唇形同步 UGC 影片。",
     "suggestedUseCases": [
       "UGC 產品展示：將產品圖片轉為品牌語音短講解影片。",
@@ -15504,14 +14769,6 @@
   },
   "c01a333cfbd3": {
     "description": "Ovis-Image 是專為高品質文字渲染優化的 7B 文字轉圖像模型。即使在運算資源有限下，也能精確生成含有文字內容的圖像。",
-    "howToUse": [
-      "在 ComfyUI 載入「Ovis-Image 文字轉圖像」工作流程。",
-      "確認 Ovis-Image 模型已安裝（詳見 Comfy-Org/Ovis-Image 模型頁於 Hugging Face）。如模型路徑缺失，請開啟 Subgraph 設定或確認路徑。",
-      "選取 Subgraph 節點（ID: 5a9f8bf0-ed77-40e3-aca8-c7c1a0bf54e1），輸入提示。為最佳可讀性，請輸入欲渲染的精確文字與簡單風格描述（如「極簡海報，文字 'OPEN HOUSE'，粗體無襯線」）。",
-      "於 Subgraph 調整圖像尺寸與種子等設定。如有步數或引導強度選項，可微調以平衡細節與風格。建議文字簡短，避免過多特殊符號以提升清晰度。",
-      "排隊執行提示。於 ComfyUI 輸出資料夾查看 SaveImage 節點產生的圖像。",
-      "反覆調整提示內容、大小寫、畫布尺寸或種子，探索不同變化。如需自訂預設值，可開啟 Subgraph 內部（參考 ComfyUI Subgraph 指南）。"
-    ],
     "metaDescription": "用 Ovis-Image 7B 模型於 ComfyUI 生成含有精確可讀文字的圖像。子圖驅動流程，簡易控制，一鍵儲存。",
     "suggestedUseCases": [
       "需直接在圖像中嵌入清晰標題的社群圖或橫幅。",
@@ -15818,7 +15075,6 @@
   },
   "c2c4b45b7df5": {
     "description": "統一角色動畫與替換框架，精確複製動作與表情。",
-    "extendedDescription": "此 ComfyUI 工作流程展示如何用 Wan 2.2 Animate 影片擴散模型，統一進行角色動畫與替換。流程會從輸入影片擷取動作、分割目標主體，並合成新角色（或重塑原角色），讓其跟隨原始動作。核心組件包含 UNETLoader 載入 Wan2_2-Animate-14B_fp8_e4m3fn_scaled_KJ.safetensors，VAELoader 解碼影格，CLIPLoader 與 CLIPTextEncode 處理正/負面提示詞，SaveVideo 輸出最終影片。動作線索由 comfyui_controlnet_aux 的 DWPreprocessor（人體姿態/全身關鍵點）產生，主體分割則用 ComfyUI-segment-anything-2 的 DownloadAndLoadSAM2Model 與 Sam2Segmentation。若需鎖定身份或風格，可用 CLIPVisionLoader + CLIPVisionEncode 提供額外參考條件，LoraLoaderModelOnly 可注入角色 LoRA。\n\n技術細節：流程將 LoadVideo 接至 GetVideoComponents，預處理背景與主體：Sam2Segmentation 產生角色遮罩（用戶以「綠點」標記），DWPreprocessor 擷取每格姿態。PixelPerfectResolution 確保尺寸適合 GPU 並符合 WanAnimateToVideo 限制（寬高須為 16 的倍數）。ModelSamplingSD3 控制 Wan UNet 的採樣器與排程，comfyui-kjnodes 工具協助 FP8 模型最佳化。最終可彈性進行動作一致的角色替換或重塑——用單張參考圖、LoRA 與提示詞引導身份與外觀，同時保留原始動作。",
     "faqItems": [
       {
         "answer": "必需：Wan2_2-Animate-14B_fp8_e4m3fn_scaled_KJ.safetensors（UNETLoader）、VAELoader、CLIPLoader、CLIPTextEncode、SaveVideo。引導與遮罩：comfyui_controlnet_aux（DWPreprocessor）、ComfyUI-segment-anything-2（DownloadAndLoadSAM2Model、Sam2Segmentation）。選用：CLIPVisionLoader/CLIPVisionEncode（參考圖條件）、LoraLoaderModelOnly（角色 LoRA）、comfyui-kjnodes 工具。",
@@ -15844,14 +15100,6 @@
       "步驟 3 提供身份/風格引導：右鍵畫布 Load Image 載入參考圖，或先執行一次自動擷取首格。用 SAM2 時，按住 Shift 點擊加綠點標記角色；用 MaskPreview/PreviewImage 微調分割。",
       "步驟 2 編寫提示詞，用 CLIPTextEncode 輸入明確正面提示（如「角色在房間跳舞」），負面提示可參考範例（去除模糊、雜訊、低品質）。ModelSamplingSD3 調整步數/排程/CFG 以平衡品質與速度。",
       "執行 Sampling + video output 分組。檢查中間預覽，SaveVideo 輸出最終影片（如有音訊可從 GetVideoComponents 重新附加）。如結果閃爍或身份漂移，請增加步數、固定種子、加強遮罩或降低解析度。"
-    ],
-    "metaDescription": "用 Wan 2.2 Animate 於影片中動畫或替換角色。SAM2 遮罩 + DW 姿態保留動作，支援重塑或換臉。ComfyUI 教學。",
-    "suggestedUseCases": [
-      "角色替換：將演員換成風格化虛擬角色或品牌吉祥物，保留原始表演。",
-      "舞蹈/動作重現：用熱門影片的肢體動作驅動新角色。",
-      "連戲修正：保留動作與場景，僅更新服裝、色彩或美術風格。",
-      "前期視覺化：在正式製作前快速嘗試不同角色外觀。",
-      "社群短片：快速進行身份或風格替換，無需手動去背。"
     ]
   },
   "c365c23d9a69": {
@@ -16048,7 +15296,6 @@
   },
   "c666b9b4014e": {
     "description": "上傳任意圖像，套用 Squish It LoRA 效果。用 LTX-2 I2V 模型產生壓扁動畫。",
-    "extendedDescription": "此 ComfyUI 工作流程「用 LTX-2 I2V 與 LoRA 壓扁動畫特效」可將靜態圖像轉為動態壓扁動畫。流程運用 LTX-2 I2V 模型，將上傳圖像套用 Squish It LoRA 效果，產生獨特動畫序列。設計直覺，包含 LoadImage 載入圖像、SaveVideo 匯出動畫等節點。b7c2d337-c38d-4c04-922b-2d638449d13e 節點負責動畫轉換，確保動畫流暢一致。\n\n技術上，流程先用 LoadImage 載入圖像，再經子圖節點處理，套用 Squish It LoRA 效果。此效果特別適合製作誇張、卡通感動畫，兼具趣味與視覺衝擊。LTX-2 I2V 模型負責將圖像資料轉為反映壓扁效果的影片序列。最終影片用 SaveVideo 匯出，方便分享或後續編輯。此流程特別適合想為圖像增添趣味動畫效果的創作者與內容製作者。",
     "faqItems": [
       {
         "answer": "LoadImage 節點支援常見圖像格式，如 JPEG、PNG、BMP。",
@@ -16401,32 +15648,6 @@
     "title": "Runway：參考圖像生成新圖"
   },
   "cc053bb55df6": {
-    "faqItems": [
-      {
-        "answer": "Anima 模型是專為動漫與非寫實風格訓練的文字轉圖像生成模型，能創作具動漫美學的圖像。",
-        "question": "什麼是 Anima 模型？"
-      },
-      {
-        "answer": "可於 KSampler 節點調整步數與 CFG scale，數值提高可增強細節與風格，但處理時間也會增加。",
-        "question": "如何提升生成圖像品質？"
-      },
-      {
-        "answer": "Anima 模型設計目標即為生成非寫實、動漫風格圖像，並非追求寫實效果。",
-        "question": "為什麼生成圖像看起來不寫實？"
-      },
-      {
-        "answer": "流程可處理較高解析度，但最佳化於約 1MP 圖像。更大尺寸需更多運算資源，且未必提升動漫風格表現。",
-        "question": "這個流程能產生高解析度圖像嗎？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入 Anima 動漫風文字轉圖像生成流程。",
-      "使用 VAELoader 與 UNETLoader 節點載入必要模型。",
-      "用 Image Size 節點設定圖像尺寸，建議約 1MP 以獲最佳效果。",
-      "將文字提示輸入 CLIPTextEncode 節點，描述你想生成的動漫風格圖像。",
-      "於 KSampler 節點調整步數與 CFG scale，細緻化圖像細節與風格。",
-      "執行流程並用 SaveImage 節點儲存生成圖像。"
-    ],
     "metaDescription": "用 Anima 模型在 ComfyUI 依文字提示生成動漫風格圖像。可調整步數與 CFG scale 精細化結果。",
     "suggestedUseCases": [
       "為故事或遊戲設計獨特動漫風概念圖。",
@@ -16516,24 +15737,6 @@
   },
   "cc2f8a4091d3": {
     "description": "用 OpenAI GPT Image 1 API，根據文字提示生成圖像。",
-    "faqItems": [
-      {
-        "answer": "具體描述、明確場景或主題的提示效果最佳。包含顏色、物件、動作等細節可提升生成品質。",
-        "question": "哪些文字提示最適合這個流程？"
-      },
-      {
-        "answer": "可以，SaveImage 節點可自訂儲存格式，如 JPEG 或 PNG。",
-        "question": "生成圖像可以儲存為不同格式嗎？"
-      },
-      {
-        "answer": "可以，圖像生成並儲存後，可用圖像編輯軟體或 ComfyUI 其他節點進一步處理。",
-        "question": "生成後可以再編輯圖像嗎？"
-      },
-      {
-        "answer": "模型能解析並視覺化多種概念，包括抽象主題，但提示的明確性與細節會影響結果。",
-        "question": "OpenAI GPT-Image-1 模型如何處理抽象概念？"
-      }
-    ],
     "suggestedUseCases": [
       "根據描述為遊戲或電影創作概念美術。",
       "根據產品描述生成行銷素材視覺內容。",
@@ -16667,31 +15870,6 @@
     "title": "Chatter Box：語音克隆與 TTS"
   },
   "cd929d504424": {
-    "faqItems": [
-      {
-        "answer": "適用於各類圖像，包括人像、風景、數位藝術，特別適合需細節增強與人臉修復的情境。",
-        "question": "這流程適合增強哪些類型圖像？"
-      },
-      {
-        "answer": "需要，請於允許 '127.0.0.1' 或 'localhost' 存取的安全網路環境下使用 API 節點。",
-        "question": "使用 API 節點需要特殊設定嗎？"
-      },
-      {
-        "answer": "可以，流程內 PrimitiveInt 節點可自訂輸出圖像尺寸。",
-        "question": "可以調整增強後圖像的輸出尺寸嗎？"
-      },
-      {
-        "answer": "流程設計以單張圖像增強為主，但可經額外設定支援多圖像連續處理。",
-        "question": "這流程適合批次處理嗎？"
-      }
-    ],
-    "howToUse": [
-      "載入 ComfyUI 工作流程，並確認網路環境安全。",
-      "用 LoadImage 節點上傳欲增強的圖像。",
-      "用 PrimitiveInt 節點設定輸出圖像尺寸。",
-      "執行流程，經 TopazImageEnhance 節點處理圖像。",
-      "處理完成後，用 SaveImage 節點將增強圖像匯出至指定位置。"
-    ],
     "metaDescription": "用 Topaz Reimagine 模型於 ComfyUI 增強圖像，專業級細節還原與人臉增強。",
     "title": "Topaz：圖像增強"
   },
@@ -16892,32 +16070,6 @@
   "d16e25ecd710": {
     "description": "",
     "extendedDescription": "Ohneis - 產品圖工作流程是 ComfyUI 的精簡批次處理管線，能將產品照片批次處理成乾淨一致的素材，並可選擇產生動態短片。流程以 LoadImage 與 BatchImagesNode 載入一張或多張原始照片，並對整批圖片套用相同處理。圖像經 GeminiImage2Node 處理，進行核心圖像轉圖像（如增強、風格統一、輕微修圖等）。流程內含自訂工具節點（ID: f4fca0c6-bff8-4410-84df-a9d8961ce181），可於前後處理階段進行尺寸調整、補邊、色彩/格式標準化等，最終用 SaveImage 輸出。\n\n如需動態，ByteDance2FirstLastFrameNode 會以批次首尾兩張處理後的靜態圖進行插值，產生平滑過渡的短片（如平移、旋轉、揭示等）。SaveVideo 輸出最終影片。結合批次一致性（BatchImagesNode）、可控圖像轉圖像（GeminiImage2Node）、首尾影格插值（ByteDance2FirstLastFrameNode），非常適合電商目錄與社群產品短片，設定簡單。",
-    "faqItems": [
-      {
-        "answer": "GeminiImage2Node 會對每張輸入圖像進行主要的圖像轉圖像處理（如增強或風格統一）。實際效果取決於你在流程中設定的參數。",
-        "question": "GeminiImage2Node 在這個流程中負責什麼？"
-      },
-      {
-        "answer": "它會取兩張處理後的靜態圖（通常為批次首尾），插值產生新影格，形成平滑過渡的短片。可調整影格數或時長控制動態長度與平滑度，最後用 SaveVideo 輸出。",
-        "question": "ByteDance2FirstLastFrameNode 如何產生影片？"
-      },
-      {
-        "answer": "這是用於前後處理的工具節點，可調整尺寸、補邊、格式等。請打開節點檢查參數，確保符合目標輸出（如方形縮圖或特定解析度）。",
-        "question": "自訂節點 f4fca0c6-bff8-4410-84df-a9d8961ce181 有什麼用途？"
-      },
-      {
-        "answer": "可以，但建議先標準化輸入。請用自訂節點統一解析度/比例，這樣 GeminiImage2Node 處理才會一致，ByteDance 插值也不會變形。",
-        "question": "可以處理不同尺寸與方向的圖片批次嗎？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入流程，確認已安裝 GeminiImage2Node 與 ByteDance2FirstLastFrameNode 等必要自訂節點。如有缺少，請安裝對應自訂節點包並重啟 ComfyUI。",
-      "將輸入圖片連接到 LoadImage（單張）或 BatchImagesNode（資料夾多圖）。確認圖片解析度正確。",
-      "打開 GeminiImage2Node 與自訂節點 f4fca0c6-bff8-4410-84df-a9d8961ce181，根據需求調整參數（如 GeminiImage2Node 的強度/風格，自訂節點的尺寸或補邊），確保整批處理一致。",
-      "如需影片，設定 ByteDance2FirstLastFrameNode，指定要插值的兩張處理後圖片（通常為批次首尾）。可調整影格數/時長以控制動態長度與平滑度。",
-      "在 SaveImage 與 SaveVideo 設定輸出路徑。執行流程。檢查處理後靜態圖是否一致，如需調整請優化 GeminiImage2Node 或自訂節點參數後重跑。",
-      "滿意後，將最終靜態圖從 SaveImage 匯出，動態短片從 SaveVideo 匯出，可用於產品頁、廣告或社群貼文。"
-    ],
     "metaDescription": "ComfyUI 工作流程，支援產品圖批次處理與首尾影格插值，產生乾淨靜態圖與短產品影片。",
     "suggestedUseCases": [
       "電商目錄產品圖批次標準化（尺寸、構圖、風格）。",
@@ -17146,32 +16298,6 @@
   },
   "d4b951896b54": {
     "description": "上傳真人參考影片進行身份驗證，使用你的照片驗證並產生個人化影片輸出。",
-    "faqItems": [
-      {
-        "answer": "真人內容需經驗證，請先用 ByteDanceCreateImageAsset 與 ByteDanceCreateVideoAsset 上傳並驗證媒體，再將產生的資產 ID（及 Group ID）提供給 ByteDance2ReferenceNode 進行生成。",
-        "question": "為什麼不能直接將真人圖片或影片連接到 ByteDance2ReferenceNode？"
-      },
-      {
-        "answer": "Group ID 用於歸類同一人的資產。首次驗證圖片或影片時自動產生，請保存並於新增同一人資產時重複使用，有助於後端識別與資產管理。",
-        "question": "什麼是 Group ID？該如何使用？"
-      },
-      {
-        "answer": "依供應商規範：每個身份群組最多 9 張圖片、3 支影片、3 段音訊。請在準備驗證媒體時遵守此限制。",
-        "question": "此流程的資產數量限制為何？"
-      },
-      {
-        "answer": "同一資產不需重複驗證。請將 Group ID 與資產 ID 儲存在「儲存 ID 以便未來重用」區塊，後續可直接於 ByteDance2ReferenceNode 引用產生新結果。",
-        "question": "未來專案還需要重新驗證嗎？"
-      }
-    ],
-    "howToUse": [
-      "開啟流程並閱讀 MarkdownNote。如已有驗證資產，僅保留核心節點啟用；否則請啟用「影片資產建立範例」群組（選取後 Ctrl-B），依指引完成首次驗證。",
-      "建立圖片資產：將 LoadImage 連接到 ByteDanceCreateImageAsset 並執行，完成上傳與驗證。節點回傳後，複製圖片資產 ID 與新 Group ID 至「儲存 ID 以便未來重用」區塊。",
-      "建立影片資產：將 LoadVideo（同一人的參考動作片段）連接到 ByteDanceCreateVideoAsset，貼上已儲存的 Group ID（將資產綁定同一身份），執行並保存回傳的影片資產 ID。",
-      "設定生成：在 ByteDance2ReferenceNode 輸入驗證後的 ID（圖片資產 ID 作為身份、影片資產 ID 作為動作）。真人內容請勿直接連接原始圖片/影片，務必使用驗證產生的資產 ID。",
-      "執行流程產生個人化影片。用 PreviewAny 檢查輸出，再連接 SaveVideo 匯出最終片段。",
-      "未來同一人重複使用時，可跳過上傳/驗證步驟，直接於相應欄位輸入已儲存的 Group ID 與資產 ID，僅需執行 ByteDance2ReferenceNode 產生新結果（須在資產數量限制內）。"
-    ],
     "metaDescription": "ComfyUI Seedance2.0 教學：將真人照片/影片驗證為資產，綁定 Group ID，產生個人化照片轉影片結果。",
     "suggestedUseCases": [
       "產生合規、個人化解說短片，將你的肖像與經驗證參考影片動作結合。",
@@ -17744,7 +16870,6 @@
     "title": "用 LTX 2.3 創造無縫轉場"
   },
   "d9d6f1309cbc": {
-    "description": "上傳圖像進行升級放大。可輸出 2K、4K 或 8K，細節保留並減少壓縮雜訊，支援 JPEG、PNG、WEBP 格式。",
     "faqItems": [
       {
         "answer": "流程支援 JPEG、PNG、WEBP 格式儲存圖像。",
@@ -17781,16 +16906,6 @@
     ]
   },
   "daa5bce3fc54": {
-    "extendedDescription": "「Wan ATI 動畫軌跡控制」流程提供精細手動控制動畫軌跡，對需要調整複雜動畫的創作者極為實用。流程結合 VHS_VideoCombine、FL_KsamplerPlus、FL_PathAnimator 等節點，讓用戶能精準編輯動畫路徑。Path Editor Node 尤其重要，可手動調整軌跡，滿足專業動畫製作的自訂需求。\n\n此流程連結靜態圖像處理與動態影片創作。用 VHS_DuplicateImages 與 LoadImage 可從單張或多張圖像開始，轉為流暢動畫。PrimitiveInt 節點處理整數參數，讓流程靈活適應不同專案需求。這讓流程不僅技術穩健，也非常適合各類動畫任務。",
-    "howToUse": [
-      "在 ComfyUI 載入 Wan ATI 動畫軌跡控制流程。",
-      "用 LoadImage 節點匯入初始圖像。",
-      "用 VHS_DuplicateImages 節點將圖像製作成序列。",
-      "用 FL_PathAnimator 節點調整動畫路徑，精細控制軌跡。",
-      "用 VHS_VideoCombine 節點將編輯後路徑組成影片。",
-      "匯出最終動畫，應用於你的專案。"
-    ],
-    "metaDescription": "用 Wan ATI 動畫軌跡控制流程於 ComfyUI 精準編輯複雜動畫路徑。",
     "suggestedUseCases": [
       "將靜態圖像製作成行銷影片的細緻動畫。",
       "開發需精確動畫路徑的教育內容。",
@@ -18234,15 +17349,7 @@
     ],
     "title": "Seedance 1.0 Pro：圖像轉影片"
   },
-  "def270551fbe": {
-    "suggestedUseCases": [
-      "將家庭影片升級至高解析度，提升觀賞體驗。",
-      "升級行銷影片，確保在各種裝置上呈現高品質畫面。",
-      "為大型螢幕展示準備高解析度影片內容。",
-      "提升歷史或紀錄片素材的畫質，用於專案或保存。",
-      "針對需多種解析度的串流平台優化影片內容。"
-    ]
-  },
+  "def270551fbe": {},
   "dff780783fbe": {
     "description": "使用 Runway AI 模型，根據文字提示生成高品質圖像。",
     "extendedDescription": "此 ComfyUI 工作流程利用 Runway AI 模型，將文字提示轉換為高品質圖像。流程核心為 RunwayTextToImageNode，負責解析文字描述並生成對應的視覺內容。LoadImage 與 SaveImage 節點分別處理圖像的輸入與輸出。MarkdownNote 節點則用於流程說明與指引。這些節點的整合，讓用戶能快速將創意想法轉化為圖像，特別適合需要根據文字描述快速生成圖像的藝術家、設計師與內容創作者。",
@@ -18611,32 +17718,6 @@
   },
   "e4a4339afda4": {
     "description": "上傳一張圖片，產生資產的環繞影片與 3D 檔案（.obj）。",
-    "faqItems": [
-      {
-        "answer": "會透過 CreateVideo + SaveVideo 產生環繞影片，並以兩種方式匯出 3D：SplatToFile3D（常見為 OBJ）直接輸出斑點檔，或 SplatToMesh + SaveGLB 轉為三角網格並儲存為 GLB。",
-        "question": "這個流程會產生哪些輸出？"
-      },
-      {
-        "answer": "請用物件居中、背景簡潔、光線良好且遮擋最少的照片。先用中等解析度避免 VRAM 問題，短幀數測試構圖，滿意後再提升幀數或解析度。",
-        "question": "如何用單張照片獲得最佳效果？"
-      },
-      {
-        "answer": "斑點匯出保留 Gaussian Splat 表示，適合快速、一致渲染。網格匯出則轉為三角形，方便 DCC 工具與引擎使用，但為近似結果，可能需後續修整或重拓撲。",
-        "question": "斑點匯出與網格匯出有何不同？"
-      },
-      {
-        "answer": "可以。CreateCameraInfo 控制半徑、仰角、幀數；RenderSplat 設定解析度與背景；CreateVideo 可選擇幀率，SaveVideo 輸出最終影片。可依需求調整以符合預算與效果。",
-        "question": "可以自訂環繞路徑與影片設定嗎？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入工作流程並開啟節點圖。於 LoadImage 選擇清晰、物件居中的照片（方形或近方形效果較佳）。",
-      "選擇 3D 預測節點（b64333d5-4e6f-4e99-9506-2ec4f63259fe）。如有品質或解析度設定，建議先用中等輸入尺寸（如約 512–768 px）以節省 VRAM。",
-      "設定 CreateCameraInfo，定義環繞參數：幀數、半徑、仰角範圍。完整 360° 環繞建議 120–240 幀以獲得流暢效果。",
-      "於 RenderSplat 設定輸出解析度、背景（透明或實色）及其他渲染選項（斑點大小、曝光等）。可先用少量幀測試構圖。",
-      "產生影片時，將 RenderSplat 連接至 CreateVideo，設定 FPS（如 24–30），再用 SaveVideo 輸出環繞影片。檢查 ComfyUI/output 資料夾取得檔案。",
-      "匯出 3D 時，(a) 用 SplatToFile3D 直接儲存 3D 檔（如 OBJ），或 (b) 將斑點傳給 SplatToMesh，調整目標面數/平滑度，再用 SaveGLB 匯出 GLB。可於 3D 軟體檢查並進一步修整。"
-    ],
     "metaDescription": "將單張圖片轉換為 3D Gaussian Splat，渲染環繞影片並用 ComfyUI 節點（如 RenderSplat、CreateVideo、SplatToMesh）匯出 OBJ/GLB。",
     "suggestedUseCases": [
       "電商與產品單張包裝照快速產生 3D 環繞預覽。",
@@ -18666,7 +17747,6 @@
         "question": "什麼樣的影片與音訊品質最適合？"
       }
     ],
-    "metaDescription": "在 ComfyUI 以 LTX 2.3 配音 LoRA 與 Chatterbox VC 進行影片唇形同步與聲音克隆。上傳影片、輸入對白、匯出自然配音。",
     "suggestedUseCases": [
       "將社群短片配音為新語言，同時保留原角色身份與音色。",
       "修正口播內容失誤，無需重拍。",
@@ -18900,8 +17980,7 @@
       "製作具動態視覺的教育素材。",
       "將攝影作品轉為藝術影片專案。",
       "為數位藝術作品集產生影片預覽。"
-    ],
-    "title": "Kling 1.6：影像特效影片生成"
+    ]
   },
   "e6af724bfa83": {
     "description": "上傳多張圖片建立一致的風格參考。用此參考生成新圖片，確保輸出視覺風格一致。",
@@ -19050,22 +18129,6 @@
   },
   "e8099b642c9f": {
     "description": "直接以文字提示生成帶原生立體聲音訊的影片，使用 MiniMax H3 全模態模型，單次運算即可合成語音、音效與音樂。輸出最高 2K 解析度、24fps，長度約 15 秒，無需檔案輸入，只需一組提示詞即可產生影片。適合快速概念視覺化、社群內容創作與音訊同步敘事。",
-    "extendedDescription": "此 ComfyUI 工作流程可將單一文字提示轉換為完整短片，含原生立體聲音訊，採用 MiniMax H3 全模態生成模型。核心生成由 H3 節點（4c314f31-ecda-4b08-ae98-faaba1bf613f）負責，單次運算即可同時合成畫面、語音、音效與音樂。ResolutionSelector 會選擇穩定解碼所需的 32 倍數寬高，SaveVideo 則將最終影片（含音訊）寫入檔案。畫布上的 MarkdownNote 提供快速提示與模型連結。典型輸出約 15 秒、24 fps，最高可達 2K 解析度，適合快速概念視覺化與音訊同步敘事，無需任何檔案輸入。\n\n流程底層會用 MiniMax 配對的 VAE 解碼兩種模態：影片 VAE（minimax_h3_video_vae_fp16.safetensors）負責畫格，音訊 VAE（minimax_h3_audio_vae_fp32.safetensors）負責立體聲。H3 節點的統一輸出直接連到 SaveVideo，即可得到同步的單一 MP4（或其他格式），無需手動混音。由於模型同時生成影像與音訊，提示詞內容會同時引導兩者：你可描述場景、節奏與音效（如「柔和鋼琴音樂」、「壁爐劈啪聲」、「旁白：……」），一次決定時序與氛圍。",
-    "howToUse": [
-      "在 ComfyUI 載入 MiniMax H3：文字轉影片工作流程，確認所有節點為綠色。如有提示，請依畫布說明連結下載 VAE，並放入 ComfyUI/models/vae。",
-      "開啟 ResolutionSelector，選擇長寬比與百萬像素目標。輸出會自動對齊 32 倍數，確保穩定解碼。",
-      "開啟 H3 生成節點（4c314f31-ecda-4b08-ae98-faaba1bf613f），輸入提示詞。可同時描述畫面與音訊，例如：「日出時分無人機俯瞰薄霧山巒；柔和鋼琴與遠方鳥鳴；旁白：『新的一天開始了。』」",
-      "可選擇調整其他設定（如可見的長度、種子等）。建議大多數情境維持 24 fps，以符合模型原生時序。",
-      "將 H3 節點輸出連接到 SaveVideo（範本已預設連線），點選 Queue/Execute 執行。生成時間隨解析度增加，建議先用低解析度預覽。",
-      "在 ComfyUI/output（或自訂路徑）找到輸出影片。結果為單一影片檔，內含同步立體聲音訊，可直接檢視或分享。"
-    ],
-    "metaDescription": "在 ComfyUI 以 MiniMax H3 文字提示生成 15 秒、24fps、原生立體聲影片。單次運算，最高 2K，無需輸入檔案，直接提示轉影片。",
-    "suggestedUseCases": [
-      "提案或預視用的快速概念影片，畫面與音樂／音效同步。",
-      "社群短片、預告，需畫面與旁白、音樂精準對拍，無需手動剪輯。",
-      "產品解說片段，結合畫面動作、合成旁白與 UI 音效。",
-      "短片分鏡草稿，利用環境音與轉場音效引導節奏。"
-    ],
     "title": "MiniMax H3：文字轉影片"
   },
   "e8182e8f88c4": {
@@ -19109,7 +18172,6 @@
   },
   "e81f8eb0ee5f": {
     "description": "上傳人像與音訊檔，生成口型同步、表情自然的說話分身影片。",
-    "extendedDescription": "Kling：虛擬分身 2.0 工作流程，能將靜態人像轉換為動態說話分身影片。只需上傳人像圖片與對應音訊檔，即可生成口型與表情與音訊同步的分身影片。此流程由 Kling 模型驅動，專精於真實口型同步與臉部動畫。主要節點包括 LoadImage 與 LoadAudio，負責匯入媒體檔案。KlingAvatarNode 處理這些輸入，產生動畫分身，最後用 SaveVideo 節點匯出影片。此流程特別適合無需複雜動畫技能即可製作吸引人的影片內容。",
     "faqItems": [
       {
         "answer": "人像支援 JPEG、PNG 等常見圖片格式，音訊支援 MP3、WAV 等格式。",
@@ -19136,7 +18198,6 @@
       "執行流程產生影片。",
       "用 SaveVideo 節點匯出最終影片檔。"
     ],
-    "metaDescription": "用 Kling：虛擬分身 2.0，將人像與音訊檔製作成口型同步、表情自然的說話分身影片。",
     "suggestedUseCases": [
       "製作個人化的說話分身影片訊息。",
       "開發帶動畫講者的教育內容。",
@@ -19147,31 +18208,6 @@
   },
   "e8694205d953": {
     "description": "輸入文字提示，生成乾淨、可編輯的 SVG 向量圖。可製作標誌、圖示或插圖，路徑結構適合設計工具。",
-    "faqItems": [
-      {
-        "answer": "可以，流程能產生細緻的向量路徑，可於設計工具進一步編修複雜插圖。",
-        "question": "這個流程可以製作細緻插圖嗎？"
-      },
-      {
-        "answer": "可用 RecraftControls 與 RecraftColorRGB 節點精確調整向量圖的顏色。",
-        "question": "如何控制輸出顏色？"
-      },
-      {
-        "answer": "相容，流程產生的 SVG 可於大多數向量設計軟體編輯與整合。",
-        "question": "產生的 SVG 檔與主流設計軟體相容嗎？"
-      },
-      {
-        "answer": "可串接多個 RecraftColorRGB 節點，嘗試不同配色，產生多種版本。",
-        "question": "如果需要同設計的多種配色版本怎麼辦？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入「Recraft v4：文字轉向量圖」工作流程。",
-      "於 RecraftV4TextToVectorNode 輸入你想要的文字提示。",
-      "用 RecraftControls 與 RecraftColorRGB 節點調整顏色設定，精確管理色彩。",
-      "執行流程，根據輸入生成向量路徑。",
-      "用 SaveSVGNode 匯出最終向量圖為 SVG 檔。"
-    ],
     "metaDescription": "利用 ComfyUI 的 Recraft v4 工作流程，將文字提示轉為乾淨 SVG 向量圖，適合標誌與圖示設計。",
     "suggestedUseCases": [
       "為品牌專案設計可擴展標誌。",
@@ -19719,70 +18755,11 @@
     "title": "MiniMax H3：首尾影格轉影片（FLF2V）"
   },
   "ef543bd4a773": {
-    "faqItems": [
-      {
-        "answer": "你的 playblast 影片會作為條件輸入送入 ByteDance2ReferenceNode。該節點會引導 ByteDance2TextToVideoNode，使 playblast 的時序、動作與構圖被保留，同時 Seedance 2.0 以你的提示詞與參考重新詮釋外觀。",
-        "question": "此流程如何保留我的動畫與攝影機？"
-      },
-      {
-        "answer": "兩者皆可。GeminiNanoBanana2 可產生多角度 look board 以建立一致風格，也可用 LoadImage 載入自己的參考，並用 ImageBatchMulti 組合。關鍵是提供清楚、多角度的參考，確保資產外觀穩定。",
-        "question": "一定要用 Nano Banana Pro 風格格線，還是可以用自己的參考？"
-      },
-      {
-        "answer": "用 VHS_VideoInfo 讀取來源 FPS 與影格數，並將這些值傳遞給渲染器。若遇到小數，CM_FloatToInt 與 Int 可協助對齊整數影格數，讓輸出長度與 playblast 相符。",
-        "question": "如何讓輸出鏡頭長度與 FPS 與 playblast 完全一致？"
-      },
-      {
-        "answer": "提高 ByteDance2ReferenceNode 的參考影響力，簡化或明確 GeminiNode 產生的結構化提示詞，並確保 ImageBatchMulti 內有乾淨、多角度參考。也可在 ByteDance2TextToVideoNode 固定隨機種子，讓多次測試結果可重現。",
-        "question": "如果風格偏移或不一致，該先調整什麼？"
-      }
-    ],
-    "howToUse": [
-      "載入你的 playblast：在 LOAD PLAYBLAST 群組，使用 VHS_LoadVideo（或 LoadVideo）匯入影片。用 VHS_VideoInfo 檢查 FPS、影格數與長度。如需，使用 CM_FloatToInt/Int 讓下游影格數為整數。",
-      "（選用）建立風格影格：在（OPTIONAL）GENERATE STYLE FRAMES 群組，用 ImageFromBatch+ 挑選主視覺影格，並用 ImageBatchMulti 與 LoadImage 組合 look 參考。若用 Nano Banana Pro，執行 GeminiNanoBanana2 產生多角度 look board，並用 PreviewImage/PreviewAny 確認結果。",
-      "撰寫提示詞：在 GENERATE SHOT AND STYLE DESCRIPTION FOR SEEDANCE 群組，加入鏡頭筆記與資產標註（MarkdownNote）。執行 GeminiNode 產生結構化 Seedance 提示詞；若流程有 SetNode/GetNode，儲存共用參數（鏡頭名、FPS）以便重用。",
-      "掛載參考與動作：在 DIFFUSION RENDERER 群組，將 playblast 輸出連到 ByteDance2ReferenceNode，保留動畫與攝影機。輸入任何 Nano Banana Pro 格線或已載入的參考圖（ImageBatchMulti）。在節點 UI 調整參考強度/條件參數。",
-      "用 Seedance 渲染：將 ByteDance2ReferenceNode 連到 ByteDance2TextToVideoNode。確認影格範圍、FPS 與種子已設定，確保可重現。用 PreviewAny/PreviewImage 檢查測試結果，並調整提示詞、參考強度或風格板。",
-      "匯出結果：滿意後，將渲染器輸出連到 SaveVideo，設定編碼器/檔名，寫出最終鏡頭。重複此流程以維持多鏡頭一致性。"
-    ],
     "metaDescription": "用 Seedance 2.0 將 CG playblast 轉換為具風格、製作等級的渲染。保留動作與攝影機，加入參考，並以 ComfyUI 匯出最終影片。",
-    "suggestedUseCases": [
-      "Look development pass：鎖定多鏡頭風格與連貫性，同時保留剪接時序。",
-      "風格化預演或分鏡動畫：將 blockout 升級為可展示、具美術指導的片段，無需完整離線渲染。",
-      "角色與道具連貫性：用多角度格線讓主視覺資產在不同鏡頭保持一致。",
-      "提案、預告與獨立動畫短片：從粗略動畫快速產生具吸引力的視覺。",
-      "產品或汽車旋轉展示：保留精確動作路徑，同時套用一致品牌風格。"
-    ],
     "title": "Seedance Playblast2Render"
   },
   "ef5d632ed2c5": {
     "description": "使用 LTX 2.3 Video Outpainting IC LoRA 進行影片外延。可向任意方向擴展你的影片！",
-    "faqItems": [
-      {
-        "answer": "不會。VHS_VideoCombine 產生的影片為無聲。若要還原音訊，請用剪輯軟體或 ffmpeg 合併原始音軌，例如：ffmpeg -i processed.mp4 -i source.mp4 -map 0:v -map 1:a -c copy out_with_audio.mp4。",
-        "question": "此流程會保留原始音訊嗎？"
-      },
-      {
-        "answer": "skip_first_frames 會從頭裁掉指定影格數，frame_count 則是裁切後要處理的影格數。例如 600 格影片設 skip_first_frames: 60、frame_count: 480，則處理第 60–539 格。可先用小數值快速測試再渲染全片。",
-        "question": "skip_first_frames 與 frame_count 如何搭配？"
-      },
-      {
-        "answer": "建議用較小的 padding、適中去雜訊/強度，並確保 VHS_VideoCombine 的 fps 與來源一致。若仍有問題，可分段處理，每段調整設定，再用剪輯軟體拼接。",
-        "question": "如何減少跨影格閃爍或邊緣雜訊？"
-      },
-      {
-        "answer": "VRAM 用量與解析度、padding 大小與批次影格數成正比。可降低輸入解析度、減少外延幅度，或每次處理較少影格。請關閉其他佔用 GPU 的應用程式，並確認 LoRA/模型路徑正確，避免重複載入。",
-        "question": "如果 GPU 記憶體不足怎麼辦？"
-      }
-    ],
-    "howToUse": [
-      "在 ComfyUI 載入工作流程並確認所需元件已安裝：VHS（Video Helper Suite）用於 VHS_LoadVideo 與 VHS_VideoCombine，以及自訂外延節點（ID: 2e37ecc9-770a-4ac2-972c-e953901f49d3，設定 LTX 2.3 Video Outpainting IC LoRA）。若 LoRA/模型路徑未解決，請指向正確檔案。",
-      "開啟 VHS_LoadVideo 並選擇來源影片。確認影格率與解析度適合你的 GPU。高解析度與大幅度擴展會增加 VRAM 用量與渲染時間。",
-      "設定 skip_first_frames 與 frame_count，精確指定要處理的片段。例如 600 格影片設 skip_first_frames: 60、frame_count: 480，則處理第 60–539 格。",
-      "在 Outpainting Processor（自訂節點）選擇擴展方向與幅度（如左右/上下 padding 或目標長寬比）。調整生成強度/去雜訊參數——padding 較小且強度適中通常可減少雜訊與閃爍。",
-      "開啟 VHS_VideoCombine，設定輸出 fps 與來源一致（除非你要刻意更改），選擇輸出路徑/編碼器，並確保磁碟空間足夠。",
-      "排隊執行流程並檢查結果。若邊緣晃動或紋理漂移，請減少 padding、降低去雜訊/強度，或分段處理（每段調整設定），再用剪輯軟體拼接。"
-    ],
     "metaDescription": "ComfyUI 教學：用 LTX 2.3 Video Outpainting IC LoRA 向任意方向擴展影片。用 VHS 節點載入、裁切、外延與匯出。",
     "suggestedUseCases": [
       "將直式（9:16）手機影片外延為橫式（16:9），用外延填補側邊而非裁切。",
@@ -19854,14 +18831,6 @@
   "f052abfce10e": {
     "description": "用 LTX-2 進行邊緣偵測（Canny）引導的高品質影片生成，支援音訊同步。具備精確邊緣控制、結構一致性與高效效能。",
     "extendedDescription": "「LTX-2 Canny 轉影片」工作流程可將邊緣偵測圖像轉換為高品質影片，並支援音訊同步。流程採用 LTX-2 模型，利用 Canny 邊緣偵測技術，確保影片全程邊緣精確、結構一致。流程以 LoadVideo 節點匯入來源影片，接著用 GetVideoComponents 節點分解影片內容。Canny 節點負責偵測影格邊緣，為影片生成提供引導。\n\n此流程特別適合需要保留原始結構、又想加入 AI 強化元素的創作者。Lightricks 開發的 LTX-2 模型可確保生成影片品質與連貫性。流程還包含 ImageScaleBy 與 ResizeImageMaskNode 等節點，可調整影像尺寸，最後用 SaveVideo 匯出成品。依照建議設定與參數操作，可輕鬆獲得最佳效果。",
-    "howToUse": [
-      "載入流程並用 LoadVideo 節點匯入來源影片。",
-      "用 GetVideoComponents 節點分解影片內容。",
-      "用 Canny 節點偵測影片影格邊緣。",
-      "如需，利用 ImageScaleBy 與 ResizeImageMaskNode 調整影像尺寸。",
-      "用 LTX-2 模型生成同步音訊的影片。",
-      "用 SaveVideo 節點儲存最終影片。"
-    ],
     "metaDescription": "用 LTX-2 將邊緣偵測圖像轉換為高品質影片，確保精確邊緣控制與結構一致性。",
     "suggestedUseCases": [
       "製作具強化邊緣效果的藝術影片。",
@@ -20279,28 +19248,6 @@
   "f83ee3caa04e": {
     "description": "快速文字轉影片與圖像轉影片，5B 參數。適合快速原型設計與創意探索。",
     "extendedDescription": "本 ComfyUI 工作流程展示如何利用 Wan 2.2 5B 模型進行快速且高品質的文字轉影片與圖像轉影片。流程串接了主要組件：UNETLoader 載入 Wan2.2 diffusion 主幹，CLIPLoader 與 CLIPTextEncode 將正向與負向提示詞轉為條件，ModelSamplingSD3 設定採樣器，讓 KSampler 能產生時間一致的潛變量。純文字轉影片時，擴散模型從雜訊開始；圖像轉影片時，Wan22ImageToVideoLatent 會從來源圖像注入結構與動態線索以初始化或引導序列。\n\n當潛變量空間中的影格合成後，VAELoader 載入 Wan 2.2 VAE，VAEDecode 將潛變量轉為 RGB 影格。CreateVideo 依你選擇的 FPS 與長度組合影格，SaveVideo 將最終影片寫入磁碟。流程分組清楚：Step1 - 載入模型（指向 wan2.2_ti2v_5B_fp16.safetensors 與 wan2.2_vae.safetensors），Step3 - 提示詞編輯，Video Size & length 設定解析度與影格數，For i2v, use Ctrl + B to enable 分支可將靜態圖轉為動態畫面。此流程針對快速原型最佳化——調整提示詞、步數、尺寸，快速反覆試驗創意。",
-    "faqItems": [
-      {
-        "answer": "請將 wan2.2_ti2v_5B_fp16.safetensors 放在 ComfyUI/models/diffusion_models，wan2.2_vae.safetensors 放在 ComfyUI/models/vae。在 Step1 - 載入模型，UNETLoader 指向 diffusion 模型，VAELoader 指向 VAE。CLIPLoader 會自動載入配對的文字編碼器。",
-        "question": "模型檔要放哪裡？需要哪些檔案？"
-      },
-      {
-        "answer": "文字轉影片時，保持 i2v 分支略過。圖像轉影片時，將圖像載入 LoadImage，進入 For i2v, use Ctrl + B to enable 分組並按 Ctrl+B 啟用該分支。用 Wan22ImageToVideoLatent 的強度設定來源圖像對動態與外觀的影響。",
-        "question": "如何切換文字轉影片與圖像轉影片？"
-      },
-      {
-        "answer": "增加影格數或在提示詞中加入動作描述（如緩慢平移、微風吹拂）。圖像轉影片時，調高或降低 Wan22ImageToVideoLatent 強度以平衡忠實度與動態。可嘗試增加採樣步數或調整引導（CFG）以提升時間一致性，並優化負向提示詞以抑制雜訊。",
-        "question": "影片太靜止或太抖動，如何改善動態？"
-      },
-      {
-        "answer": "建議從低解析度（如 640×360）、較少影格與中等步數開始快速草稿。批次大小設為 1。請使用提供的 fp16 模型。如遇記憶體不足，進一步降低寬/高或影格數。高解析度與長片段會增加 VRAM 與渲染時間。",
-        "question": "有什麼效能或 VRAM 建議？"
-      },
-      {
-        "answer": "SaveVideo 控制輸出路徑與檔名，打開該節點可查看或更改 MP4 寫入位置。此流程僅輸出無聲影片，不會產生音訊。",
-        "question": "影片儲存在哪？支援音訊嗎？"
-      }
-    ],
     "metaDescription": "教學：在 ComfyUI 使用 Wan 2.2 5B 進行文字轉影片與圖像轉影片。載入模型、設定提示詞、選擇影格數，快速渲染原型短片。",
     "suggestedUseCases": [
       "概念預視與氛圍影片：從簡單文字描述快速反覆調整外觀、場景與動作。",
@@ -20734,25 +19681,6 @@
   },
   "fdab9848b160": {
     "description": "用 MiniMax Hailuo-02 模型，根據文字提示生成高品質影片，支援首幀控制、768P/1080P 解析度與 6/10 秒時長，並具智慧提示優化。",
-    "faqItems": [
-      {
-        "answer": "不需要，首幀圖片為選用功能。若不需此功能，可按 Ctrl + B 關閉，由模型全程根據文字提示生成影片。",
-        "question": "一定要提供首幀圖片嗎？"
-      },
-      {
-        "answer": "流程支援 768P 與 1080P 解析度，時長可選 6 或 10 秒。",
-        "question": "支援哪些影片解析度與時長？"
-      },
-      {
-        "answer": "請確保網路允許來自 '127.0.0.1' 或 'localhost' 的存取，並於以 'https' 開頭的網站服務上使用 API 節點。",
-        "question": "如何確保網路環境安全？"
-      },
-      {
-        "answer": "可以，您可檢查輸出後，調整文字提示或其他設定以優化影片。",
-        "question": "影片生成後可以再調整嗎？"
-      }
-    ],
-    "metaDescription": "用 MiniMax：影片生成流程，根據文字提示產生高品質影片。支援 768P/1080P 解析度與 6/10 秒時長，並自動優化提示。",
     "suggestedUseCases": [
       "為社群平台製作宣傳影片內容。",
       "根據文字教案生成教育影片。",
@@ -20764,25 +19692,6 @@
   },
   "fe5600667e2c": {
     "description": "上傳角色圖像，自動產生待機、攻擊、行走與跳躍等動畫影格。",
-    "extendedDescription": "Sprite Sheet 動畫產生器於 ComfyUI 中，能將單一角色圖像轉換為完整動畫影格組，包括待機、攻擊、行走與跳躍等序列。流程運用 LoadImage、GeminiImage2Node、BatchImagesNode 等進階節點，高效分割與處理角色影格。結合 Google 與 Nano Banana Pro 等模型，確保輸出高品質，適用於各類動畫需求。自訂節點 comfyui-kjnodes 與 comfyui_layerstyle 則提供專業處理能力。\n\n技術上，流程以 LoadImage 載入角色圖像，經 PrimitiveInt 與 PrimitiveNode 調整參數，確保正確分割影格。e6bcb358-3fee-47eb-8c25-30eeee20d90e 與 79dc3651-3ca7-4d1d-9246-9a951b834ab9 節點負責定義動畫序列，SaveImage 與 SaveVideo 節點則分別輸出單張影格與完整動畫。此流程特別適合遊戲開發者與動畫師，快速產生角色動畫，無需手動編輯每一格。",
-    "faqItems": [
-      {
-        "answer": "流程支援 PNG、JPEG、BMP 等常見圖片格式。",
-        "question": "支援哪些圖片格式上傳？"
-      },
-      {
-        "answer": "可以，您可用 PrimitiveInt 與 PrimitiveNode 調整分割參數，自訂影格與動畫序列。",
-        "question": "可以自訂動畫序列嗎？"
-      },
-      {
-        "answer": "用 SaveImage 匯出單張影格，SaveVideo 匯出完整動畫。",
-        "question": "如何匯出動畫？"
-      },
-      {
-        "answer": "適合，流程可處理高解析度角色圖，確保動畫細節與品質。",
-        "question": "此流程適合高解析度角色圖嗎？"
-      }
-    ],
     "metaDescription": "用 ComfyUI 的 Sprite Sheet 動畫產生器，從單一圖片生成動畫影格。",
     "suggestedUseCases": [
       "製作遊戲角色動畫。",
@@ -20953,7 +19862,6 @@
       "排隊／執行工作流程。在 PreviewAny 檢查輸出。如需調整，請更換預設或文字參數再執行，直到滿意為止。",
       "用 SaveImage 節點儲存結果。如需多種造型，可用不同 ComfySwitchNode 選項多次排隊並分別儲存輸出。"
     ],
-    "metaDescription": "在 ComfyUI 上試穿各種髮型與髮色。切換預設、即時預覽、並用自訂髮型處理器儲存結果。",
     "suggestedUseCases": [
       "個人造型規劃：在沙龍前快速試剪短髮、瀏海、層次與各種髮色。",
       "沙龍／客戶諮詢：現場快速產生建議髮型與色系，協助溝通。",

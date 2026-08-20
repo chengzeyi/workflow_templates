@@ -486,23 +486,31 @@
       ]
     },
     "0740bf78b7b6": {
-      "hash": "4dee40e61f56cb655fd245676b78cdee",
+      "hash": "7d8df92a98675acae92d37473e27a45a",
       "findings": [
         {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "SeedVR2 모델 노드(3531d186-daf3-492a-bb11-94a4c791a3f3)가 올바른 모델 폴더에 있는지 확인하세요",
-          "suggestion": "SeedVR2 모델 노드(3531d186-daf3-492a-bb11-94a4c791a3f3)를 사용할 수 있고 해당 가중치 파일이 올바른 모델 폴더에 있는지 확인하세요",
-          "reason": "The English says the node must be available AND its weights must be in the correct models folder. The translation drops 'with its weights' and instead claims the node itself is located in the models folder, which is technically wrong."
+          "field": "title",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "영상 업스케일",
+          "suggestion": "비디오 업스케일",
+          "reason": "The product-UI glossary requires Video → 비디오; the template title shown in the app should match the app terminology (the body copy consistently uses 영상, so alignment should be considered)."
         },
         {
           "field": "faqItems",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "추출·재합치하거나",
+          "suggestion": "추출하고 다시 합치거나 (또는 '재먹싱하거나')",
+          "reason": "'재합치하다' is not idiomatic Korean; a native speaker would write '다시 합치다' or use '재먹싱'."
+        },
+        {
+          "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "MP4, MOV, MKV, WEBM 등 일반 포맷을 지원합니다",
-          "suggestion": "MP4, MOV, MKV, WEBM 등 일반적인 포맷은 대체로 문제없이 동작합니다",
-          "reason": "English hedges with 'typically work'; the translation asserts guaranteed support, overstating the claim."
+          "span": "게임 플레이 캡처를 원본 FPS로 유튜브 업로드용 고해상도 영상으로 변환",
+          "suggestion": "원본 FPS를 유지하면서 게임 플레이 캡처를 유튜브 업로드용으로 향상",
+          "reason": "'원본 FPS로 ... 변환' reads as converting to the original FPS rather than 'keeping the original FPS', and '고해상도 영상으로 변환' adds a high-resolution claim the English ('Enhance') does not state."
         },
         {
           "field": "faqItems",
@@ -510,7 +518,7 @@
           "severity": "minor",
           "span": "CreateVideo/SaveVideo 출력은 기본적으로 무음입니다",
           "suggestion": "CreateVideo/SaveVideo 출력은 보통 기본적으로 무음입니다",
-          "reason": "'usually' is omitted, turning a hedged statement into an absolute one."
+          "reason": "The hedge 'usually' is dropped, turning a general tendency into an absolute statement."
         }
       ]
     },
@@ -2127,41 +2135,8 @@
       ]
     },
     "1fb07c3b4b99": {
-      "hash": "e900a9cff28dcd60c0015e8e52230d5e",
-      "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "프레임마다 객체를 추가, 제거, 교체, 스타일 변경을 수동 마스킹 없이 시도합니다",
-          "suggestion": "수동 마스킹 없이 프레임 내에서 객체를 추가, 제거, 교체하거나 스타일을 변경하려 시도합니다",
-          "reason": "Double object marking ('객체를 … 스타일 변경을 …') is ungrammatical; the noun 'style change' cannot share the object marker with the preceding verbs."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "편집 노드의 프롬프트와 강도를 조정하며 빠르게 반복 작업할 수 있습니다",
-          "suggestion": "편집 노드의 프롬프트와 강도를 조정하고 다시 대기열에 추가해 결과를 나란히 비교하면서 빠르게 반복 작업할 수 있습니다",
-          "reason": "Omits the English clause 'then re-queuing to compare results side by side'."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "minor",
-          "span": "시간적 일관성을 높이고 플리커를 줄이려면?",
-          "suggestion": "시간적 일관성을 높이고 플리커를 줄이는 방법은 무엇인가요?",
-          "reason": "Truncated question form is inconsistent with the other FAQ questions in the same entry, which use complete '…나요?' sentences."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "명확한 프롬프트, 낮은 편집 강도, 고정 시드를 활용하세요",
-          "suggestion": "정확한 프롬프트를 작성하고, 미세한 변경을 위해 편집 강도를 낮추고, 반복 작업 중에는 시드를 고정하세요",
-          "reason": "Drops the qualifiers 'for subtle changes' and 'while you iterate' present in the English."
-        }
-      ]
+      "hash": "2df1fe8fc2d51088a1cd436c561a2dff",
+      "findings": []
     },
     "204bbd9ee146": {
       "hash": "5445c7511cd744881905d966a887937e",
@@ -2602,7 +2577,7 @@
       ]
     },
     "2652985596d8": {
-      "hash": "36eeed9925047adc64f00b56fb2e0bbd",
+      "hash": "d2b62f01bcf6fedab8ead5abe6e446fc",
       "findings": [
         {
           "field": "description",
@@ -2610,47 +2585,39 @@
           "severity": "minor",
           "span": "영상을 생성합니다",
           "suggestion": "비디오를 생성합니다",
-          "reason": "Inconsistent rendering of 'video' within one sentence: '입력 비디오' uses 비디오 while the same term is rendered 영상 at the end; the required term for Video is 비디오."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "(1.3B는 480p, 14B는 720p 고품질)",
-          "suggestion": "(1.3B는 480p에서 빠른 속도, 14B는 최대 720p까지 더 높은 품질)",
-          "reason": "Omits 'for speed' and 'up to' from the English, dropping the speed-vs-quality trade-off and the 'up to 720p' qualifier."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "다른 전처리기 사용 시 교체 가능",
-          "suggestion": "Lineart나 Depth 같은 다른 전처리기로 교체할 수 있습니다",
-          "reason": "Mistranslated and circular: English says the Canny node can be replaced with another preprocessor such as Lineart or Depth; the translation says it can be replaced 'when using another preprocessor' and drops the examples."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "major",
-          "span": "CausVid LoRA 사용 시 steps=2~4, cfg≈1.0, LoraLoader에서 LoRA를 불러오고 강도는 0.3~0.7로 설정하거나 비활성화하세요.",
-          "suggestion": "CausVid LoRA를 사용하는 경우 steps=2~4, cfg≈1.0으로 시작하세요. LoraLoader에서 LoRA를 불러오고 강도는 0.3~0.7로 설정하거나, 우회(bypass)하여 비활성화하세요.",
-          "reason": "Two separate English sentences are merged into a run-on with a dangling clause ('cfg≈1.0,' has no predicate); also drops 'start with' and the notion of bypassing the node."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "CreateVideo로 FPS에 맞게 조립하세요",
-          "suggestion": "CreateVideo로 감지된 FPS 또는 지정한 FPS에 맞게 합치세요",
-          "reason": "Omits 'the detected or chosen' qualifier for FPS present in the English."
+          "reason": "Inconsistent rendering of 'video': the title and the rest of the entry use 비디오 (the required term for Video), but here 영상 is used."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "시네마틱 리그레이딩: Canny로 장면 구조와 구도를 보존하며 프롬프트 기반 미학 적용.",
-          "suggestion": "시네마틱 리그레이딩: Canny로 장면 구조와 구도를 보존하면서 B롤 푸티지에 프롬프트 기반 미학 적용.",
-          "reason": "Omits 'to B-roll footage', dropping the target material of the use case."
+          "suggestion": "시네마틱 리그레이딩: Canny로 장면 구조와 구도를 보존하면서 B롤 영상에 프롬프트 기반 미학 적용.",
+          "reason": "The English 'to B-roll footage' (the target material) is omitted entirely, so the reader does not learn what the aesthetic is applied to."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "14B로 고품질 업스케일",
+          "suggestion": "선택한 컷은 14B 모델로 더 높은 품질로 재생성",
+          "reason": "'upscale fidelity with the 14B model for selects' means raising quality for chosen shots; the translation suggests a resolution upscale and drops 'for selects'."
+        },
+        {
+          "field": "faqItems",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "LoRA를 비활성화하거나",
+          "suggestion": "LoRA를 완전히 실행 건너뛰기 하거나",
+          "reason": "'bypass' is a distinct ComfyUI operation (실행 건너뛰기) and is not the same as disabling; translating it as 비활성화 also drops 'entirely'."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "문제가 계속되면",
+          "suggestion": "아티팩트가 계속 나타나면",
+          "reason": "'artifacts' is a specific visual defect; rendering it as generic '문제' (problems) loses the intended meaning."
         }
       ]
     },
@@ -3435,31 +3402,23 @@
       ]
     },
     "387eb41c0702": {
-      "hash": "3b9da218b1f6260a7827a1fd3d22012e",
+      "hash": "39c9cd4214daf11e7bb81be2950a1508",
       "findings": [
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "major",
-          "span": "노드 2.0 필요",
-          "suggestion": "Nodes 2.0 필요",
-          "reason": "'Nodes 2.0' is a product feature name that must remain in English (cf. 'Nodes 2.0 소개', '실험적: Nodes 2.0 활성화'); it was translated to '노드 2.0'."
-        },
         {
           "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
           "span": "(5MB 이하, 최대 2048×2048 해상도 권장)",
-          "suggestion": "(5MB 이하, 2048×2048 이하 해상도여야 합니다)",
-          "reason": "English 'ensuring it is under 5MB and has a resolution no greater than 2048×2048' is a requirement; '권장' (recommended) weakens it to a suggestion."
+          "suggestion": "(5MB 미만이고 해상도가 2048×2048을 넘지 않는지 확인하세요)",
+          "reason": "The English states a hard requirement ('ensuring it is under 5MB'); the translation weakens it to a recommendation ('권장'), adding a nuance not present in the source."
         },
         {
           "field": "howToUse",
-          "category": "fluency",
+          "category": "terminology",
           "severity": "minor",
-          "span": "원본과 향상 이미지를 나란히 비교하세요",
-          "suggestion": "원본과 향상된 이미지를 나란히 비교하세요",
-          "reason": "'향상 이미지' is not idiomatic Korean; the noun needs the adjectival form '향상된 이미지' (same issue recurs in the FAQ answer)."
+          "span": "워크플로우를 실행해 이미지를 Recraft 모델로 처리하세요.",
+          "suggestion": "워크플로를 실행해 이미지를 Recraft 모델로 처리하세요.",
+          "reason": "Product-UI term 'Workflow' must render as '워크플로'; the entry uses '워크플로우' throughout howToUse, which does not match the ComfyUI app terminology."
         }
       ]
     },
@@ -3956,31 +3915,23 @@
       ]
     },
     "3efed399a12d": {
-      "hash": "cde72f2a38b00e5c9152757afb024340",
+      "hash": "87281c5b12ab969e51d6c09cdea6338a",
       "findings": [
         {
-          "field": "title",
+          "field": "metaDescription",
           "category": "terminology",
-          "severity": "major",
+          "severity": "minor",
           "span": "텍스트 투 이미지",
-          "suggestion": "텍스트에서 이미지로",
-          "reason": "'Text to image' has a required Korean rendering ('텍스트에서 이미지로') in the product glossary; the transliteration '텍스트 투 이미지' does not match and is used throughout the entry (metaDescription, extendedDescription, howToUse) as well."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "저사양 하드웨어에서도 성능 저하 없이 실행할 수 있습니다",
-          "suggestion": "저사양 하드웨어에서도 큰 성능 저하 없이 실행할 수 있습니다",
-          "reason": "English says 'without significant performance loss'; dropping 'significant' claims zero performance loss, which contradicts the earlier statement about slight quality reduction."
+          "suggestion": "텍스트에서 이미지로 (or keep the English \"Text to Image\")",
+          "reason": "The product glossary specifies 'Text to image → 텍스트에서 이미지로'; the transliteration 텍스트 투 이미지 does not match the app wording. Same issue in howToUse where it is part of the workflow's own name."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "네, VRAM이 제한된 다양한 하드웨어에서 동작하도록 설계되었습니다.",
-          "suggestion": "네, 이 워크플로우는 VRAM이 제한된 기기에서 동작하도록 설계되어 저사양 기기를 포함한 폭넓은 하드웨어에 적합합니다.",
-          "reason": "Omits 'making it suitable for a wide range of hardware, including less powerful devices' and merges the two clauses, losing information present in the source."
+          "suggestion": "네, 이 워크플로우는 VRAM이 제한된 기기에서 동작하도록 설계되어 성능이 낮은 기기를 포함한 다양한 하드웨어에 적합합니다.",
+          "reason": "Condenses the source and drops 'making it suitable for a wide range of hardware, including less powerful devices'; the causal link (limited VRAM design → broad hardware suitability) is lost."
         }
       ]
     },
@@ -4368,39 +4319,47 @@
       ]
     },
     "439a815b15a0": {
-      "hash": "47576f1b41526dd19a0993ea3014aa1b",
+      "hash": "2d358dc77b4c149c5f64cbfb361036f9",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "효율적 단안(depth) 추정 및 고디테일 유지",
-          "suggestion": "제로샷 환경에서 효율적인 단안 깊이 추정과 높은 디테일 유지",
-          "reason": "The source's 'in zero-shot setups' is omitted entirely from the meta description, dropping a key stated capability (and an SEO keyword) that is even mentioned later in the FAQ."
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "'Lotus Depth' 워크플로우를 ComfyUI에서 불러옵니다.",
+          "suggestion": "'Lotus Depth' 워크플로를 ComfyUI에서 불러옵니다.",
+          "reason": "The product-UI glossary requires 'Workflow' to be rendered as 워크플로, but the entry consistently uses 워크플로우, which does not match the ComfyUI app strings."
         },
         {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "단안(depth) 추정",
-          "suggestion": "단안 깊이(depth) 추정",
-          "reason": "Malformed phrasing: the Korean term for 'depth' is missing and the English word is placed in parentheses where a Korean gloss would belong, so the sentence reads as 'monocular (depth) estimation' with no head noun."
-        },
-        {
-          "field": "metaDescription",
+          "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
-          "span": "고디테일",
-          "suggestion": "높은 디테일",
-          "reason": "'고디테일' is an awkward coinage no native writer would use; standard rendering is '높은 디테일' or '세밀한 디테일'. Same issue recurs in howToUse and faqItems."
+          "span": "고디테일 depth 정보",
+          "suggestion": "세밀한 깊이(depth) 정보",
+          "reason": "'고디테일' is not a word a native Korean speaker would write; a natural rendering such as 세밀한/고품질 detail wording is needed."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "VR 애플리케이션용 depth 맵 생성",
+          "suggestion": "VR 애플리케이션용 깊이(depth) 맵 생성",
+          "reason": "'depth' is left in Latin script throughout the page although it is not a protected proper noun; Korean readers expect 깊이 or 뎁스, optionally with the English in parentheses."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "게임 개발용 환경 depth 맵 생성",
-          "suggestion": "게임 개발용 상세한 환경 맵 제작",
-          "reason": "The English says 'detailed environmental maps'; the translation drops 'detailed' and inserts 'depth', which is not in the source for this item."
+          "suggestion": "게임 개발용 상세한 환경 맵 생성",
+          "reason": "The English says 'detailed environmental maps'; the translation drops 'detailed' and adds 'depth', which is not in the source."
+        },
+        {
+          "field": "faqItems",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "Lotus Depth 워크플로우의 주요 장점은?",
+          "suggestion": "Lotus Depth 워크플로의 주요 장점은 무엇인가요?",
+          "reason": "The question is truncated to a clipped fragment; FAQ questions in Korean should end with a full interrogative form."
         }
       ]
     },
@@ -4680,8 +4639,17 @@
       ]
     },
     "46a303cbccf9": {
-      "hash": "298c8af3e0d5c51e380e1b36c6ca32e2",
-      "findings": []
+      "hash": "9dc5c9eda5a640122f396d406486ec40",
+      "findings": [
+        {
+          "field": "description",
+          "category": "context",
+          "severity": "minor",
+          "span": "인물의 정체성",
+          "suggestion": "캐릭터 정체성",
+          "reason": "'character' is rendered as 인물 here but as 캐릭터 later in the same paragraph (캐릭터 일관성 애니메이션); using one consistent term reads better."
+        }
+      ]
     },
     "46fc617ad144": {
       "hash": "947dbad431128bdcc9bb6bba40e38342",
@@ -5056,49 +5024,8 @@
       ]
     },
     "4ab928487496": {
-      "hash": "22cc5fa5a66f4d70346b554429727e48",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "ACTION LoRA은 LoraLoaderModelOnly로 로드합니다",
-          "suggestion": "ACTION LoRA는 LoraLoaderModelOnly로 로드합니다",
-          "reason": "Wrong topic particle: 'LoRA' ends in a vowel sound, so it requires '는', not '은'. A native speaker would read this as a grammatical error."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "VAE을(를) 불러오고",
-          "suggestion": "VAE를 불러오고",
-          "reason": "The '을(를)' placeholder form belongs in templated UI strings, not running prose; 'VAE' takes '를'."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "제품 사진을 장난감 목업으로 변환해 캠페인에 활용.",
-          "suggestion": "제품 사진을 수집용 장난감 목업으로 변환해 재미있는 캠페인 변형에 활용.",
-          "reason": "Omits 'collectible' and flattens 'playful campaign variations' to just 'campaign use'."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "장난감 스타일 캐릭터 아바타로 제작",
-          "suggestion": "장난감 스타일 캐릭터 초상화나 아바타로 제작",
-          "reason": "English says 'character portraits or avatars'; 'portraits' is dropped and the two options merged into one."
-        },
-        {
-          "field": "faqItems",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "이 워크플로우는 인스트럭션 기반 편집을 사용합니다",
-          "suggestion": "이 워크플로는 인스트럭션 기반 편집을 사용합니다",
-          "reason": "Hub standard rendering for 'workflow' is 워크플로; 워크플로우 is used inconsistently across the FAQ answers."
-        }
-      ]
+      "hash": "31d5657fd55c653b76eda3f7526b194f",
+      "findings": []
     },
     "4b23697cd68c": {
       "hash": "99e2be182a19ba0eb15381fa17fd9f68",
@@ -5159,39 +5086,31 @@
       ]
     },
     "4b64f0419f57": {
-      "hash": "f17e28837ad0145cb5f523f83afd19c2",
+      "hash": "68e7bda1ee7a919355ccb4b01c69eb3b",
       "findings": [
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "Recraft V4 모델은 사실감과 텍스트 정확도, 벡터 그래픽 디테일이 뛰어나",
-          "suggestion": "기술적으로 이 워크플로는 사실감과 정밀함에 중점을 둔다는 점에서 두드러집니다. Recraft V4 모델은 사실감과 텍스트 정확도, 벡터 그래픽 디테일이 뛰어나",
+          "suggestion": "기술적으로 이 워크플로우는 사실감과 정밀도에 중점을 두어 두각을 나타냅니다. Recraft V4 모델은 사실감과 텍스트 정확도, 벡터 그래픽 디테일이 뛰어나",
           "reason": "The opening sentence of the second English paragraph ('Technically, this workflow stands out due to its focus on realism and precision.') is omitted entirely from the translation."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "RecraftControls 노드에서 색상 설정을 조정해 세밀한 색상 제어가 가능합니다.",
-          "suggestion": "세밀한 색상 정확도가 필요하면 RecraftControls 노드에서 색상 설정을 조정합니다.",
-          "reason": "The conditional clause 'if specific color precision is needed' is dropped, and the imperative step is turned into a descriptive capability statement, breaking the instructional register of the step list."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "출력 이미지 해상도는 어떻게 선택하나요?",
-          "suggestion": "출력 이미지에는 어떤 해상도를 사용할 수 있나요?",
-          "reason": "The English question asks what resolutions are available, not how to select one; the answer also omits 'the level of detail required'."
+          "suggestion": "출력 이미지에 사용할 수 있는 해상도는 무엇인가요?",
+          "reason": "English asks what resolutions are available; the translation asks how to select the resolution, shifting the question's meaning."
         },
         {
-          "field": "extendedDescription",
+          "field": "title",
           "category": "terminology",
           "severity": "minor",
-          "span": "‘Recraft v4: 텍스트→이미지’ 워크플로우는",
-          "suggestion": "‘Recraft v4: 텍스트→이미지’ 워크플로는",
-          "reason": "Required product-UI term: Workflow → 워크플로. The translation consistently uses 워크플로우 instead, which does not match the ComfyUI app terminology."
+          "span": "텍스트→이미지",
+          "suggestion": "텍스트에서 이미지로",
+          "reason": "'Text to image' has a prescribed Korean rendering (텍스트에서 이미지로); the arrow form deviates from the app terminology."
         }
       ]
     },
@@ -5812,31 +5731,23 @@
       ]
     },
     "527ecf1f2eb4": {
-      "hash": "ed9534059447ce03623d3f8a105ae6b2",
+      "hash": "51528800db613349421cbe9e844f675b",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "노드가 제공하는 블렌드/트랜지션 컨트롤로 애니메이션의 강도를 조절하세요",
-          "suggestion": "노드가 제공하는 블렌드/트랜지션 컨트롤을 조절해 애니메이션이 각 이미지 쪽으로 얼마나 치우치게 할지 조정하세요",
-          "reason": "The English says to tune 'how strongly the animation leans toward each image'; the translation only says to adjust the animation's strength, dropping the per-image bias which is the actual purpose of the control."
-        },
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "정지 이미지만으로 멀티샷 내러티브 제작에 적합합니다",
-          "suggestion": "정지 참조 이미지로 멀티샷 내러티브를 제작하는 데 적합합니다",
-          "reason": "'만으로' adds an exclusivity ('only from still images') that the English 'from still references' does not state."
+          "suggestion": "트랜지션 샷 제작, 두 피사체/장면 간 모핑, 정지 이미지 참조로 멀티샷 내러티브 구축에 적합합니다",
+          "reason": "The English 'from still references' does not carry the exclusivity implied by '정지 이미지만으로' (only with still images). Minor overstatement."
         },
         {
-          "field": "suggestedUseCases",
-          "category": "fluency",
+          "field": "faqItems",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "무드보드 투 모션",
-          "suggestion": "무드보드에서 모션으로",
-          "reason": "Word-for-word transliteration of 'Mood board to motion'; a Korean reader would not write '투' as a preposition here."
+          "span": "사용 전 API 자격 증명과 공급자의 개인정보/데이터 보관 정책을 확인하세요",
+          "suggestion": "사용 전 API 자격 증명을 설정하고 공급자의 개인정보/데이터 보관 정책을 검토하세요",
+          "reason": "English says 'Ensure you've configured your API credentials and reviewed...'; the translation collapses 'configured' into '확인하세요' (check), losing the instruction to set up credentials."
         }
       ]
     },
@@ -6490,47 +6401,15 @@
       ]
     },
     "5cd417e793b8": {
-      "hash": "9d0d56a5b1c48e9cf4e4466dbf4cba8e",
+      "hash": "16b6083c1fde9b197cac9d0ee5d79851",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "1.0~2.0(1.4 이상은 강한 효과)으로 설정하세요",
-          "suggestion": "1.0~2.0으로 설정하세요(더 강한 효과를 원하면 1.4부터 시작)",
-          "reason": "EN says 'start at 1.4 for stronger effects', i.e. a recommended starting value; the translation states that '1.4 or above is a strong effect', which is a different claim about the value range."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "고화질 PNG/JPG 이미지를 선택하세요",
-          "suggestion": "고화질 PNG/JPG 이미지 한 장을 선택하세요",
-          "reason": "Omits 'a single' from 'select a single, high-quality PNG/JPG', which is a meaningful constraint (one image only)."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "출력 비율과 맞추면 크롭을 피할 수 있습니다.",
-          "suggestion": "크롭을 피하려면 목표 출력에 맞는 화면비를 선택하세요.",
-          "reason": "An imperative instruction ('Choose an aspect ratio that matches your target output') is turned into a passive statement, dropping the required user action."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "필요시 seed, 길이/프레임 수, 해상도/FPS도 조정하세요.",
-          "suggestion": "필요시 출력물과 오디오 길이에 맞게 seed, 길이/프레임 수, 해상도/FPS도 설정하세요.",
-          "reason": "Omits 'to suit your output and audio length', losing the criterion given in the English."
-        },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "오디오에 반응하는 루프형 VJ 백드롭",
           "suggestion": "앰비언트 트랙에 반응하는 루프형 VJ 백드롭",
-          "reason": "'ambient tracks' is generalized to 'audio', losing the specific music-genre detail present in the English."
+          "reason": "The English specifies 'ambient tracks', which is generalized to just 'audio' in the translation, losing the specific music-genre detail."
         }
       ]
     },
@@ -6947,55 +6826,31 @@
       ]
     },
     "62cb2b168265": {
-      "hash": "ac27fbf7a97daa84191aba564f65316c",
+      "hash": "751bb5a896700ba595ab197cfb25984f",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "전후 보드를 빠르게 공유",
-          "suggestion": "이해관계자의 빠른 피드백을 받을 수 있도록 전후 비교 보드를 제시",
-          "reason": "Omits 'for quick stakeholder feedback' and replaces the act of presenting for feedback with merely 'sharing quickly', dropping a key element of the English use case."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "동일 영역(얼굴, 엣지, 텍스트 등)을 집중적으로 검토하세요",
-          "suggestion": "동일한 영역(얼굴, 에지, 텍스트)에서 드리프트나 아티팩트가 있는지 검토하세요",
-          "reason": "Omits the purpose of the review ('for drift or artifacts') and adds '집중적으로' (intensively), which is not in the source."
-        },
-        {
           "field": "extendedDescription",
-          "category": "accuracy",
+          "category": "terminology",
           "severity": "minor",
-          "span": "비교는 엄격하게 통제됩니다",
-          "suggestion": "방법론적으로 이 비교는 통제된 조건에서 이루어집니다",
-          "reason": "Drops 'Methodologically' and adds the intensifier '엄격하게' (strictly), which the English does not state."
+          "span": "이 비교 워크플로우는",
+          "suggestion": "이 비교 워크플로는",
+          "reason": "Glossary requires 'Workflow' → '워크플로'; '워크플로우' deviates from the app-consistent term."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "속도와 품질",
-          "suggestion": "속도와 충실도(원본 재현도)",
-          "reason": "'fidelity' is rendered as '품질' (quality), which is broader and loses the sense of faithfulness to the source image."
+          "suggestion": "속도와 충실도(fidelity)",
+          "reason": "'fidelity' rendered as '품질' (quality); the source specifically contrasts speed with fidelity to the source image."
         },
         {
-          "field": "suggestedUseCases",
+          "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
-          "span": "눈부심 제거",
-          "suggestion": "반사광(글레어) 감소",
-          "reason": "'glare reduction' in photo retouching refers to reflected highlights in the image, not the viewer's eyes being dazzled ('눈부심')."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Nano Banana 2 Lite로 편집을 선택할 때는 언제인가요?",
-          "suggestion": "편집 작업에 Nano Banana 2 Lite를 언제 선택해야 하나요?",
-          "reason": "Awkward phrasing; '편집을 선택할 때는 언제인가요' is not how a native speaker would phrase 'When should I choose X for edits?'."
+          "span": "매우 복잡하거나 대규모 변환은",
+          "suggestion": "매우 복잡하거나 대규모의 전역적인 변환은",
+          "reason": "The qualifier 'global' from 'large, global transformations' is omitted."
         }
       ]
     },
@@ -7321,23 +7176,23 @@
       ]
     },
     "68f726502f5a": {
-      "hash": "44dd657fb18893762e9fbf6ff7a2e16a",
+      "hash": "13705089c6f9e459ebe7f1f1a32771a5",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "'Nano Banana Pro: AI 이미지 고해상도 업스케일' 워크플로우",
-          "suggestion": "'Nano Banana Pro: AI 이미지 향상' 워크플로우",
-          "reason": "The workflow name 'Nano Banana Pro: AI Image Enhancement' is rendered as 'high-resolution upscale', altering the actual template title and stating something the English name does not."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "어떤 이미지를 향상할 수 있나요?",
-          "suggestion": "이 워크플로우로 어떤 종류의 이미지를 향상할 수 있나요?",
-          "reason": "Omits 'types of' and 'using this workflow' from the English question, making it vaguer than the source."
+          "suggestion": "이 워크플로로 향상할 수 있는 이미지 유형은 무엇인가요?",
+          "reason": "The English question specifies 'types of images' and 'using this workflow'; both are dropped, making the question vaguer than the source."
+        },
+        {
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "ComfyUI에서 워크플로우를 불러오고 LoadImage 노드를 찾으세요.",
+          "suggestion": "ComfyUI에서 워크플로를 불러오고 LoadImage 노드를 찾으세요.",
+          "reason": "Glossary requires 'Workflow → 워크플로'; the entry consistently uses '워크플로우' instead, which does not match the ComfyUI app terminology."
         }
       ]
     },
@@ -7583,39 +7438,39 @@
       ]
     },
     "6991493996fd": {
-      "hash": "ccdc83bc762f12ce947a23dc4de07824",
+      "hash": "324c1fc3cef716d14439e870c9e9df5c",
       "findings": [
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "정적인 첫 프레임 이미지를 애니메이션 비디오와 동기화된 오디오로 변환합니다.",
-          "suggestion": "정적인 첫 프레임을 동기화된 오디오가 포함된 짧은 비디오로 애니메이션화합니다.",
-          "reason": "Drops 'short' and restructures the sentence so it reads as converting the image into 'an animated video AND synced audio' rather than into a short video with synchronized audio."
+          "suggestion": "정적인 첫 프레임 이미지를 오디오가 동기화된 짧은 비디오로 애니메이션화합니다.",
+          "reason": "Drops \"short\" (짧은) from \"short video\", and the phrasing \"비디오와 동기화된 오디오로 변환\" restructures \"video with synchronized audio\" into two separate outputs, which is slightly misleading."
         },
         {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "SaveVideo는 지정한 파일명과 폴더로 결과를 저장합니다.",
-          "suggestion": "SaveVideo는 지정한 컨테이너 형식과 파일명을 그대로 유지합니다.",
-          "reason": "English says SaveVideo preserves the 'container' (video container format) and filename; 'container' was rendered as 'folder', stating something the source does not."
+          "field": "howToUse",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "커스텀 노드/확장팩",
+          "suggestion": "커스텀 노드/확장 프로그램",
+          "reason": "The product-UI term for Extension(s) is 확장 프로그램; 확장팩 is a non-standard rendering."
         },
         {
-          "field": "extendedDescription",
+          "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "파이프라인은 매우 간단합니다",
-          "suggestion": "파이프라인은 의도적으로 단순하게 구성되어 있습니다",
-          "reason": "'intentionally simple' nuance is replaced with 'very simple', losing the deliberate-design meaning."
+          "span": "HappyHorseImageToVideoApi 노드가 설치되어 있는지 확인하세요",
+          "suggestion": "HappyHorseImageToVideoApi 노드가 설치되어 있고 표시되는지 확인하세요",
+          "reason": "Omits \"and visible\" from the English source."
         },
         {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "accuracy",
-          "severity": "major",
-          "span": "주제가 명확하고 잡음이 적은 고화질 이미지를 사용하세요",
-          "suggestion": "피사체가 뚜렷하고 산만한 요소가 적은 고화질 이미지를 사용하세요",
-          "reason": "'clear subject' is mistranslated as '주제' (topic/theme) instead of '피사체', inconsistent with '피사체' used in howToUse; 'minimal clutter' becomes '잡음' (noise), a different concept."
+          "severity": "minor",
+          "span": "모션 추론을 위해 피사체가 중앙에 있고 밝고 선명한 이미지를 추천합니다.",
+          "suggestion": "최적의 모션 추론을 위해 피사체가 중앙에 있는 밝고 선명한 이미지를 선택하세요.",
+          "reason": "The imperative instruction \"Choose...\" is softened into a recommendation, and \"for best\" is dropped."
         }
       ]
     },
@@ -8038,60 +7893,28 @@
       ]
     },
     "6fec31e40f4a": {
-      "hash": "8d4c5ec335f4229ab7c4dce6c538dcce",
+      "hash": "f591b402c6a5947d5b22e2b82b24fbc9",
       "findings": [
         {
           "field": "description",
           "category": "accuracy",
           "severity": "minor",
           "span": "사실적으로 변환합니다",
-          "suggestion": "사실적으로 만들어 보려고 시도합니다",
-          "reason": "The English hedges with 'try to make them realistic'; the translation asserts the conversion as a definite outcome, dropping the experimental hedge."
-        },
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "프레임 추출, 처리, 재조합까지",
-          "suggestion": "영상 로드, 프레임 트리밍, 프레임 단위 처리, 재조합까지",
-          "reason": "'Load, trim frames, process per-frame' is mistranslated/compressed: 'trim' becomes '추출' (extract), 'Load' is omitted, and 'per-frame' is lost."
-        },
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "간편하게",
-          "suggestion": "(삭제)",
-          "reason": "'easily/conveniently' is added; the English makes no ease-of-use claim."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "스타일 변환 B-롤 영상 생성",
-          "suggestion": "스타일화된 영상의 사실적인 B-롤 변형 생성",
-          "reason": "The English is 'realistic b-roll variations of stylized footage'; the translation drops 'realistic' and 'variations', reversing the intent to generic 'style conversion'."
+          "suggestion": "사실적으로 변환하려고 시도합니다",
+          "reason": "The English hedges with \"try to make them realistic\", which matches the \"experimental\" framing; the translation asserts the conversion as a definite outcome, dropping the tentative nuance."
         }
       ]
     },
     "7016f027bcf1": {
-      "hash": "0bfd0e8d6cd947e9c11f8e55eff3d7f5",
+      "hash": "b417c2563313faccb5824f68d3bd68c5",
       "findings": [
         {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "이 파이프라인은 ComfyUI에서 실용적이고 재현 가능한 방식으로, 양쪽 프레임을 동시에 조건화해",
-          "suggestion": "이 파이프라인은 ComfyUI에서 실용적이고 재현 가능하며, 양쪽 엔드포인트를 동시에 조건화함으로써 기존 이미지-투-비디오(image-to-video) 방식을 개선해",
-          "reason": "The English clause 'improves on prior image-to-video approaches' is entirely omitted, dropping a stated capability/comparison claim."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
+          "field": "metaDescription",
+          "category": "context",
           "severity": "minor",
-          "span": "4스텝 LoRA을 사용하면",
-          "suggestion": "4스텝 LoRA를 사용하면",
-          "reason": "Wrong object particle: after a vowel-final word (LoRA) Korean requires '를', not '을'."
+          "span": "시작·마지막 프레임",
+          "suggestion": "첫·마지막 프레임",
+          "reason": "Inconsistent rendering of \"first and last frames\" across the page: title uses 첫-마지막, description uses 시작·종료, metaDescription uses 시작·마지막. Pick one term for the entry."
         },
         {
           "field": "metaDescription",
@@ -8099,47 +7922,31 @@
           "severity": "minor",
           "span": "Wan 2.2용 FLF2V로",
           "suggestion": "Wan 2.2를 위한 획기적인 FLF2V로",
-          "reason": "'Breakthrough' from the English meta description is dropped, weakening the marketing claim."
+          "reason": "The English qualifier \"Breakthrough\" is dropped from the translation."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "엔드 프레임이 정확히 일치해야 하는 크리에이티브 모핑, 타이틀·로고 전환.",
-          "suggestion": "최종 상태가 설계된 프레임과 정확히 일치해야 하는 크리에이티브 모핑, 타이틀·로고 리빌.",
-          "reason": "'end state must precisely match a designed frame' is reduced and 'reveals' is rendered as '전환' (transition), losing the reveal meaning."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "context",
-          "severity": "minor",
-          "span": "엔드 프레임",
-          "suggestion": "마지막 프레임",
-          "reason": "Inconsistent terminology: the same concept is rendered '종료 프레임', '마지막 프레임', and '엔드 프레임' across the entry."
+          "span": "엔드 프레임이 정확히 일치해야 하는",
+          "suggestion": "최종 상태가 미리 디자인된 프레임과 정확히 일치해야 하는",
+          "reason": "Omits \"the end state must match a designed frame\"; the translation only says the end frame must match, losing the notion of a pre-designed target frame."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "아이덴티티가 유지되는 스타일 변화",
-          "suggestion": "양쪽 끝에서 아이덴티티 제약이 유지되는 스타일 변화",
-          "reason": "'at both ends' (identity constraints preserved at both endpoints) is omitted, which is the distinguishing point of this use case."
+          "span": "경계 조건이 중요한 데이터 기반 시연",
+          "suggestion": "알려진 경계 조건이 요구되는 데이터 기반 시연",
+          "reason": "\"known boundary conditions are required\" is weakened to \"boundary conditions are important\", dropping both \"known\" and the requirement sense."
         },
         {
-          "field": "howToUse",
-          "category": "accuracy",
+          "field": "suggestedUseCases",
+          "category": "fluency",
           "severity": "minor",
-          "span": "24GB GPU(예: RTX 4090D) 기준 640×640 권장.",
-          "suggestion": "기본값은 저VRAM GPU를 고려해 보수적으로 설정되어 있으며, 24GB GPU(예: RTX 4090D)에서는 fp8 기준 640×640이 일반적입니다.",
-          "reason": "Omits 'Defaults are conservative for low-VRAM GPUs' and the 'for fp8' qualifier, and changes 'typical' to a recommendation."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "둘 중 하나만 활성화하세요.",
-          "suggestion": "중복 로드를 방지하기 위해 하나를 활성화하면 다른 하나는 비활성화하세요.",
-          "reason": "The stated reason 'to avoid double-loading' is omitted."
+          "span": "제품·캐릭터의 before/after 변환",
+          "suggestion": "제품·캐릭터의 비포/애프터(변환 전후) 변환",
+          "reason": "Untranslated English \"before/after\" mixed into Korean prose where an equivalent Korean expression is standard; inconsistent with the otherwise fully localized list."
         }
       ]
     },
@@ -8869,49 +8676,8 @@
       ]
     },
     "7a6ab8b6e694": {
-      "hash": "94b3007d5cee82ee34a9a33519d11855",
-      "findings": [
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "major",
-          "span": "버릿 타임 효과",
-          "suggestion": "불릿 타임 효과",
-          "reason": "'bullet time' is conventionally transliterated in Korean as '불릿 타임' (or '불렛 타임'). '버릿' is an incorrect transliteration that a Korean reader would not recognize; it recurs throughout the entry."
-        },
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "버릿 타임 영상",
-          "suggestion": "불릿 타임 영상",
-          "reason": "Same incorrect transliteration of 'bullet time' in the SEO-visible meta description; should be '불릿 타임'."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "**최적화된 프롬프트**",
-          "suggestion": "**하나의 최적화된 프롬프트**",
-          "reason": "English emphasizes 'one optimized prompt'; the numeral 'one' (singular, single output) is dropped in the translation."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "피사체를 중심으로 도는 카메라를 강조하는",
-          "suggestion": "피사체를 중심으로 도는 시네마틱 카메라 움직임을 강조하는",
-          "reason": "'cinematic orbit' loses the 'cinematic' qualifier, which is preserved elsewhere in the entry."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "원하는 버릿 타임 영상을 얻을 수 있습니다",
-          "suggestion": "짧고 루프에 적합한 불릿 타임 컷을 얻을 수 있습니다",
-          "reason": "Omits 'short, loop-ready', which describes the concrete nature of the output in the English source."
-        }
-      ]
+      "hash": "0e856719fad958eae9e094d59b61d177",
+      "findings": []
     },
     "7c0c712700e0": {
       "hash": "a9c6fc0ef8877910cefcf6a44e23923c",
@@ -9225,63 +8991,15 @@
       ]
     },
     "83ff3768d42b": {
-      "hash": "0329a108d677421da69a228fde8125cf",
+      "hash": "649fa10c2d6ec91a238020133246a9d7",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "major",
-          "span": "LoRA을 추가하세요",
-          "suggestion": "LoRA를 추가하세요",
-          "reason": "Wrong object particle: 'LoRA' is read ending in a vowel (로라), so it requires 를, not 을. The same error recurs throughout (LoRA을 불러오세요, CausVid LoRA은, LoRA은 품질, LoRA을 사용할)."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "major",
-          "span": "계열이 맞지 않는 LoRA은 품질 저하 또는 로드 실패가 발생할 수 있습니다",
-          "suggestion": "계열이 맞지 않는 LoRA는 품질 저하 또는 로드 실패를 유발할 수 있습니다",
-          "reason": "Wrong topic particle after 'LoRA' (should be 는, not 은); also the subject/verb pairing (LoRA은 ... 발생할 수 있습니다) is ungrammatical."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "1.3B는 빠른 480p, 14B는 고품질 480p/720p",
-          "suggestion": "1.3B는 빠른 480p 초안용, 14B는 더 높은 품질과 720p용",
-          "reason": "The English says 14B is for higher quality and 720p; '480p/720p' adds a claim not in the source, and 'drafts' (초안) is dropped from the 1.3B description."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "애니메이션 프로필·인트로 제작",
-          "suggestion": "애니메이션 인물 초상(포트레이트)·인트로 제작",
-          "reason": "'portraits' rendered as '프로필' (profile), which is a different concept from a portrait image."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "정적인 캐릭터/크리처 시트를 카메라 모션으로 생동감 있게 변환",
-          "suggestion": "정적인 캐릭터/크리처 시트를 은근하고 제어된 카메라 모션으로 생동감 있게 변환",
-          "reason": "Omits the qualifiers 'subtle, guided' from 'subtle, guided camera motion'."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "프레임마다 주제를 일관되게 유지하려면?",
-          "suggestion": "프레임마다 피사체를 일관되게 유지하려면?",
-          "reason": "'subject' here means the depicted person/object (피사체/대상), not a theme/topic (주제)."
-        },
         {
           "field": "description",
           "category": "fluency",
           "severity": "minor",
           "span": "스타일 일관성 영상 생성에 적합.",
           "suggestion": "스타일 일관성 있는 영상 생성에 적합합니다.",
-          "reason": "Register break: the preceding sentence uses the polite -습니다 form while this clause is a bare noun-stop fragment."
+          "reason": "Truncated sentence ending without polite verb ending is inconsistent with the preceding sentence's '만듭니다' style; also '스타일 일관성 영상' reads awkwardly as a noun stack."
         },
         {
           "field": "metaDescription",
@@ -9289,7 +9007,7 @@
           "severity": "minor",
           "span": "MP4 또는 애니메이션 WebP로 내보내기.",
           "suggestion": "MP4 또는 애니메이션 WebP로 내보내세요.",
-          "reason": "Inconsistent ending: the sentence starts with the imperative 생성하세요 but ends with a nominalized '내보내기', which reads unfinished."
+          "reason": "Sentence style shifts from imperative polite ('생성하세요') to a nominalized '내보내기' ending, which is inconsistent within the same sentence sequence."
         }
       ]
     },
@@ -9805,39 +9523,31 @@
       ]
     },
     "8c7511104c80": {
-      "hash": "7040d658b6b77f2153c527184a357387",
+      "hash": "cccd53c5922a0d875326461a42a5607e",
       "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "최종 영상 미리보기가 가능한가요?",
-          "suggestion": "완성 전에 영상을 미리 볼 수 있나요?",
-          "reason": "The English asks whether the video can be previewed BEFORE finalizing; the translation asks whether the final video can be previewed, changing the meaning (and no longer matching the answer about lack of real-time preview)."
-        },
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "동영상",
-          "suggestion": "비디오",
-          "reason": "The title renders 'Video' as 비디오 while the description and other fields use 동영상; inconsistent rendering of the same term across the page (the app term for Video is 비디오)."
-        },
-        {
-          "field": "description",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "Wan 2.2 사용.",
-          "suggestion": "Wan 2.2를 사용해 정확한 모션 제어와 스타일 보존으로 정적 이미지를 동영상으로 변환하세요.",
-          "reason": "Trailing two-word fragment 'Wan 2.2 사용.' is not natural Korean marketing prose; the model reference should be integrated into the sentence."
-        },
         {
           "field": "metaDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "모션 제어와 스타일 보존 지원",
-          "suggestion": "정확한 모션 제어와 스타일 보존을 지원합니다",
-          "reason": "Omits 'precise' from 'precise motion control' present in the English meta description."
+          "suggestion": "정밀한 모션 제어와 스타일 보존을 보장합니다",
+          "reason": "The English 'ensuring precise motion control' is weakened: 'precise' is omitted and 'ensuring' is downgraded to 'supports' (지원)."
+        },
+        {
+          "field": "metaDescription",
+          "category": "context",
+          "severity": "minor",
+          "span": "동영상",
+          "suggestion": "비디오",
+          "reason": "The page uses three different renderings of 'video': 비디오 (title), 동영상 (metaDescription, howToUse), 영상 (suggestedUseCases). Should be consistent across the entry."
+        },
+        {
+          "field": "howToUse",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "LoadImage 노드로 정적 이미지를 불러옵니다.",
+          "suggestion": "LoadImage 노드로 정적 이미지를 워크플로우에 불러오세요.",
+          "reason": "Register inconsistency: all other steps use the imperative -하세요 form, this one uses declarative -합니다; also omits 'into the workflow'."
         }
       ]
     },
@@ -9900,55 +9610,47 @@
       ]
     },
     "8d3a504fd30d": {
-      "hash": "d02ae0769e79fca82230ed8e368809d3",
+      "hash": "4758fc552a5e152ccc5751a3a2277c28",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "Video Slice로 짧은 구간만 작업하세요(한 번에 여러 하드컷은 피하세요).",
-          "suggestion": "Video Slice로 짧은 구간만 작업하고(같은 실행 구간 내 하드컷은 피하세요), 작은 단계로 반복하며 조정하세요.",
-          "reason": "The English clause 'and iterate in small steps' is entirely omitted; also 'within the same run' is rendered as 'multiple hard cuts at once', shifting the meaning."
-        },
-        {
-          "field": "description",
-          "category": "accuracy",
+          "field": "extendedDescription",
+          "category": "terminology",
           "severity": "minor",
-          "span": "광고 리터칭 등에 적합합니다",
-          "suggestion": "타깃 리터칭을 활용한 광고 재편집 등에 적합합니다",
-          "reason": "'ad re-editing' is dropped; the translation only mentions retouching, omitting the re-editing use case."
-        },
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "불러오기, 자르기, ByteDance2ReferenceNode로 일관된 비디오 편집, 내보내기.",
-          "suggestion": "ByteDance2ReferenceNode로 비디오를 불러오고, 자르고, 일관된 편집 결과를 내보내세요.",
-          "reason": "The list is broken up so the verbs and the prepositional phrase do not connect naturally; a native reader would find the sequence disjointed."
+          "span": "비디오-투-비디오 편집 워크플로우입니다",
+          "suggestion": "비디오-투-비디오 편집 워크플로입니다",
+          "reason": "Product-UI glossary requires 'Workflow → 워크플로'; the entry consistently uses '워크플로우' instead, which does not match the ComfyUI app terminology."
         },
         {
           "field": "extendedDescription",
           "category": "context",
           "severity": "minor",
-          "span": "비디오 편집 모드 및 작성자 노트 기준",
-          "suggestion": "video_editing 모드 동작 및 작성자 노트 기준",
-          "reason": "The mode name video_editing is kept in English elsewhere in the same entry (and in howToUse/FAQ) but translated here, creating inconsistency for a literal UI value."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "'박스의 로고만 제거'",
-          "suggestion": "'박스에 있는 로고 제거'",
-          "reason": "Adds an exclusive '만' (only) that is not present in the English example instruction 'remove the logo on the box'."
+          "span": "(비디오 편집 모드 및 작성자 노트 기준)",
+          "suggestion": "(video_editing 모드 동작 및 작성자 노트 기준)",
+          "reason": "The parameter/mode name 'video_editing' is kept in English earlier in the same paragraph but translated here, creating inconsistency for a literal UI value."
         },
         {
           "field": "extendedDescription",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "모델이 프레임 간 일관성을 유지하며 편집된 클립을 반환합니다",
+          "suggestion": "모델이 프레임 간 일관성이 유지된 단일 편집 클립을 반환합니다",
+          "reason": "Omits 'a single' from 'returns a single, temporally consistent edited clip'."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "최종 비디오로 조립합니다",
+          "suggestion": "최종 비디오로 결합합니다",
+          "reason": "'조립' (assemble machinery) is unnatural for combining video frames in Korean."
+        },
+        {
+          "field": "howToUse",
           "category": "terminology",
           "severity": "minor",
-          "span": "편집 워크플로우입니다",
-          "suggestion": "편집 워크플로입니다",
-          "reason": "Product-UI glossary requires Workflow → 워크플로; the entry consistently uses 워크플로우 instead."
+          "span": "워크플로우를 큐에 추가하세요",
+          "suggestion": "워크플로를 실행 대기열에 추가하세요",
+          "reason": "UI terminology: queue should be rendered as '대기열' per the glossary rather than the transliteration '큐'."
         }
       ]
     },
@@ -10024,55 +9726,31 @@
       ]
     },
     "8f2cf0df5da6": {
-      "hash": "82906e7bd02819547f1fec92c4d15782",
+      "hash": "039f94ea4352bf75904358a5f6664fbc",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "IC-LoRA을 활용해",
-          "suggestion": "IC-LoRA를 활용해",
-          "reason": "Wrong object particle: 'LoRA' is pronounced ending in a vowel (로라), so it requires 를, not 을."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "해당 마스크를 샷 전체에 추적합니다",
-          "suggestion": "해당 마스크를 샷 전체에 걸쳐 추적합니다",
-          "reason": "Incorrect particle usage; '샷 전체에 추적' is ungrammatical — needs '전체에 걸쳐' or '전체에서'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "일부 프레임만 미리보기 할 수 있습니다",
-          "suggestion": "일부 프레임만 미리 볼 수 있습니다",
-          "reason": "Orthography/spacing: '미리보기 할' is incorrect; should be '미리 볼' or '미리보기할'."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "하드 엣지를 방지하세요",
-          "suggestion": "이음새(seam)가 두드러지는 것을 방지하세요",
-          "reason": "English says 'avoid hard seams'; 'hard edges' is a different concept than visible seams in the composite."
-        },
         {
           "field": "howToUse",
           "category": "fluency",
           "severity": "minor",
           "span": "양/음수 포인트",
           "suggestion": "포지티브/네거티브 포인트",
-          "reason": "'양/음수' reads as positive/negative numbers; for SAM point prompts the standard rendering is 포지티브/네거티브 포인트."
+          "reason": "'양/음수' reads as positive/negative numbers; for SAM point prompts Korean users say 포지티브/네거티브 포인트 (or 긍정/부정 포인트)."
         },
         {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "원본 트랙을 리믹스하세요",
-          "suggestion": "원본 트랙을 다시 먹싱(re-mux)하세요",
-          "reason": "'re-mux' (remultiplex audio into the file) is rendered as '리믹스' (remix), a different operation."
+          "span": "CreateVideo가 가이드 플레이트를 인코딩합니다",
+          "suggestion": "CreateVideo가 이 가이드 플레이트를 다시 인코딩합니다",
+          "reason": "English says 're-encodes'; the prefix 're-' (재-) is dropped, slightly weakening the meaning."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "하드 엣지를 방지",
+          "suggestion": "이음매가 도드라지는 것을 방지",
+          "reason": "English is 'hard seams' (visible seams), not 'hard edges'; minor meaning shift."
         }
       ]
     },
@@ -10301,39 +9979,31 @@
       ]
     },
     "91ec966e3abb": {
-      "hash": "f38e68c9a72c53acb4999ca4df004458",
+      "hash": "51ef73d6a67dc2d660d7716c61fe4e08",
       "findings": [
         {
-          "field": "extendedDescription",
+          "field": "title",
           "category": "fluency",
-          "severity": "major",
-          "span": "새로운 시각적 관점과 시청자 몰입도를 높여줍니다",
-          "suggestion": "새로운 시각적 관점을 제공하고 시청자 몰입도를 높여줍니다",
-          "reason": "Ungrammatical collocation: '관점을 높이다' (raise a perspective) is not valid Korean; the English has two distinct verbs ('offering a fresh perspective' and 'enhancing engagement') that were collapsed into one incompatible predicate."
+          "severity": "minor",
+          "span": "1장 이미지 입력",
+          "suggestion": "이미지 1장 입력",
+          "reason": "Korean counter placement is unnatural; the counter phrase normally follows the noun (이미지 1장) rather than preceding it."
         },
         {
           "field": "description",
           "category": "fluency",
           "severity": "minor",
-          "span": "최종 9x16 비디오에서 가로로 스택됩니다",
-          "suggestion": "최종 9x16 비디오에 가로로 이어 붙여집니다",
-          "reason": "'스택됩니다' is an unnatural transliteration used as a verb; a native writer would say '가로로 이어 붙여집니다/나란히 배치됩니다'."
+          "span": "가로로 스택됩니다",
+          "suggestion": "가로로 나란히 배치됩니다",
+          "reason": "'스택됩니다' is an awkward transliteration used as a verb; native phrasing would use 쌓이다/나란히 배치되다."
         },
         {
-          "field": "faqItems",
+          "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "32+1로 나누어 떨어지는 해상도",
-          "suggestion": "32로 나눈 뒤 1을 더한 값의 해상도 (32의 배수 + 1)",
-          "reason": "As written, the Korean reads 'divisible by 33', which contradicts the intended meaning (multiple of 32 plus 1)."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "이 ComfyUI 워크플로우는",
-          "suggestion": "이 ComfyUI 워크플로는",
-          "reason": "Product-UI glossary requires Workflow → 워크플로; '워크플로우' is used throughout the entry, diverging from the app terminology."
+          "span": "교육 자료에 시각적 흥미를 더하는 영상 제작.",
+          "suggestion": "흥미로운 시각 자료를 활용한 교육 자료 제작.",
+          "reason": "English describes developing educational materials with engaging visual aids; the translation shifts the object to producing videos that add visual interest to existing materials."
         }
       ]
     },
@@ -11158,39 +10828,31 @@
       ]
     },
     "9be3d7110c75": {
-      "hash": "456ab497d9963cc53f13b392268887d6",
+      "hash": "a0f826b0ee9657e0854ee52a74f84a8a",
       "findings": [
         {
-          "field": "faqItems",
+          "field": "metaDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "프롬프트와 일치하는 객체가 여러 개면 모두 선택될 수 있지만, 이미지를 상황에 맞게 잘라내거나(크롭), 프롬프트에 구체적 속성을 추가해 원하는 대상을 지정하면 더 정확한 결과를 얻을 수 있습니다.",
-          "suggestion": "프롬프트와 일치하는 객체가 여러 개면 모두 선택될 수 있지만, 결과는 이미지에 따라 달라집니다. 하나의 인스턴스만 남기려면 프롬프트에 구별되는 속성을 추가하거나(예: \"cars\" 대신 \"front red car\"), 대상만 포함되도록 잘라낸(크롭한) 이미지로 실행하세요.",
-          "reason": "Omits 'but results depend on the image' and the condition 'If you only want one instance', and drops the example contrast ('front red car' vs 'cars'); the rewritten sentence states a general accuracy claim the English does not make."
+          "severity": "minor",
+          "span": "빠르고 정확하게 만드세요",
+          "suggestion": "빠르고 간단하며 정확하게 만드세요",
+          "reason": "The English lists three qualities (\"fast, simple, and precise\"); the translation drops \"simple\"."
         },
         {
           "field": "extendedDescription",
           "category": "terminology",
           "severity": "minor",
-          "span": "프롬프트 기반 세분화(segmentation)",
-          "suggestion": "프롬프트 기반 세그멘테이션(분할)",
-          "reason": "'세분화' is the marketing/subdivision sense of segmentation; the standard Korean rendering for image segmentation is '세그멘테이션' or '분할'."
+          "span": "세분화(segmentation)",
+          "suggestion": "분할(segmentation)",
+          "reason": "\"세분화\" means subdivision; the standard Korean rendering for image segmentation is \"분할\" or \"세그멘테이션\"."
         },
         {
-          "field": "howToUse",
-          "category": "fluency",
+          "field": "extendedDescription",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "가장 해상도가 높은 이미지를 사용할수록 가장자리 품질이 좋아집니다",
-          "suggestion": "보유한 이미지 중 해상도가 가장 높은 것을 사용하면 가장자리가 더 깔끔해집니다",
-          "reason": "Superlative '가장' combined with the comparative construction '~할수록' is grammatically incongruent in Korean."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "머리카락, 털 등 가장자리 품질을 높이려면?",
-          "suggestion": "가장자리 품질이나 머리카락·털 같은 세부 디테일을 개선하는 방법은?",
-          "reason": "The noun phrase reads as 'hair/fur edge quality'; the English lists edge quality and fine details as two items, and the Korean fragment lacks a proper question ending."
+          "span": "SAM3Segment 노드에 남기고 싶은 대상을 입력하면",
+          "suggestion": "SAM3Segment 노드에 남기고 싶은 대상(예: \"character\", \"dog\", \"red car\")을 입력하면",
+          "reason": "The English examples (\"character\", \"dog\", \"red car\") are omitted from the translation."
         },
         {
           "field": "extendedDescription",
@@ -11198,7 +10860,23 @@
           "severity": "minor",
           "span": "이 ComfyUI 워크플로우는",
           "suggestion": "이 ComfyUI 워크플로는",
-          "reason": "Glossary requires Workflow → 워크플로; '워크플로우' is used throughout the entry instead."
+          "reason": "Glossary requires Workflow → 워크플로; the entry consistently uses 워크플로우 instead, which does not match the ComfyUI app terminology."
+        },
+        {
+          "field": "howToUse",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "가장 해상도가 높은 이미지를 사용할수록 가장자리 품질이 좋아집니다.",
+          "suggestion": "보유한 이미지 중 해상도가 가장 높은 버전을 사용하면 가장자리가 더 깔끔해집니다.",
+          "reason": "Mixing the superlative 가장 with the comparative construction ~할수록 is grammatically awkward in Korean."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "특별한 이유가 없다면 SAM3Segment의 다른 설정은 기본값을 유지하세요.",
+          "suggestion": "특별한 이유가 없다면 SAM3Segment의 다른 설정은 기본값을 유지하세요. 이 노드는 일반적인 용도에 맞게 조정되어 있습니다.",
+          "reason": "The clause \"the node is tuned for general use\" is omitted from the translation."
         }
       ]
     },
@@ -12085,23 +11763,31 @@
       ]
     },
     "a50ab9e1df59": {
-      "hash": "78721184d63cfa5d478cdf6722f2b6e4",
+      "hash": "b970b7f72466bdbacfadea7571b88653",
       "findings": [
         {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "노이즈 비디오에서 패턴을 추출해 동적인 영상을 생성하며",
-          "suggestion": "전용 노이즈 비디오의 노이즈 패턴을 주입해 동적인 비디오를 생성하며",
-          "reason": "The English says noise patterns are *injected* from a dedicated noise video; the translation says patterns are *extracted* (추출) from the noise video, which changes the core mechanic of the workflow and contradicts the 'injection' concept used elsewhere in the entry. 'dedicated' is also dropped."
-        },
-        {
-          "field": "description",
+          "field": "title",
           "category": "context",
           "severity": "minor",
-          "span": "동적인 영상을 생성하며",
-          "suggestion": "동적인 비디오를 생성하며",
-          "reason": "Inconsistent terminology: '영상' is used here while the rest of the page (title, metaDescription, howToUse, FAQ) consistently uses '비디오'."
+          "span": "노이즈 인젝션 비디오 생성",
+          "suggestion": "Noise Injected VideoGen",
+          "reason": "The workflow name is translated in the title but kept in English in metaDescription ('Noise Injected VideoGen'), so the page is inconsistent about the template's name."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "'VHS_VideoCombine' 노드 및 관련 설정에서 강도를 조절할 수 있습니다.",
+          "suggestion": "네, 'VHS_VideoCombine' 노드 및 관련 설정의 파라미터를 수정하여 강도를 조절할 수 있습니다.",
+          "reason": "Omits the affirmative 'Yes' answering the yes/no question and the explicit mention of 'modifying the parameters'."
+        },
+        {
+          "field": "faqItems",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "디테일이 많을수록 노이즈 인젝션 효과가 더 잘 나타납니다",
+          "suggestion": "노이즈 인젝션 과정에 더 많은 디테일을 제공하기 때문입니다",
+          "reason": "English says such images provide more detail for the noise injection process; the translation restates it as the effect appearing better, shifting the causal claim."
         }
       ]
     },
@@ -12620,39 +12306,15 @@
       ]
     },
     "ad8614720882": {
-      "hash": "17910be3bede94d530af3368e68374d3",
+      "hash": "8dd866081d107f0585898435f759800e",
       "findings": [
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "시작 이미지와 해당 프롬프트를 불러오면, 변환 과정을 안내합니다.",
-          "suggestion": "먼저 시작 이미지와 해당 프롬프트를 불러오며, 이 프롬프트가 변환 과정을 안내합니다.",
-          "reason": "The clause has no stated subject, so it reads as 'if you load the image and prompt, it guides the process'. In English the prompt is what guides the transformation; the Korean sentence is grammatically incoherent."
-        },
         {
           "field": "metaDescription",
           "category": "fluency",
           "severity": "minor",
           "span": "정적인 이미지를 동적인 루프로 변환.",
           "suggestion": "정적인 이미지를 손쉽게 동적인 루프로 변환하세요.",
-          "reason": "Sentence-final noun form '변환.' is a fragment that clashes with the polite imperative '만드세요' in the preceding sentence; also drops 'effortlessly'."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "PreviewImage로 진행 상황을 확인하고, 최종 결과를 조정할 수 있습니다.",
-          "suggestion": "PreviewImage로 진행 상황을 확인하고, 최종 출력을 확정하기 전에 필요한 조정을 할 수 있습니다.",
-          "reason": "English says adjustments are made *before finalizing* the output; the translation says you can adjust the final output, shifting the meaning."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "최종 결과를 검토하여 원하는지 확인합니다.",
-          "suggestion": "최종 결과를 검토하여 기대에 부합하는지 확인합니다.",
-          "reason": "'원하는지' is left dangling without an object and is not natural Korean for 'meets your expectations'."
+          "reason": "Sentence is a truncated noun phrase ending in '변환.' which reads as an incomplete fragment, inconsistent with the preceding full sentence, and it drops 'effortlessly' from the source."
         },
         {
           "field": "howToUse",
@@ -12660,15 +12322,23 @@
           "severity": "minor",
           "span": "3313ce14-acfd-4a9c-9f0c-a1b01147e934 노드에서 중간 프레임 생성을 설정합니다.",
           "suggestion": "3313ce14-acfd-4a9c-9f0c-a1b01147e934 노드를 설정하여 부드러운 전환을 위한 중간 프레임을 생성합니다.",
-          "reason": "Omits 'for smooth transitions', losing the stated purpose of the configuration step."
+          "reason": "Omits 'for smooth transitions', which states the purpose of the step in the English source."
         },
         {
-          "field": "extendedDescription",
+          "field": "howToUse",
+          "category": "fluency",
+          "severity": "minor",
+          "span": "최종 결과를 검토하여 원하는지 확인합니다.",
+          "suggestion": "최종 결과물을 검토하여 기대에 부합하는지 확인합니다.",
+          "reason": "'원하는지 확인합니다' is vague and unnatural Korean for 'ensure it meets your expectations'."
+        },
+        {
+          "field": "howToUse",
           "category": "context",
           "severity": "minor",
-          "span": "동적인 루프 비디오로 변환합니다",
-          "suggestion": "동적인 루프 영상으로 변환합니다",
-          "reason": "The page mixes '영상' (description, metaDescription) and '비디오' (extendedDescription, use cases) for the same 'video'; choose one term for consistency across the entry."
+          "span": "루프 비디오를 저장합니다",
+          "suggestion": "루프 영상을 편집·저장합니다",
+          "reason": "Inconsistent terminology within the page: the description and metaDescription render 'video' as 영상 while howToUse/FAQ use 비디오; also omits 'compile'."
         }
       ]
     },
@@ -12897,63 +12567,39 @@
       ]
     },
     "aeb81743ddf7": {
-      "hash": "171415131eb0739c7165fa7dfeaf6968",
+      "hash": "ede53f4e4cd77b10fabb5ce56444e21d",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "부드러운 전환 자동화",
-          "suggestion": "부드럽고 제어된 전환 생성",
-          "reason": "The source says 'generate smooth, controlled transitions'; the translation claims automation ('자동화'), which is not in the English, and drops 'controlled'."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "BatchImagesNode로 다중 파일을 한 번에 불러오거나, 개별 LoadImage 노드를 업데이트하세요.",
-          "suggestion": "BatchImagesNode로 다중 파일을 한 번에 불러오거나(파일명이 올바른 순서로 정렬되는지 확인), 개별 LoadImage 노드를 업데이트하세요.",
-          "reason": "The parenthetical instruction '(ensure filenames sort correctly)' is omitted entirely, losing a functional requirement."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "SaveVideo로 1080p 콘택트 시트 미리보기를 생성해, 프레임 순서, 비율, 속도를 검토하세요.",
-          "suggestion": "그래프를 실행해 SaveVideo로 1080p 콘택트 시트 미리보기를 생성하고, FFLF 작업을 실행하기 전에 프레임 순서, 화면 비율, 속도를 확인하세요.",
-          "reason": "Omits 'before running the FFLF jobs', which conveys the required ordering of steps."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "1080p에서 크롭이 최소화됩니다",
-          "suggestion": "1080p에서 크롭을 방지할 수 있습니다",
-          "reason": "Source says 'to avoid cropping'; 'minimized' weakens/alters the claim."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "Gemini-3.1-flsih-lite 노드를 활성화하면",
-          "suggestion": "필요하다면 Gemini-3.1-flsih-lite 노드를 활성화하면",
-          "reason": "The optionality expressed by 'Optionally ... if you want' is dropped, making the step read as mandatory."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "스타일리시한 모션 스터디",
-          "suggestion": "스타일화된 모션 스터디",
-          "reason": "'stylized' means rendered in a stylized manner, not '스타일리시(stylish)'."
-        },
         {
           "field": "title",
           "category": "terminology",
           "severity": "minor",
           "span": "3단계: 콘택트 시트 워크플로우",
           "suggestion": "3단계: 콘택트 시트 워크플로",
-          "reason": "Product-UI glossary requires Workflow → 워크플로, not 워크플로우."
+          "reason": "Product-UI term 'Workflow' must be rendered as '워크플로', not '워크플로우', to match the ComfyUI app glossary."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "스타일리시한 모션 스터디",
+          "suggestion": "양식화된 모션 스터디",
+          "reason": "'stylized' means stylistically abstracted, not '스타일리시' (stylish/fashionable)."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "장면 변화를 자연스럽게 안내",
+          "suggestion": "장면 변화를 안내",
+          "reason": "Adds '자연스럽게' (naturally/smoothly), which is not present in the English source."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "상태 변화나 디자인 전환을 명확하게 표현",
+          "suggestion": "상태나 디자인 간의 명확하고 안정적인 전환 생성",
+          "reason": "Omits 'steady' from 'clear, steady transitions' in the English source."
         }
       ]
     },
@@ -13315,15 +12961,15 @@
       ]
     },
     "b5e0c3c14836": {
-      "hash": "de03e24bfbeda044260903ab23877ef0",
+      "hash": "15676cc9aca6b7e341d07e0b3c758a8c",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "Stability AI의 SD3.5 모델과 ComfyUI에서 고품질 이미지 생성",
-          "suggestion": "ComfyUI에서 Stability AI의 SD3.5 모델로 고품질 이미지 생성",
-          "reason": "The particle '과' incorrectly coordinates 'SD3.5 model' and 'ComfyUI', reading as 'with the model and in ComfyUI'. The English means 'using the SD3.5 model inside ComfyUI'; Korean needs '모델로' with ComfyUI as the location."
+          "field": "title",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "이미지 투 이미지",
+          "suggestion": "이미지에서 이미지로",
+          "reason": "'Image to image' is a listed product-UI term that must be rendered as '이미지에서 이미지로'; the transliteration '이미지 투 이미지' does not match the required app translation."
         },
         {
           "field": "howToUse",
@@ -13331,7 +12977,7 @@
           "severity": "minor",
           "span": "종횡비를 조정해 출력 이미지 크기를 설정합니다.",
           "suggestion": "출력 요구 사항에 맞게 종횡비를 조정합니다.",
-          "reason": "English says 'to fit your output requirements', not specifically 'set the output image size'; the translation narrows the meaning to dimensions."
+          "reason": "English says to adjust the aspect ratio to fit output requirements; the translation states it sets the output image size, which is a slightly different claim (aspect ratio controls proportions, not size)."
         }
       ]
     },
@@ -13410,23 +13056,23 @@
       ]
     },
     "b6e55869de51": {
-      "hash": "1b7cdd269c297086b84dca445872e307",
+      "hash": "9cf59e3f715e04f9ca2f7d7558245c31",
       "findings": [
         {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "고해상도 앨범 커버·포스터 아트",
-          "suggestion": "높은 디테일과 일관성이 필요한 앨범 커버·포스터 아트",
-          "reason": "English says 'requiring high detail and coherence'; the translation renders this as '고해상도' (high resolution), which is a different claim, and drops 'coherence' entirely."
-        },
-        {
-          "field": "suggestedUseCases",
+          "field": "metaDescription",
           "category": "fluency",
           "severity": "minor",
-          "span": "무드 환경 디자인",
-          "suggestion": "분위기 있는 환경 디자인",
-          "reason": "'무드 환경 디자인' is an unnatural literal calque of 'moody environment design'; a native speaker would use '분위기 있는'."
+          "span": "고품질·프롬프트 정확도.",
+          "suggestion": "고품질의 프롬프트 정확도 높은 결과를 얻을 수 있습니다.",
+          "reason": "The English 'for high-quality, prompt-accurate results' is rendered as a bare noun fragment; the head noun 'results' is dropped, so the phrase reads as a keyword list rather than a sentence."
+        },
+        {
+          "field": "description",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "50 스텝의 완전판",
+          "suggestion": "50 추론 스텝을 사용하는 완전판",
+          "reason": "'inference steps' is reduced to just 'steps', losing the specification that these are inference (sampling) steps."
         }
       ]
     },
@@ -14335,49 +13981,8 @@
       ]
     },
     "c2c4b45b7df5": {
-      "hash": "3c8bf97ca66099bb172836a80001a296",
-      "findings": [
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "VRAM이 부족하면 해상도를 낮추고, 영상이 길거나 해상도가 높을수록 처리 시간이 늘어납니다.",
-          "suggestion": "VRAM이 부족하면 더 작은 크기로 시작한 뒤 점차 키우세요. 영상이 길거나 해상도가 높을수록 전처리 및 샘플링 시간이 늘어납니다.",
-          "reason": "Omits 'then scale up' and narrows 'preprocessing and sampling time' to just 'processing time'; the two English sentences are also merged into one, losing the advice to increase size afterwards."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "단기 영상의 신원/스타일 빠른 변환",
-          "suggestion": "숏폼 영상의 신원/스타일 빠른 변환",
-          "reason": "'short-form videos' mistranslated as '단기 영상' ('short-term video'), which is not the meaning of short-form/vertical short video content."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "LoraLoaderModelOnly로 LoRA을(를) 불러오세요",
-          "suggestion": "LoraLoaderModelOnly로 해당 캐릭터에 맞는 LoRA를 불러오세요",
-          "reason": "'을(를)' placeholder particle form is not written in running prose (should be '를'), and 'matching' is omitted from the source."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "배경(레드) 포인트도 추가, MaskPreview로 결과를 반복 확인하세요",
-          "suggestion": "배경(빨간) 포인트도 추가하고, MaskPreview로 미리 확인하세요. 반복해서 조정하세요",
-          "reason": "Verbless clause joined by a comma reads ungrammatically; also 'preview' and the separate 'Iterate:' instruction are collapsed."
-        },
-        {
-          "field": "faqItems",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "그린 포인트",
-          "suggestion": "초록 점(그린 포인트)",
-          "reason": "Colors are transliterated ('그린', '레드') rather than using standard Korean color words, which is inconsistent with normal Korean usage in the rest of the entry."
-        }
-      ]
+      "hash": "1fef3359c062a080d1ee2b7a53422e71",
+      "findings": []
     },
     "c27ee1ed3d54": {
       "hash": "a53d2fcb02440ab0d11c91e17c812dab",
@@ -14546,39 +14151,31 @@
       ]
     },
     "c666b9b4014e": {
-      "hash": "0796dbaf3a0e88bcdb6e2351cf3604c0",
+      "hash": "2a95a6077cdc0e3475704f0382f2ad60",
       "findings": [
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "프레임 수는 8+1로 나누어떨어지게 설정해",
-          "suggestion": "프레임 수는 8의 배수 + 1이 되도록 설정해",
-          "reason": "English means the frame count should be a multiple of 8 plus 1 (8n+1). The Korean reads 'divisible by 8+1', i.e. divisible by 9, which is a different and incorrect instruction."
-        },
         {
           "field": "extendedDescription",
           "category": "context",
           "severity": "minor",
           "span": "'무엇이든 LTX-2 I2V 및 LoRA로 찌그러뜨리기'",
           "suggestion": "'LTX-2 I2V 및 LoRA로 무엇이든 찌그러뜨리기'",
-          "reason": "The quoted workflow title differs from the translated title field; the same title should be rendered identically across the page."
+          "reason": "The workflow title quoted inside the extended description does not match the translated title field; the same title should be rendered identically across the page."
         },
         {
           "field": "extendedDescription",
           "category": "accuracy",
           "severity": "minor",
           "span": "이 효과는 과장되고 만화 같은 애니메이션을 만드는 데 특히 효과적입니다.",
-          "suggestion": "이 효과는 재미있으면서 시각적으로도 인상적인, 과장되고 만화 같은 애니메이션을 만드는 데 특히 효과적입니다.",
-          "reason": "Omits 'that can be both entertaining and visually striking' from the source sentence."
+          "suggestion": "이 효과는 재미있고 시각적으로도 인상적인, 과장되고 만화 같은 애니메이션을 만드는 데 특히 효과적입니다.",
+          "reason": "Omits the English clause 'that can be both entertaining and visually striking'."
         },
         {
-          "field": "description",
+          "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
-          "span": "이미지를 업로드해",
-          "suggestion": "아무 이미지나 업로드해",
-          "reason": "'any image' is flattened to just 'an image', losing the source's emphasis that any image works."
+          "span": "독특한 애니메이션 효과로 소셜 미디어 콘텐츠 제작.",
+          "suggestion": "독특한 애니메이션 효과로 매력적인 소셜 미디어 콘텐츠 제작.",
+          "reason": "The qualifier 'engaging' from the English source is dropped."
         },
         {
           "field": "suggestedUseCases",
@@ -14586,7 +14183,7 @@
           "severity": "minor",
           "span": "개인 사진 컬렉션에 유쾌한 애니메이션 효과 추가.",
           "suggestion": "개인 사진 컬렉션에 기발한 느낌 더하기.",
-          "reason": "Adds '애니메이션 효과' which is not in the English ('add a whimsical touch')."
+          "reason": "Adds '애니메이션 효과' which is not in the English 'Add a whimsical touch to personal photo collections.'"
         }
       ]
     },
@@ -15574,39 +15171,31 @@
       ]
     },
     "d6109704c9d6": {
-      "hash": "f4e658f4c8e4222f2e3135c53852b441",
+      "hash": "cbe6efac2b126f931da96547b31b32db",
       "findings": [
         {
-          "field": "extendedDescription",
+          "field": "metaDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "노드는 출력 개수, 크기 등 실용적 생성 옵션도 제공합니다(노드에서 지원하는 범위 내).",
-          "suggestion": "간결한 구성이지만 노드는 출력 개수, 크기 등 실용적인 생성 옵션(노드에서 제공하는 범위 내)을 여전히 노출하므로, 초기 단계 탐색에서 속도와 시각적 디테일의 균형을 조절할 수 있습니다.",
-          "reason": "The English clause 'letting you balance speed and visual detail for early-stage exploration' (and the concessive 'While it's streamlined') is entirely omitted, dropping a stated benefit of the workflow."
+          "severity": "minor",
+          "span": "이미지 다중 생성",
+          "suggestion": "하나 이상의 이미지 생성",
+          "reason": "English says 'generate one or more images'; the translation implies multiple images only, dropping the single-image case."
         },
         {
-          "field": "extendedDescription",
-          "category": "fluency",
+          "field": "faqItems",
+          "category": "accuracy",
           "severity": "minor",
-          "span": "Image API를 호출, 텍스트 프롬프트",
-          "suggestion": "Image API를 호출하여 텍스트 프롬프트",
-          "reason": "Using a bare comma to chain the verb '호출' to the next clause is unnatural in Korean prose; a connective form ('호출하여') is expected."
+          "span": "이미지 일부를 섞어",
+          "suggestion": "이미지 파트를 섞어 / 이미지 입력을 섞어",
+          "reason": "'image parts' refers to image components of the interleaved input, but '이미지 일부' reads as 'part of an image', a slight meaning shift."
         },
         {
           "field": "howToUse",
           "category": "terminology",
           "severity": "minor",
           "span": "워크플로우를 큐에 추가하세요",
-          "suggestion": "워크플로를 실행 대기열에 추가하세요",
-          "reason": "Product-UI terms require 'Queue → 실행 대기열' and 'Workflow → 워크플로'; '큐' and '워크플로우' diverge from the ComfyUI app wording."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "SaveImageAdvanced에서 출력 디렉터리와 파일명 접두어/패턴을 설정하세요.",
-          "suggestion": "저장은 SaveImageAdvanced가 처리합니다. 여기에서 출력 디렉터리와 파일명 접두어/패턴을 설정하세요.",
-          "reason": "The English sentence 'SaveImageAdvanced handles saving.' is dropped; the explicit statement of which node performs saving is lost."
+          "suggestion": "워크플로우를 실행 대기열에 추가하세요",
+          "reason": "Product UI term Queue is rendered as 대기열 in the ComfyUI app; transliterated '큐' is inconsistent with app terminology."
         }
       ]
     },
@@ -15801,31 +15390,23 @@
       ]
     },
     "d70243b6fc64": {
-      "hash": "c857c3442723bd4905fc8adc699ce098",
+      "hash": "1f650844f68ecb869ec6b1d82410040f",
       "findings": [
         {
-          "field": "description",
+          "field": "metaDescription",
           "category": "accuracy",
-          "severity": "major",
-          "span": "증명사진",
-          "suggestion": "프로필 사진 / 헤드샷 (예: \"전문가 수준의 헤드샷 프로필 사진\")",
-          "reason": "'증명사진' means a formal ID/passport photo with strict規格 requirements, not a professional headshot/portrait. This narrows and distorts the meaning of 'headshot portrait', and it clashes with the use cases mentioned later (LinkedIn, team portraits, themed profile photos), which are not ID photos. The same wording recurs in metaDescription and extendedDescription and should be fixed consistently."
-        },
-        {
-          "field": "faqItems",
-          "category": "context",
-          "severity": "major",
-          "span": "{\\\"outfit\\\": \\\"네이비 블레이저, 흰 셔츠\\\", \\\"backdrop\\\": \\\"연회색 스튜디오 배경\\\"}",
-          "suggestion": "{\\\"outfit\\\": \\\"navy blazer, white shirt\\\", \\\"backdrop\\\": \\\"soft gray studio backdrop\\\"}",
-          "reason": "These JSON values are literal prompt strings the user pastes into the node; translating them makes the example non-functional for an English-conditioned model. It is also inconsistent with FAQ 3 in the same entry, where the example prompt was correctly left in English."
+          "severity": "minor",
+          "span": "전문가용 증명사진",
+          "suggestion": "전문가처럼 보이는 프로필 사진(헤드샷)",
+          "reason": "'professional headshots' means professional-looking portrait photos; '전문가용' reads as 'for professionals / pro-grade', and '증명사진' specifically means ID/passport photo, which is narrower than 'headshot'."
         },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "얼굴은 유지하면서 배경만 바꾸는 프로필 사진",
-          "suggestion": "정확한 얼굴 정체성을 유지하면서 만드는 테마 프로필 사진",
-          "reason": "Adds '배경만 바꾸는' (changing only the background), a restriction not present in the English, which mentions themed photos generally while preserving facial identity (the workflow also restyles the outfit)."
+          "suggestion": "정확한 얼굴 정체성을 유지하는 테마 프로필 사진",
+          "reason": "Adds '배경만 바꾸는' (changing only the background), which is not in the English and contradicts the workflow's ability to restyle the outfit as well."
         },
         {
           "field": "suggestedUseCases",
@@ -15834,6 +15415,14 @@
           "span": "중립 배경",
           "suggestion": "중립적인 스튜디오 배경",
           "reason": "Omits 'studio' from 'neutral studio backdrops'."
+        },
+        {
+          "field": "suggestedUseCases",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "팀원 프로필 사진 통일",
+          "suggestion": "회사 웹사이트용 팀원 프로필 사진 통일",
+          "reason": "Omits 'for company websites' from the English source."
         }
       ]
     },
@@ -15986,39 +15575,31 @@
       ]
     },
     "d8bd574de179": {
-      "hash": "0e533ecd63c0d2644ea6d11f7fe00729",
+      "hash": "2fa2ab1601c37c0bd58d7161630b10ed",
       "findings": [
         {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "자연스러운 프롬프트 해석으로 전문가 수준의 결과를 제공합니다",
-          "suggestion": "향상된 프롬프트 이해로 자연스럽고 전문적인 결과를 제공합니다",
-          "reason": "The English reads 'improved prompt understanding for natural, professional results'. The translation drops 'improved' and moves 'natural' onto the prompt understanding instead of the results, changing what is claimed."
+          "field": "metaDescription",
+          "category": "context",
+          "severity": "minor",
+          "span": "고품질 영상으로 변환하세요",
+          "suggestion": "고품질 비디오로 변환하세요",
+          "reason": "Inconsistent rendering of 'video': the title uses '비디오' (the required UI term) while the metaDescription, howToUse, use cases and FAQ all use '영상'. Terminology should be consistent across the page."
         },
         {
           "field": "howToUse",
           "category": "terminology",
           "severity": "minor",
-          "span": "워크플로우를 ComfyUI에 불러오세요",
-          "suggestion": "워크플로를 ComfyUI에 불러오세요",
-          "reason": "Required product-UI rendering of 'Workflow' is 워크플로; the entry uses 워크플로우 throughout (howToUse and FAQ), which does not match the app terminology."
-        },
-        {
-          "field": "description",
-          "category": "context",
-          "severity": "minor",
-          "span": "고화질 영상을 생성하세요",
-          "suggestion": "고화질 비디오를 생성하세요",
-          "reason": "The title renders 'video' as 비디오 while the description, metaDescription, howToUse and FAQ all use 영상; the page should use one term consistently (비디오 per app terminology)."
+          "span": "'Wan2.6: 텍스트 → 비디오' 워크플로우를 ComfyUI에 불러오세요.",
+          "suggestion": "'Wan2.6: 텍스트 → 비디오' 워크플로를 ComfyUI에 불러오세요.",
+          "reason": "Product-UI term 'Workflow' must be rendered as '워크플로', not '워크플로우' (also occurs in later steps and FAQ)."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "상세하고 구체적인 텍스트 프롬프트가 더 정확하고 시각적으로 뛰어난 영상을 생성합니다.",
-          "suggestion": "상세하고 구체적인 텍스트 프롬프트가 가장 좋은 결과를 냅니다. 모델에 더 많은 맥락을 제공하여 정확하고 시각적으로 매력적인 영상을 생성할 수 있기 때문입니다.",
-          "reason": "Omits the English explanation 'yield the best results, as they provide the model with more context', condensing the answer and dropping information present in the source."
+          "suggestion": "상세하고 구체적인 텍스트 프롬프트가 가장 좋은 결과를 냅니다. 모델에 더 많은 맥락을 제공해 정확하고 시각적으로 뛰어난 비디오를 생성할 수 있기 때문입니다.",
+          "reason": "Omits the explanatory clause 'as they provide the model with more context' present in the English answer."
         }
       ]
     },
@@ -16337,39 +15918,15 @@
       ]
     },
     "dc62b97bc1fc": {
-      "hash": "abe56e144a534aeeb0707621aa0ca5b4",
+      "hash": "20aab86e3100564d8fa4e8285837ede4",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "참조 기반 편집을 일관성 있게 지원합니다",
-          "suggestion": "시각적 일관성을 유지하면서 글로벌, 로컬, 텍스트, 참조 기반 편집을 지원합니다",
-          "reason": "The English says the model maintains visual consistency while performing the edits; the translation instead says the edits are 'supported consistently', dropping 'visual' and shifting the meaning of the consistency claim."
-        },
         {
           "field": "howToUse",
           "category": "context",
           "severity": "minor",
-          "span": "LongCat Image Edit 모델",
-          "suggestion": "LongCat 이미지 편집 모델",
-          "reason": "The workflow/model name is rendered as '이미지 편집' in the title and in step 1 of the same list, but left in English here; inconsistent naming within one entry."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "A/B 테스트용 이미지 변형 제작",
-          "suggestion": "광고 캠페인의 A/B 테스트를 위해 단일 이미지의 여러 변형 제작",
-          "reason": "Omits 'in advertising campaigns' and 'of a single image' from the English source."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "SNS 게시용 이미지 세부 보정",
-          "suggestion": "참여도를 높이기 위한 SNS 게시용 이미지 세부 보정",
-          "reason": "Omits the purpose clause 'to improve engagement' present in the English."
+          "span": "LongCat Image Edit 모델로",
+          "suggestion": "",
+          "reason": "placeholder"
         }
       ]
     },
@@ -17174,116 +16731,36 @@
       ]
     },
     "e8099b642c9f": {
-      "hash": "0d49b5db59bf500a71eda1e65379d3ab",
+      "hash": "114d3c287baa337e77dd0a49bd54e384",
       "findings": [
         {
           "field": "title",
-          "category": "terminology",
+          "category": "context",
           "severity": "minor",
           "span": "텍스트 투 비디오",
           "suggestion": "텍스트에서 비디오로",
-          "reason": "Transliterated 'text to video' instead of the Korean phrasing used in the ComfyUI app ('Text to image → 텍스트에서 이미지로'); reduces consistency with product UI wording."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "나레이터",
-          "suggestion": "내레이터",
-          "reason": "Misspelling: standard Korean orthography is 내레이터. Also inconsistent with 내레이션 used correctly in suggestedUseCases."
-        },
-        {
-          "field": "howToUse",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "나레이터: ‘새로운 하루가 시작된다.’",
-          "suggestion": "내레이터: ‘새로운 하루가 시작된다.’",
-          "reason": "Same misspelling (나레이터 → 내레이터) repeated in the steps."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "페어드 VAE",
-          "suggestion": "쌍을 이루는 VAE",
-          "reason": "Unnecessary transliteration of 'paired'; a native writer would use a Korean modifier here."
-        },
-        {
-          "field": "howToUse",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "노출된 설정(예: 지속 시간, 시드 등)을 필요에 따라 조정하세요.",
-          "suggestion": "노출된 설정(예: 사용 가능한 경우 지속 시간, 재현성을 위한 시드)을 필요에 따라 조정하세요.",
-          "reason": "Omits 'if available' and 'for repeatability' qualifiers from the English source."
-        },
-        {
-          "field": "howToUse",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "Queue/Execute를 클릭하세요",
-          "suggestion": "실행 대기열/실행 버튼을 클릭하세요",
-          "reason": "UI button labels left in English; the Korean ComfyUI UI uses 실행 대기열 / 실행."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "기본 그래프는 약 15초, 24fps에 맞춰져 있습니다.",
-          "suggestion": "기본 그래프는 약 15초, 24fps에 맞춰져 있으며, 이는 모델의 일반적인 설정과 일치합니다.",
-          "reason": "Drops the source clause 'which aligns with the model's typical settings'."
-        },
-        {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "비표준 프레임레이트",
-          "suggestion": "네이티브가 아닌 프레임레이트",
-          "reason": "'non-native frame rates' refers to rates other than the model's native rate, not 'non-standard' rates."
+          "reason": "Transliterated 'text to video' instead of the natural Korean pattern used elsewhere in the app (glossary: 'Text to image → 텍스트에서 이미지로'); inconsistent with hub terminology."
         }
       ]
     },
     "e8182e8f88c4": {
-      "hash": "6e2973960f9fb54db2956b7629a170a0",
+      "hash": "abdda5de6eb4143d4358fbbc1a89b9fb",
       "findings": [
         {
-          "field": "description",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "생산용 지오메트리",
-          "suggestion": "프로덕션 품질의 지오메트리",
-          "reason": "'production-quality' describes the quality level (production-grade), but '생산용' means 'for manufacturing/production use', which changes the meaning and reads oddly in a 3D-asset context."
+          "field": "title",
+          "category": "context",
+          "severity": "minor",
+          "span": "이미지에서 3D 모델 생성",
+          "suggestion": "이미지 → 모델",
+          "reason": "Title is expanded into a descriptive phrase ('generate 3D model from image'); the English is a concise 'Image to Model' label and adds '3D' which is not in the source."
         },
         {
-          "field": "description",
+          "field": "suggestedUseCases",
           "category": "fluency",
           "severity": "minor",
-          "span": "캐릭터, 오브젝트, 기계 부품 등 생산용 지오메트리와 깨끗한 토폴로지로 제작할 수 있습니다.",
-          "suggestion": "프로덕션 품질의 지오메트리와 깔끔한 토폴로지로 캐릭터, 오브젝트, 기계 부품을 제작할 수 있습니다.",
-          "reason": "The object of '제작할 수 있습니다' lacks an object particle, so the sentence structure is awkward for a native reader."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "minor",
-          "span": "생산용 3D 에셋",
-          "suggestion": "프로덕션에 바로 사용할 수 있는 3D 에셋",
-          "reason": "'production-ready' means immediately usable in production pipelines; '생산용' suggests manufacturing use and loses the 'ready' nuance."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "UV가 적용된 깨끗한 메시를 생성합니다",
-          "suggestion": "UV가 적용된 깔끔한 수밀(watertight) 메시를 생성합니다",
-          "reason": "The English 'clean, watertight mesh with UVs' includes 'watertight', a key technical attribute that is omitted in the translation."
-        },
-        {
-          "field": "extendedDescription",
-          "category": "terminology",
-          "severity": "minor",
-          "span": "워크플로우는 Meshy Toolset 그룹 아래에 정리되어 있어",
-          "suggestion": "워크플로는 Meshy Toolset 그룹 아래에 정리되어 있어",
-          "reason": "Product-UI glossary requires Workflow → 워크플로; the entry uses 워크플로우 throughout, which is inconsistent with the ComfyUI app terminology."
+          "span": "단일 제품 사진(예: 신발, 전자기기, 피규어)로",
+          "suggestion": "단일 제품 사진(예: 신발, 전자기기, 피규어)으로",
+          "reason": "Korean particle error: after a consonant-final word (사진) the particle should be 으로, not 로."
         }
       ]
     },
@@ -17317,23 +16794,15 @@
       ]
     },
     "e9ad87cb6c32": {
-      "hash": "165ba16b4fda66b7d6a6cc3d2d2990fb",
+      "hash": "4cd3c986af72942810c32603bbe692bc",
       "findings": [
         {
-          "field": "faqItems",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "MP3, Opus 등 다양한 포맷으로 저장할 수 있습니다.",
-          "suggestion": "MP3 및 Opus 포맷으로 저장할 수 있습니다.",
-          "reason": "The English limits output to MP3 and Opus; '등 다양한 포맷' implies additional formats are supported, adding a capability the source does not state."
-        },
-        {
-          "field": "title",
-          "category": "context",
+          "field": "description",
+          "category": "fluency",
           "severity": "minor",
-          "span": "텍스트에서 대화 오디오 생성",
-          "suggestion": "텍스트 → 대화",
-          "reason": "Title expands the concise English label 'Text to Dialogue' into a descriptive phrase ('generate dialogue audio from text'), adding words not present in the source title."
+          "span": "고품질·감정 표현이 풍부한 오디오 대화",
+          "suggestion": "감정 표현이 풍부한 고품질 오디오 대화",
+          "reason": "Joining a noun modifier (고품질) and a full adjectival clause (감정 표현이 풍부한) with a middot reads awkwardly; a native writer would place the adjectives sequentially before the noun."
         }
       ]
     },
@@ -17689,39 +17158,31 @@
       ]
     },
     "eda6aeddc2ec": {
-      "hash": "bdff9b08c126545abd75471f08890ab1",
+      "hash": "e323f018bfec83144dd78d41509085db",
       "findings": [
         {
-          "field": "metaDescription",
-          "category": "context",
-          "severity": "major",
-          "span": "ComfyUI 음성 투 음성 변환",
-          "suggestion": "ComfyUI Speech-to-Speech(음성 변환)",
-          "reason": "'음성 투 음성' is an awkward literal transliteration of 'Speech-to-Speech' that no native speaker would write, and it is inconsistent with the extendedDescription, which keeps 'Speech-to-Speech' in English."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "accuracy",
-          "severity": "major",
-          "span": "세션 전 시연",
-          "suggestion": "세션 예약 전 일관된 하우스 보이스 확보",
-          "reason": "English says 'before booking sessions'; the translation drops 'booking' and adds '시연' (demonstration), which is not in the source and changes the meaning of the use case."
-        },
-        {
-          "field": "suggestedUseCases",
-          "category": "fluency",
-          "severity": "minor",
-          "span": "팟캐스트, 마키니마, 인디 게임용 캐릭터 음성 일관성 있게 생성",
-          "suggestion": "팟캐스트, 마키니마, 인디 게임용으로 일관된 클론 페르소나를 사용해 캐릭터 음성 생성",
-          "reason": "Missing object particle after '캐릭터 음성' makes the phrase ungrammatical, and 'cloned persona' from the source is not rendered."
-        },
-        {
-          "field": "faqItems",
+          "field": "howToUse",
           "category": "accuracy",
           "severity": "minor",
-          "span": "30~60초 샘플이 Instant Voice Clone에 적합합니다",
-          "suggestion": "또렷한 30~60초 샘플이면 Instant Voice Clone에는 일반적으로 충분합니다",
-          "reason": "'is typically enough' is weakened to '적합합니다' (is suitable), and the qualifier 'clear' plus the hedge 'typically' are lost."
+          "span": "변환 음성이 거칠거나 노이즈가 많으면",
+          "suggestion": "변환 결과에 숨소리가 섞이거나 노이즈가 많으면",
+          "reason": "'breathy' means airy/whispery voice, not 'rough/raspy' (거칠다); the rendered meaning differs from the source."
+        },
+        {
+          "field": "howToUse",
+          "category": "accuracy",
+          "severity": "minor",
+          "span": "일부 노드는 바이패스 상태이니 Ctrl-B로 활성화하세요.",
+          "suggestion": "중요: 일부 노드는 바이패스된 상태로 시작하므로, 해당 노드를 선택한 뒤 Ctrl-B를 눌러 활성화하세요.",
+          "reason": "Omits the emphasis marker 'Important:' and the instruction to select the nodes before pressing Ctrl-B."
+        },
+        {
+          "field": "extendedDescription",
+          "category": "terminology",
+          "severity": "minor",
+          "span": "이 ComfyUI 워크플로우는",
+          "suggestion": "이 ComfyUI 워크플로는",
+          "reason": "Glossary requires Workflow → 워크플로 so the hub matches the ComfyUI app; the entry uses 워크플로우 throughout."
         }
       ]
     },
@@ -17829,31 +17290,23 @@
       ]
     },
     "ef5d632ed2c5": {
-      "hash": "2944bcaae61f79fbd9a112cbd992c5a1",
+      "hash": "349ce7cd76452e3ae206a5658a1d40ed",
       "findings": [
-        {
-          "field": "metaDescription",
-          "category": "fluency",
-          "severity": "major",
-          "span": "LTX 2.3 Video Outpainting IC LoRA으로",
-          "suggestion": "LTX 2.3 Video Outpainting IC LoRA로",
-          "reason": "Wrong Korean particle: 'LoRA' is read as ending in an open vowel (로라), so the instrumental particle must be '로', not '으로'. Native speakers would flag this immediately."
-        },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
           "span": "480개(60~539번 프레임)를 처리합니다",
-          "suggestion": "60번 프레임부터 480개 프레임을 처리합니다",
-          "reason": "The parenthetical frame range '(60~539번 프레임)' is not present in the English source; it adds information the original does not state."
+          "suggestion": "480개 프레임을 처리합니다",
+          "reason": "Adds a frame range '(60~539번 프레임)' that is not present in the English source; although arithmetically correct, it introduces information not in the original."
         },
         {
-          "field": "metaDescription",
-          "category": "context",
+          "field": "faqItems",
+          "category": "fluency",
           "severity": "minor",
-          "span": "영상을 원하는 방향으로 확장하세요",
-          "suggestion": "비디오를 원하는 방향으로 확장하세요",
-          "reason": "Inconsistent rendering of 'video' across the entry: the title uses '비디오' (the required product-UI rendering) while the description and FAQ use '영상'."
+          "span": "-c copy out_with_audio.mp4",
+          "suggestion": "-c copy out_with_audio.mp4.",
+          "reason": "Sentence-final period from the English source is dropped, leaving the answer without terminal punctuation."
         }
       ]
     },
@@ -18072,23 +17525,15 @@
       ]
     },
     "f4a0425aa8e9": {
-      "hash": "9eda3bd1627e9bd6a4b0b1547e72825a",
+      "hash": "bef8de3caed8cc80a358e7a58f2e4e16",
       "findings": [
-        {
-          "field": "title",
-          "category": "fluency",
-          "severity": "major",
-          "span": "Comfy 광고용 - 제품 사진 촬영",
-          "suggestion": "광고를 위한 Comfy - 제품 사진 촬영",
-          "reason": "Word order makes the Korean read as 'for Comfy advertising' (advertising of Comfy) rather than 'Comfy for Advertising' (using Comfy for ad work); a native reader would parse the modifier backwards."
-        },
         {
           "field": "suggestedUseCases",
           "category": "accuracy",
           "severity": "minor",
           "span": "대규모 아트 디렉션(표면, 조명, 각도 등) A/B 테스트",
-          "suggestion": "여러 아트 디렉션 변형(표면, 조명, 각도)을 대규모로 A/B 테스트",
-          "reason": "Omits 'multiple ... variations' from the English; the translation only says A/B testing of art direction at scale, losing the notion of comparing several variations."
+          "suggestion": "다양한 아트 디렉션 변형(표면, 조명, 각도)을 대규모로 A/B 테스트",
+          "reason": "Omits 'multiple variations' from the English, and the placement of 대규모 makes it modify 'art direction' rather than the testing scale ('at scale')."
         }
       ]
     },
@@ -19019,31 +18464,31 @@
       ]
     },
     "f5199b5121f3": {
-      "hash": "f106cee7ae7d769399294fcac29179ea",
+      "hash": "a7aa955aa83243fdff832e7da2b92e3e",
       "findings": [
         {
-          "field": "title",
+          "field": "extendedDescription",
           "category": "terminology",
-          "severity": "major",
+          "severity": "minor",
           "span": "적도 투영 HDR 스카이박스 생성기",
-          "suggestion": "등장방형(equirectangular) HDR 스카이박스 생성기",
-          "reason": "'적도 투영' literally means 'equatorial projection' and is not the established Korean rendering of 'equirectangular' (commonly '등장방형' / '정거원통도법', or kept as 'equirectangular'). Korean CG/game readers would not recognize the term; it recurs throughout the entry (description, extendedDescription, howToUse, faqItems) and should be fixed consistently."
+          "suggestion": "에퀴렉탱귤러(등장방형) HDR 스카이박스 생성기",
+          "reason": "'적도 투영' literally means 'equatorial projection' and is not the accepted Korean rendering of 'equirectangular' (standard: 등장방형/정거원통 도법, or the transliteration 에퀴렉탱귤러). The term recurs throughout the entry."
         },
         {
-          "field": "extendedDescription",
-          "category": "fluency",
+          "field": "description",
+          "category": "terminology",
           "severity": "minor",
-          "span": "고다이내믹레인지(HDR)",
-          "suggestion": "하이 다이내믹 레인지(HDR)",
-          "reason": "Unspaced transliteration '고다이내믹레인지' mixes a Korean prefix with an English transliteration and is not how Korean writers render 'high dynamic range'."
+          "span": "워크플로우",
+          "suggestion": "워크플로",
+          "reason": "Product-UI glossary requires Workflow → 워크플로; the entry uses 워크플로우 throughout, which does not match the ComfyUI app wording."
         },
         {
           "field": "faqItems",
           "category": "accuracy",
           "severity": "minor",
-          "span": "사실적이고 정확하게",
-          "suggestion": "시각적으로 인상적이고 정확하게",
-          "reason": "English says 'visually stunning and accurate'; '사실적' means 'realistic', which is a different claim than 'stunning'."
+          "span": "사실적이고 정확하게 나오도록",
+          "suggestion": "시각적으로 뛰어나고 정확하게 나오도록",
+          "reason": "English says 'visually stunning and accurate'; 'stunning' was rendered as 'realistic (사실적)', which states something different from the source."
         }
       ]
     }
